@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>候场　／　规范 16　结算演出试验</title>
+<style>:root{--gold:#dcc192;--ash:#b0b9b5;--light:#f5f0e3;--edge:#7b959447;--ink:#302d26;--song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;--hei:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--latin:Baskerville,"Times New Roman",serif;color-scheme:dark;background:#070e0f;font:16px/1.7 var(--hei);color:var(--light)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;position:relative}
+#scene,#shade{position:fixed;inset:0;z-index:-2;pointer-events:none;background-size:cover;background-position:center}
+#scene{opacity:.51;filter:saturate(.58)}
+#shade{z-index:-1;background:linear-gradient(90deg,#0001,#0710125e 42%,#050c0fec 89%),radial-gradient(ellipse at 36% 37%,#0b181800 16%,#05080973 68%,#050b0df8 108%),linear-gradient(0deg,#070d0fd9,#090e1105 53%,#040b0e29)}
+body:not(.v-end):not(.v-loaded) #scene{opacity:.24}
+h1,h2,h3,.logo,.stamp,.linequote,.hand{font-family:var(--song)}
+button,select{font:inherit;color:inherit;border-radius:1px;background:#0c191ce0;border:1px solid #bfcfc35c;padding:10px 18px;min-height:46px;font-size:15px;cursor:pointer;letter-spacing:.06em;touch-action:manipulation}
+:focus-visible{outline:2px solid #eda;outline-offset:3px}
+#page:focus{outline:0}
+button.link{border:0;background:transparent;min-height:42px;padding:4px 2px;color:#cccfbf;font-size:14px}
+button.ghost{background:#0a101166;color:#dedfd4}
+button.primary{background:#deca9f;color:#181c19;border-color:#e6d8bd;font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+@media(hover:hover){
+ button:not(:disabled):hover,select:hover{border-color:var(--gold);color:#fae5bd}
+ button.primary:hover:not(:disabled){background:#eedbb2;color:#151a18}
+ button.paperlook:hover .paperwrap{filter:brightness(1.07)}
+}
+#head,#foot{flex:none;width:92%;max-width:1560px;display:flex;margin:0 auto;align-items:center;justify-content:space-between}
+#head{padding:19px 0 16px;border-bottom:1px solid var(--edge)}
+.logo,nav,.kicker,.meta,.titleline,.lineinfo,.savehead,.recent>div,.dtitle,.letterhead,.letterend,.bookfoot{display:flex;align-items:center}
+.logo{font-size:23px;gap:13px;letter-spacing:.19em}
+.logo svg{width:34px;height:34px;color:var(--gold)}
+.logo span{font:13px var(--hei);letter-spacing:.11em;color:var(--ash);border-left:1px solid var(--edge);padding-left:19px}
+nav{gap:30px}
+nav button:first-child{color:var(--gold)}
+nav button:first-child:before{content:'◇';margin-right:8px}
+#foot{color:#a1b0ac;letter-spacing:.06em;font-size:12px;border-top:1px solid var(--edge);gap:16px;padding:6px 0 12px}
+#foot span{margin-right:auto}
+#foot span:before{content:'·';margin-right:16px}
+#foot button{color:#bcbdaf;font-size:13px}
+#page{flex:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto;width:min(92%,1210px);padding:44px 0}
+.spread{width:min(100%,1020px);display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(40px,8vw,124px)}
+.endingtxt{padding:15px 0}
+.endingtype{display:flex;align-items:center;gap:16px;font:16px var(--latin);letter-spacing:.36em;color:var(--gold)}
+.endingtype i,.kicker i{height:1px;width:52px;background:linear-gradient(90deg,#d8b9794a,var(--gold));position:relative;margin-right:3px}
+.endingtype i:after,.kicker i:after{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.endingtype b{font:normal 31px var(--latin);letter-spacing:.09em}
+.endingtxt h1{font-size:clamp(48px,5.9vw,84px);font-weight:600;letter-spacing:.18em;margin:7px 0 18px;line-height:1.4}
+.endingtxt h1.longtitle{letter-spacing:.038em;font-size:clamp(34px,4.25vw,55px)}
+.meta{color:#d2d3c9;letter-spacing:.14em;gap:16px;font-size:14px}
+.meta span{font:20px var(--song);letter-spacing:.18em}
+.meta i{width:1px;height:13px;background:#b2bbae7a}
+.separator{height:1px;background:linear-gradient(90deg,#c0b39185,transparent);margin:26px 0 21px}
+.prose,.hand{font:19px/2 var(--song);letter-spacing:.064em;max-width:22em;color:#e0e3d8}
+.hand{margin:12px 0 0;color:#e3c7a1;letter-spacing:.18em}
+.act,.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;align-items:stretch}
+.act button{flex:1 1 150px;min-height:51px;padding:11px 8px}
+.act button span{font:17px var(--latin)}
+.subact{margin-top:12px;display:flex;align-items:center;justify-content:space-between;color:var(--ash)}
+.subact:empty{display:none}
+.subact small{font-size:13px;letter-spacing:.1em}
+.paperlook,.largepaper{container-type:inline-size}
+.paperlook{position:relative;padding:0;border:0;background:none;cursor:zoom-in;display:block;width:min(97%,49vh,442px);justify-self:center;margin:12px auto;letter-spacing:0;color:var(--ink)}
+.paperwrap{color:#272725;position:relative;width:100%;transform:rotate(-4deg);font:4cqw/1.2 var(--song);container-type:inline-size;text-align:left;box-shadow:0 6cqw 11cqw #000d}
+.paperwrap:before,.paperwrap:after{content:"";position:absolute;inset:1% -2% 0 0;transform:rotate(5.5deg);background:linear-gradient(80deg,#5e5141,#99907b);box-shadow:2px 4px 18px #0009;z-index:-1}
+.paperwrap:after{transform:rotate(2.4deg);background:#aaa99b;box-shadow:0 0 18px #000d}
+.paper{position:relative;width:100%;padding:8cqw 6.1cqw 6cqw;background:radial-gradient(ellipse at 11% 60%,#88796029,transparent 41%),radial-gradient(ellipse at 77% 16%,#f7efe2,transparent 40%),linear-gradient(133deg,#bdb9a8 0%,#dedccd 12%,#e3e1d6 47%,#cfcdbe 94%,#b4b09e);border:1px solid #e3e0d472;box-shadow:1px 3px 12px #10191c55,inset 0 0 28px #5a4f3b1a}
+.paper:before,.letter:before{position:absolute;inset:0;content:"";opacity:.29;pointer-events:none;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 154 154' width='154' height='154' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.65' filter='url(%23grain)'/%3E%3C/svg%3E")}
+.paperhead{display:grid;align-items:baseline;grid-template-columns:1fr auto 1fr;gap:2cqw;margin:0 0 5cqw;line-height:1.2}
+.paperhead b{white-space:nowrap;font-size:8.8cqw;text-indent:.34em;letter-spacing:.34em;color:#222320}
+.paperhead span{font-size:2.55cqw;color:#605e50;letter-spacing:.05em}
+.paperhead span:last-child{text-align:right}
+.paper section{border:1.5px solid #3e3e39}
+.line{display:flex;min-height:10.4cqw;border-bottom:1px solid #4d4e47b0;align-items:stretch;font-size:3.65cqw}
+.line em,.line span{display:flex;align-items:center;padding:0 2.1cqw;font-style:normal}
+.line em{flex:0 0 22cqw;justify-content:center;border-right:1px solid #4d4e47b0;font-family:var(--hei);font-size:3.26cqw}
+.line span{flex:1;padding:1.4cqw 3cqw}
+.cv{display:grid;grid-template-columns:1.12fr 1fr;border-bottom:1px solid #4d4e47}
+.cap{display:flex;padding:1.4cqw;border-left:1px solid #4d4e47;align-items:center}
+.photo{display:block;width:100%;aspect-ratio:.85;overflow:hidden;position:relative;background:#b4afa0;transform:rotate(1.8deg);box-shadow:1px 2px 3px #34261455;background-size:cover}
+.photo.live::before{content:"";position:absolute;left:-50.5%;width:401%;top:-32.3%;background-size:100% 100%;aspect-ratio:1672/941}
+.photo.dead{background-position:center}
+.line:last-child{border:0}
+.block{display:inline-block;width:28cqw;height:2.25cqw;background:#22231f;box-shadow:-2px .4cqw .4cqw #2227;transform:rotate(-1.1deg)}
+.block.long{width:41cqw;transform:rotate(.6deg)}
+.remark span i{font-style:normal;white-space:nowrap}.remark span{flex-wrap:wrap;gap:0 2.7cqw;align-content:center;min-height:14cqw;font-size:3.2cqw;line-height:1.62}
+.paperbottom{display:flex;justify-content:flex-end;align-items:flex-end;margin-top:5cqw;gap:2cqw;font-size:3.2cqw}
+.paperbottom i{width:21cqw;border-bottom:1px solid #28241e}
+.fold{position:absolute;inset:0;pointer-events:none;background:linear-gradient(179deg,transparent 44%,#4844360e 49%,#5649321c 49.65%,#fffcef32 50%,transparent 53%)}
+.stamp{position:absolute;bottom:3%;left:10%;transform:rotate(-8deg);padding:1cqw 2cqw;color:#9f2820;border:.55cqw double;border-radius:.4cqw;font:600 5cqw/1.15 var(--song);letter-spacing:.21em;opacity:.86;mix-blend-mode:multiply}
+.torn{margin:3cqw;line-height:2.2;font-size:5cqw;padding:4cqw 6cqw 10cqw}
+.torn b{font-size:9cqw;display:block;margin:1cqw auto 6cqw;text-align:center}
+.torn hr{margin:6cqw 0;border:0;border-bottom:1px dashed}
+.inksign{font-family:KaiTi,STKaiti,cursive;font-size:8cqw;transform:rotate(-7deg);text-align:right;margin-top:4cqw}
+.kicker{gap:14px;color:var(--gold);font:16px/1.6 var(--song);letter-spacing:.16em}
+.kicker i{width:32px}
+.center{padding:26px 0;width:min(90%,760px);text-align:center}
+.center .kicker,.actions,.center .subact{justify-content:center}
+.center .kicker i{display:none}
+.center h1,.archive h1,.lobby h1{font-size:clamp(34px,4.1vw,56px);font-weight:500;letter-spacing:.18em;line-height:1.55}
+.center h1{margin:13px auto 22px}
+.center h1.quote{font-size:clamp(24px,3.2vw,38px);letter-spacing:.07em}
+.linequote{font-size:clamp(23px,3vw,34px);line-height:2;letter-spacing:.105em;color:#ebe5d6;margin:30px auto 40px;max-width:23em;text-wrap:balance}
+.actions button{min-width:142px}
+.small{font-size:14px;line-height:1.8;color:var(--ash);margin-top:20px}
+.plain{font:19px/1.9 var(--song);letter-spacing:.08em}
+.v-beat .logo span{display:none}
+body.abyss #shade{background:#000}
+body.abyss #scene{display:none}
+body.abyss #head,body.abyss #foot{visibility:hidden}
+body.abyss .linequote{font-size:clamp(20px,2.15vw,29px);width:min(19em,100%);color:#e8e6e4;line-height:2.25;text-align:left}
+body.abyss button{border-color:#444;background:#000;color:#b1b1b1}
+body.abyss button.link{color:#999}
+body.abyss button.primary,body.abyss button:hover{color:#eee}
+body.pit #shade{background:radial-gradient(ellipse at 50% 110%,#d1943975,transparent 48%),linear-gradient(#070707ef 10%,#150d07ed 72%,#5f311edd)}
+.storygrid{width:min(930px,100%);display:grid;grid-template-columns:minmax(224px,.68fr) minmax(0,1.32fr);gap:32px 6%;align-items:center}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:24px}
+.person{background:#101e208a;color:#ddd8ca;border:1px solid #a5bbb028;font:16px/1.45 var(--song);padding:10px 3px;min-height:42px}
+.person[aria-pressed=true]{color:#1e231f;background:var(--gold)}
+.booknote{margin-top:20px;color:#adaf9e;font-size:13px;letter-spacing:.06em}
+.letter{position:relative;box-shadow:0 16px 50px #050a0cc9,inset 0 0 33px #5c53482b;background:linear-gradient(103deg,#d0cbb9,#eae5d7 23%,#dedacc 92%,#c4bfae);padding:31px 38px 27px;color:var(--ink);min-height:454px;display:flex;flex-direction:column}
+.letterhead,.letterend,.bookfoot,.titleline,.lineinfo,.savehead,.recent>div,.dtitle{justify-content:space-between;gap:12px}
+.letterhead{letter-spacing:.12em;font-size:13px;border-bottom:1px solid #625f4f80;padding-bottom:11px}
+.lettertxt{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 0 49px}
+.lettertxt h1{font:600 35px/1.5 var(--song);margin-bottom:19px;letter-spacing:.14em}
+.lettertxt p{font:20px/2.05 var(--song);letter-spacing:.06em}
+.letterend{border-top:1px solid #625f4f80;padding-top:14px}
+.letterend button{color:#292c25;background:none;border-color:#292c255e;font-size:14px}
+.letterend button:hover:enabled{background:#d2ccba;color:#242924}
+.bookfoot{grid-column:2}
+.lobby{width:min(100%,536px)}
+.lobby h1,.archive h1{font-size:40px;margin:5px 0}
+.savebox{margin:20px auto 30px;padding:28px;border:1px solid #73807973;background:linear-gradient(120deg,#162325e8,#0e1819f5)}
+.savehead{font-size:13px;color:#b5b9ae;border-bottom:1px solid var(--edge);margin-bottom:20px;padding-bottom:15px}
+.savehead b{font:normal 20px var(--song);color:var(--gold)}
+.savebox p:not(.small){font:20px/1.8 var(--song)}
+.savebox .act{margin-top:26px}
+.recent{font-family:var(--song);font-size:20px}
+.recent .label{font-size:14px;color:var(--ash);margin-bottom:4px}
+.archive{width:min(100%,910px)}
+.lineinfo{font-size:15px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge);padding:13px 0;margin-top:18px;color:#d0d7cb;flex-wrap:wrap}
+.record{display:flex;align-items:center;gap:22px;padding:24px 18px;border-bottom:1px solid var(--edge);background:linear-gradient(90deg,#192829ab,#0c1616dd)}
+.recCode{color:var(--gold);font:normal 34px var(--latin);width:64px;text-align:center}
+.recText{flex:1}
+.recText h2{font-size:21px;letter-spacing:.07em;font-weight:500}
+.recText span,.recText small{display:block;color:#bfc5b9;font-size:14px;letter-spacing:.03em}
+.recText small{font-size:13px;margin-top:3px;color:#a4b2ab}
+.recBtns{display:flex;gap:7px}
+.recBtns button{padding:9px 15px;font-size:14px;min-height:42px}
+dialog{width:min(92vw,680px);max-height:88vh;max-height:88dvh;border:1px solid #617066;background:linear-gradient(136deg,#182729,#0b1213);padding:0 28px 24px;color:var(--light);scrollbar-color:#7b877d #0a1214}
+dialog::backdrop{background:#010506d9;backdrop-filter:blur(5px)}
+.dtitle{position:sticky;top:0;padding:14px 0 10px;background:#142122;z-index:3;box-shadow:0 0 0 30px #142122;clip-path:inset(0 -30px 0 -30px);border-bottom:1px solid var(--edge)}
+.dtitle h2{letter-spacing:.12em;font-size:22px;font-weight:500}
+.slotlabel{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#d8c69e;margin:20px 0;font-size:15px}
+.slotlabel select{flex:1;width:0;letter-spacing:0;font-size:14px;min-height:42px;padding:5px 10px}
+#menuKeys{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.case{display:flex;text-align:left;align-items:center;gap:13px;padding:11px;font:17px/1.45 var(--song);letter-spacing:.04em;border-color:#63746c75}
+.case strong{font:25px var(--latin);width:40px;text-align:center;color:var(--gold)}
+.case small{display:block;color:#b7bfb8;font:13px/1.5 var(--hei);margin-top:4px;letter-spacing:0}
+.para{margin:21px 0 0}
+.para h3{font-size:17px;color:var(--gold);font-weight:600}
+.para p{font-size:15px;color:#d5d8cd;margin-top:3px}
+.largepaper{max-width:630px}
+.largepaper .paperwrap{transform:none;margin:30px auto 20px;width:93%;box-shadow:none;container-type:normal}
+.largepaper .paperwrap:after,.largepaper .paperwrap:before{display:none}
+@media(max-width:940px){
+ .spread{column-gap:6%;grid-template-columns:46% 48%}
+ .paperlook{width:93%}.endingtxt h1{font-size:52px}.endingtxt h1.longtitle{font-size:4.2vw}
+ .act{gap:9px}.act button{min-width:133px;font-size:14px;flex-basis:138px}
+ .storygrid{gap:24px 4%}.letter{padding:23px 25px}
+ .recBtns button{padding:6px 10px}.record{padding:20px 9px;gap:13px}
+}
+@media(max-width:710px){
+ #head,#foot,#page{width:91%}
+ #head{padding:7px 0 6px}
+ #foot{font-size:11px;gap:8px;padding:3px 0 calc(5px + env(safe-area-inset-bottom))}
+ #foot span{display:none}
+ #page{padding:25px 0}
+ .logo{font-size:20px;gap:7px}
+ .logo svg{width:26px;height:26px}
+ .logo span{display:none}
+ nav{gap:16px}
+ button.link{font-size:13px}
+ .spread{grid-template-columns:1fr;justify-items:center;gap:0}
+ .paperlook{width:clamp(151px,min(49vw,26svh),234px);margin:6px auto 26px}
+ .endingtxt{padding:0;width:min(100%,455px);text-align:center}
+ .endingtype{font-size:13px;letter-spacing:.26em;gap:10px;justify-content:center}
+ .endingtype i{display:none}
+ .endingtype b{font-size:22px}
+ .endingtxt h1,.endingtxt h1.longtitle{font-size:clamp(32px,9.5vw,50px);margin:3px 0 7px}
+ .endingtxt h1{font-size:clamp(37px,10.7vw,56px)}
+ .meta{font-size:13px;gap:12px;letter-spacing:.08em;justify-content:center}
+ .meta span{font-size:17px}
+ .separator{background:linear-gradient(90deg,transparent,#bbb4989c,transparent);margin:14px auto 12px}
+ .prose,.hand{font-size:17px;line-height:1.85;margin-inline:auto;max-width:21em}
+ .hand{margin-top:5px}
+ .act,.actions{margin-top:19px}
+ .actions{gap:8px}
+ .actions button{min-width:114px;font-size:14px;padding-inline:12px}
+ .subact{justify-content:center;gap:13px;margin-top:2px}
+ #shade{background:linear-gradient(#07121364,#070c0fe6 58%,#060a0cf5)}
+ .center{width:98%}
+ .storygrid{width:min(100%,510px);grid-template-columns:1fr;gap:15px}
+ .letter{min-height:305px;grid-row:1;padding:18px 20px 13px}
+ .lettertxt{padding:19px 0}
+ .lettertxt h1{font-size:26px;margin-bottom:10px}
+ .lettertxt p{font-size:17px;line-height:1.98}
+ .letterhead{font-size:12px}
+ .letterend button{font-size:13px;min-height:39px;padding:7px 11px}
+ .bookfoot{grid-row:3;grid-column:1}
+ .booknote{display:none}
+ .people{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}
+ .person{font-size:14px;min-height:42px;padding-inline:1px}
+ .kicker{font-size:14px}
+ .savebox{padding:20px}
+ .titleline h1{font-size:29px}
+ .titleline button{font-size:14px;padding:6px 11px;min-height:40px}
+ .record{display:grid;grid-template-columns:52px 1fr;gap:12px 6px;padding:18px 8px}
+ .recCode{width:49px;font-size:26px}
+ .recText h2{font-size:19px}
+ .recBtns{grid-column:1/-1}
+ .recBtns button{flex:1}
+ .recText small{font-size:12px}
+ .lineinfo{font-size:13px}
+ .recent{font-size:17px}
+ dialog{padding:0 16px 17px;width:94vw}
+ .dtitle{padding:6px 0}
+ .dtitle h2{font-size:19px}
+ .small{font-size:13px;margin-top:12px}
+ #menuKeys{gap:6px}
+ .slotlabel{flex-wrap:wrap;gap:6px;margin:12px 0;font-size:14px}
+ .slotlabel select{width:100%;flex-basis:100%}
+ .case{padding:9px;gap:3px;display:block;font-size:15px;letter-spacing:0}
+ .case strong{display:block;width:auto;text-align:left;font-size:20px;margin-bottom:2px}
+ .case small{font-size:12px}
+ .largepaper .paperwrap{margin-block:20px;width:100%}
+}
+@media(max-width:365px){.person{font-size:13px}.act button{min-width:123px;font-size:13px}.act{gap:6px}.endingtxt .act button{flex-basis:120px}.bookfoot button{padding:5px 7px}.logo{letter-spacing:1px}.actions button{font-size:13px}.linequote{font-size:20px}}
+@media(max-height:615px) and (orientation:landscape) and (min-width:711px){.paperlook{width:min(80%,51vh)}#page{padding:12px 0}.endingtxt{padding:0}.endingtxt h1{font-size:36px;margin:4px 0}.separator{margin:12px 0}.act{margin-top:18px}#head{padding:5px 0}.prose,.hand{font-size:17px}.hand{margin-top:3px}}
+</style>
+<style>
+#scene{background-image:url('../../assets/office.png')}
+.photo.dead{background-image:url('../../assets/face.png')}
+.photo.live::before{background-image:url('../../assets/trials/portrait-live.png')}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"></div><div id="shade"></div>
+<header id="head">
+ <div class="logo"><svg aria-hidden="true" viewBox="0 0 48 48"><g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="17" stroke-dasharray=".8 3"/><path d="M24 0v11m0 26v11M0 24h8m32 0h8M8 24Q24 7 40 24Q24 41 8 24Z"/><path d="M24 14Q15 24 24 34Q33 24 24 14Z" fill="currentColor"/></g></svg><b>候场</b><span>规范 16　／　结算试演</span></div>
+ <nav aria-label="试验导航" id="nav"></nav>
+</header>
+<main id="page" tabindex="-1"></main>
+<footer id="foot"></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<noscript>请用支持 JavaScript 的浏览器打开此试验。</noscript>
+<script>
+'use strict';
+const PEOPLE=Object.freeze(["灵异警察", "许闻舟", "陆言", "白庭女王", "梁秉文", "沈观澜", "程砚", "姜晚晴", "贺大川", "赵知常", "周恪", "顾明仪", "严序"]);
+const LU=2,XU=1,SHEN=5;
+const CODES=Object.freeze({S:'个人结局',A:'全员生还',B:'直面神明',C:'硫磺之神的信徒',DI:'新神登基',DII:'狂欢节胜利者',E:'逃离狂欢节',N:'死亡'});
+const titleOf=r=>r.code?r.code+' · '+CODES[r.code]:r.label;
+const listOf=(value=false)=>Array.from({length:13},()=>value);
+// Sample prose is independent of the ending conditions and never writes to them.
+const liveTexts=[
+ '交班时，三个人各自报了一遍数。最后一个人把铁哨摘下来，才听见远处还有一声，短得像是在答到。',
+ '许闻舟拿着复学申请，在「休学原因」那一栏停了很久。纸被手指烫出一个小洞，他把申请翻过来，从背面重新写。',
+ '陆言把钥匙按门牌号分好。空出来的那个钩子，他拿胶布缠了两圈。这样，夜里就不会再听见它响了。',
+ '她在一张白纸上签了名，想了想，又把称号划掉。那张纸上于是只剩下一道很长的横线。',
+ '梁秉文把要交代的事逐件写在旧信封背面。写到「明天」两个字，腹中轻轻一动。他停笔等了一会儿，才写下日期。',
+ '沈观澜对着镜头讲了三遍开场白，最后一遍才像平常的他。按下回放，他发现自己从头到尾都在压低声音。',
+ '程砚又翻过一次铁丝栏。这次他骑在栏顶，等了几分钟。后面没有脚步声，他还是回头看了两次。',
+ '姜晚晴把眼镜放到书上。有人敲门，请她帮一个小忙。她隔着门说了声「不行」，这一次没再解释。',
+ '贺大川讲了个笑话，讲到一半就开始喘。有人替他把结尾说完了。他笑得比谁都响。',
+ '赵知常买了杯甜饮。店员找给他一张揉皱的纸钞。他对着灯照了照，把钱展平，夹进了折扇。',
+ '周恪把校服口袋里的纸条夹回练习册。那一道题他算了七遍，最后在答案旁边写下「条件不足」。',
+ '顾明仪在黑色笔记本里另起一页，写下「目击者」。她先写了自己的名字，往下空了一行，又写了一遍。',
+ '严序把两次记录摊在一起，逐字核对。末尾那行「重复实验」是他自己的笔迹。他把这行字剪掉了。'
+];
+const lostTexts=[
+ '交接簿上还留着那一班的签名。后来的人换过几次值班表，都没有擦去那三个紧挨着的字迹。',
+ '学校收到一份没有填完的复学申请。「本人签名」那栏空着，只在纸角留下一枚焦黄的指印。',
+ '同事清点陆言经手的钥匙时，发现最后一把没有门牌。钥匙牌背面，是他惯用的字迹。「有人等，别反锁。」',
+ '有人捡到一只白手套，指尖沾着灰。没有人说得出该把它呈交给谁。',
+ '办公室的电话响了很久。后来值班的人翻到梁秉文留下的那页记录，才知道这通电话原本该由他打出去。',
+ '那段片子始终没人剪完。片尾，沈观澜从镜头旁探进半张脸，示意摄影师再往后退一点。',
+ '铁丝栏上卡着一截布。风一大，栏杆就响起来，像有人踩住横档，正要翻到另一边。',
+ '书页里夹着一张借阅单。到了归还的日子，姜晚晴的名字被盖上了第二枚日期章。',
+ '还有人记得贺大川讲的那个笑话。几个人凑在一起，却怎么也想不起最后一句。',
+ '一把折扇被搁在失物柜里。有人拿起它时，从扇骨间落下一张买甜饮的零钱。',
+ '那张卷子发下来的时候，周恪的座位已经空了。课代表把卷子塞进桌肚，和上次那张放在一起。',
+ '社团换届时，他们找到顾明仪的笔记本。最后一页写着「下回再说」。红发夹正好夹在那一页上。',
+ '严序的实验记录停在一个逗号上。整理资料的人为那半句话单独留出了一页。'
+];
+function makeAfter(result,i,scene={}){
+ const dead=!result.lives[i],hero=i===result.hero;
+ let copy=dead?lostTexts[i]:liveTexts[i];
+ if(hero&&result.code==='C')copy='坑底传来一阵翻纸声。神仆的名字已经被划去。轮到'+PEOPLE[i]+'时，那支笔在横线尽头停了一下，继续往下写。';
+ else if(hero&&result.code==='DI')copy='后来有人在祷词里叫出了那个旧名字。新神听见了。隔了很久，才记起那是别人从前叫自己的方式。';
+ else if(hero&&result.code==='E')copy='沿省道走了很远，'+PEOPLE[i]+'才敢把一直攥着的手松开。掌心几道细白的印子，慢慢恢复了血色。';
+ else if(hero&&result.code==='B'&&result.path===1&&dead)copy='最后一页上，'+PEOPLE[i]+'的名字还能辨认。有人用铅笔反复涂过四周，只留下了那几个字。';
+ else if(scene.window){
+  if(i===LU&&!dead)copy=scene.kept?'陆言走到楼梯口，又折了回来。他给沈观澜留了盏灯。':scene.returned?'「你回来得正好。」陆言把回执对折，递给沈观澜。两联上的名字叠在了一起。':scene.signed?'陆言把回执对折。两联上的名字叠在了一起，连最后一笔都没错开。':scene.voided?'陆言在口袋里摸到两小片纸。把它们拼起来，正好是一个「舟」字。':'陆言在那扇窗口前又站了一会儿。卷帘门没有升起来。他把要说的话在心里说完，转身走了。';
+  if(i===XU&&dead&&scene.signed)copy='第一晚的死亡记录没有涂改。第二天，窗口又多了一张签收单。两张纸被钉在一起，订书钉正好压住了日期。';
+  if(i===SHEN&&!dead&&scene.kept)copy='门外那盏灯一直亮着。沈观澜把摄影机搁在门边，第一次只录了声音。天亮以前，他听见有人折回来过一次。';
+  if(i===SHEN&&!dead&&scene.returned)copy='沈观澜接过那张对折的纸，没像往常那样把它举到镜头前。他把它放进了自己贴身的口袋。';
+ }
+ return {person:i,name:PEOPLE[i],dead,copy};
+}
+const truth="你意识到你做了此生最愚蠢的决定，你浑身发抖，陷入黑暗，纯粹的深渊，凡人无法经受纯粹。";
+// 此处只代入规范 15 已判定的收局事实。每段文本均为试写，固定原文除外。
+const DAY=['','第一天早间','第一天午间','第一天晚间','第二天早间','第二天午间','第二天晚间','第三天早间','第三天午间','第三天晚间','第四天早间'];
+const words=['白色的石塔','大广场','第二天午间','口袋猫','持矛者','那一轮巨月'],gates=[1,2,3,5,7,9];
+const presets={
+ n:{code:'N',phase:4,dead:true,tag:'普通战死',copy:'那份简历被退了回来。<br>退回原因只有四个字。',line:'本人未到'},
+ b1:{code:'B',phase:6,tag:'深渊之神',dead:true,ask:true,path:1,beats:[['',truth]],copy:'整间屋子里，只有那张照片先变了颜色。',line:'直面深渊之神'},
+ b2:{code:'B',phase:8,tag:'军方人造神明',path:2,beats:[['隔着玻璃','在场的人，后来都说自己看清了。']],copy:'会议记录里，那个被反复涂黑的名词终于有了指代。',line:'直面军方人造神明'},
+ c:{code:'C',phase:7,tag:'战胜神仆',dead:true,beats:[['胜利','神仆先倒了下去。'],['同归于尽','他的手还攥在你的腕上。两个人的影子一同离开了墙。'],['硫磺坑','身体留在地上。你的灵魂还在往下坠。']],copy:'神仆的手松开了。<br>你的灵魂坠入了硫磺坑。',line:'同归于尽'},
+ s:{code:'S',phase:10,tag:'个人条件已达成',beats:[['天亮以后','许闻舟把复学申请铺平，找出了那支一直没用完的笔。']],copy:'他在空着的那一栏里，写回了自己的名字。',line:'许闻舟'},
+ a:{code:'A',phase:10,tag:'十三人都在',beats:[['第十三份','最后一个人取走简历，窗口里面第一次露出了桌面。']],copy:'他们各自收好了自己的那一份。<br>没有人需要替别人签字。',line:'十三人全员生还'},
+ di:{code:'DI',phase:8,tag:'已成新神',beats:[['登基','有人照着那张纸，念了一遍你的旧名。']],copy:'这一次，整座城都听见了回答。',line:'许闻舟'},
+ lamp:{code:'DII',phase:10,tag:'留灯',hero:LU,kept:true,beats:[['天亮了','窗口落了闸。一角回执还露在毛玻璃底下。']],copy:'陆言从口袋里掏出了那张纸。<br>纸上有两个一模一样的名字。',line:'本人签收'},
+ back:{code:'DII',phase:10,tag:'接回',hero:LU,returned:true,beats:[['天亮了','窗口落了闸。一角回执还露在毛玻璃底下。']],copy:'陆言从口袋里掏出了那张纸。<br>纸上有两个一模一样的名字。',line:'本人签收'},
+ e:{code:'E',phase:5,tag:'省道离场',ask:true,beats:[['省道','他沿着路肩走了很久。再回头时，身后只有公路。']],copy:'这一回，没人再追出来要他补签。',line:'已离开狂欢节'},
+ direct:{code:'',phase:6,tag:'直接结束',line:'本局结束'},
+ j07:{code:'',phase:6,tag:'邪神书末页失败',line:'末页'}
+};
+const who=k=>presets[k].hero??XU;
+const keys=Object.keys(presets);
+const labels=k=>presets[k].code?CODES[presets[k].code]:presets[k].tag;
+function chapters(data){
+ const s=presets[data.key],hero=data.hero;
+ const lives=listOf(true);
+ if(s.dead)lives[hero]=false;
+ if(hero===LU)lives[XU]=false;
+ const source=hero===LU?{window:true,signed:true,kept:!!s.kept,returned:!!s.returned}:{};
+ const order=[hero,...PEOPLE.map((_,i)=>i).filter(i=>i!==hero)];
+ return order.map(i=>{
+  const t=makeAfter({lives,hero,code:s.code,path:s.path||0},i,source);
+  // 提前结束时，未确认去向的人只给出可独立成立的痕迹。
+  const brief=s.phase<10&&i!==hero;
+  const line=brief?traces[i]:t.copy;
+  return Object.freeze({i,name:t.name,line});
+ });
+}
+const traces=[
+ '值班表上留着三个紧挨着的名字。谁先下班，谁就替另外两人把热水续上。壶里还有半壶。',
+ '复学申请夹在书里，签字的地方垫了另一张纸。笔还在，笔帽不见了。',
+ '陆言有个习惯，每带人看完一套房，都要回身再拧一下门把手。末次看房记录的背面，画着一把没配齿的钥匙。',
+ '白手套的指尖沾了一点灰。旁边有人用手指写了一个字，又把它抹掉了。',
+ '梁秉文把电话号码记在信封背面。最后一行没有号码，只有他很少用的一个称呼。',
+ '那段拍摄素材开头没有画面。沈观澜在镜头后面低声说，等一等，还有个人没进来。',
+ '铁丝网最上面那一道横杠被人踩弯了。有人用粉笔沿着弯下去的地方，仔细描了一遍。',
+ '姜晚晴给书包了层旧报纸。报纸上的寻人启事折进了封底，刚好只露出一双眼睛。',
+ '贺大川在收据上记了半个笑话。余下的半截被他拿去包了零钱。',
+ '失物柜里有一张买甜饮的找零。纸钞上细细的折痕，正合一把折扇的宽度。',
+ '周恪把试卷折成了很小的一块。展开以后，错题的旁边多了一种解法。',
+ '顾明仪在黑色笔记本上画了一张座次图。每个人面前都有一支笔，只有她那一格放着一枚发夹。',
+ '严序的记录本夹着一张复写纸。对着灯看，纸上叠在一起的许多次记录，开头都是同一天。'
+];
+
+const $=id=>document.getElementById(id);
+const pad=(i,n=2)=>String(i).padStart(n,'0');
+const status={view:'end',rows:[],seen:new Set(),node:null,run:0,current:null,modal:'',beat:0,person:0,history:false,which:'n',setup:'saved',loaded:false,openRun:null};
+const S=status;
+const button=(a,txt,v='',cls='',disabled=false,misc='')=>'<button type="button" data-a="'+a+'" data-v="'+v+'" class="'+cls+'" '+(disabled?'disabled':'')+' '+misc+'>'+txt+'</button>';
+const mark=(txt)=>'<span class="over">'+txt+'</span>';
+const word=(txt)=>'<div class="label">'+txt+'</div>';
+const inline=(txt,cls='')=>'<p class="small '+cls+'">'+txt+'</p>';
+function changeView(view,history=S.history){
+ S.history=history;S.view=view;draw();
+}
+function playChoice(key,setup){
+ if(!keys.includes(key))return;
+ const hero=who(key);
+ if(setup==='same'&&(!S.node?.valid||S.node.hero!==hero||!S.loaded))return;
+ if(setup==='same')S.openRun=S.node.id;
+ else{
+   S.run++;
+   if(setup==='older'){
+    const alt=hero===XU?LU:XU;
+    S.node={id:S.run,hero:alt,phase:3,valid:true};S.run++;
+   }else S.node=setup==='saved'?{id:S.run,hero,phase:3,valid:true}:null;
+   S.openRun=S.run;
+ }
+ S.loaded=false;S.which=key;S.history=false;S.current=null;
+ if(presets[key].ask)changeView('ask',false);
+ else commit(key);
+}
+function commit(key){
+ if(S.current||S.openRun==null||S.which!==key)return;
+ const cfg=presets[key],hero=who(key),same=S.node&&S.node.id===S.openRun;
+ const data={rid:S.rows.length+1,run:S.openRun,key,hero,phase:cfg.phase,code:cfg.code,dead:!!cfg.dead,mode:cfg.path??0,
+   was:same?'saved':S.node?'older':'unsaved',did:'',byline:cfg.line};
+ if(!cfg.code){
+   if(!same)data.did=S.node?'旧局的节点仍然保留。':'本局此前没有成功存档。';
+   else if(key==='j07'){S.node=null;data.did='本局唯一的神仆存档已被烧毁。'}
+   else {S.node.valid=false;data.did='本局节点已停用，未删除。'}
+ }else{
+   data.did=same?'原有神仆节点保留。':S.node?'原有节点属于上一局。':'本局未在神仆处存档。';
+   S.seen.add(cfg.code);
+ }
+ data.stories=Object.freeze(cfg.code?chapters(data):[]);
+ data.words=Object.freeze(words.filter((_,i)=>gates[i]<=cfg.phase));
+ data.beats=Object.freeze((cfg.beats||[]).map(b=>Object.freeze(b.slice())));
+ data.copy=cfg.copy||'';
+ S.current=Object.freeze(data);S.openRun=null;S.rows.unshift(S.current);S.beat=0;S.person=0;
+ changeView(!cfg.code?'stop':data.beats.length?'beat':'end',false);
+}
+function reopen(rid,view){
+ const row=S.rows.find(x=>x.rid===+rid);if(!row)return;
+ S.current=row;S.which=row.key;S.person=0;S.beat=0;S.openRun=null;
+ changeView(!row.code?'stop':view==='stories'?'stories':view==='beat'&&row.beats.length?'beat':'end',true);
+}
+function returnFrom(){
+ if(S.view==='stories')changeView('end');
+ else if(S.view==='beat')changeView('end');
+ else if(S.view==='ask'||S.view==='continue')picker();
+ else if(S.view==='archive'||S.view==='loaded')changeView('lobby',false);
+ else if(S.view==='lobby')picker();
+ else changeView(S.history?'archive':'lobby',false);
+}
+function pageBy(index){
+ if(!S.current||index<0||index>=S.current.stories.length)return;
+ S.person=index;changeView('stories');
+}
+function doIt(a,v){
+ const h=S.history;
+ if(a==='picker')return picker();
+ if(a==='close')return dismiss();
+ if(a==='info')return help();
+ if(a==='stage')return showPaper();
+ if(a==='try'){
+  if(!keys.includes(v))return;
+  const slot=$('slot')?.value||'saved';
+  dismiss();playChoice(v,slot);return;
+ }
+ if(a==='archive')return changeView('archive',false);
+ if(a==='home'||a==='break'){S.loaded=false;return changeView('lobby',false)}
+ if(a==='back')return returnFrom();
+ if(a==='load'&&S.view==='lobby'&&S.node?.valid){S.loaded=true;return changeView('loaded',false)}
+ if(a==='ask'&&S.view==='ask'){
+  if(v==='yes')commit(S.which);
+  else if(v==='no'){S.openRun=null;changeView('continue',false)}
+  return;
+ }
+ if(a==='end'&&S.current?.code)return changeView('end');
+ if(a==='story'&&S.current?.code)return pageBy(+v);
+ if(a==='again'&&S.current?.beats.length){S.beat=0;return changeView('beat',h)}
+ if(a==='next'&&S.view==='beat'){
+  if(S.beat+1<S.current.beats.length){S.beat++;draw()}
+  else changeView('end',h);
+  return;
+ }
+ if(a==='look'||a==='rplay'||a==='rstory')return reopen(v,a==='rplay'?'beat':a==='rstory'?'stories':'end');
+}
+
+const eyebrow=(text)=>'<div class="kicker"><i></i>'+text+'</div>';
+const tabs=(r)=>'<div class="meta"><span>'+PEOPLE[r.hero]+'</span><i></i>'+DAY[r.phase]+'</div>';
+const person=(r)=>'<span class="photo '+(r.dead?'dead':'live')+'" role="img" aria-label="许闻舟的'+(r.dead?'黑白照片，有红色油笔圈':'低饱和彩色证件照')+'"></span>';
+const recordRef=r=>'第 '+pad(r.run)+' 局　／　第 '+pad(r.rid,3)+' 份';
+const dateTitle=r=>'<span>'+PEOPLE[r.hero]+'</span><span>'+DAY[r.phase]+'</span>';
+function slip(r){
+ const rub=r.key==='n'?'<span class="stamp">本人未到</span>':'';
+ const entry=r.hero===LU;
+ const tag=entry?'窗口存根':'个人简历';
+ const line=(k,txt)=>'<div class="line"><em>'+k+'</em><span>'+txt+'</span></div>';
+ const crop=entry?'<div class="torn"><b>回　执</b><div>递交人　　许闻舟</div><div>签收人　　许闻舟</div><hr><small>此联由本人留存</small><div class="inksign">许闻舟</div></div>':
+  '<div class="cv"><div>'+line('姓　　名','许闻舟')+line('性　　别','男')+line('年　　龄','22 岁')+line('身　　份','学生')+line('学籍状态','休学')+'</div><div class="cap">'+person(r)+'</div></div>'+
+  line('联系电话','<i class="block"></i>')+line('居住地址','<i class="block long"></i>')+line('实习经历','本次「狂欢」')+
+  '<div class="line remark"><em>备　　注</em><span>'+r.words.map(w=>'<i>'+w+'</i>').join('')+'</span></div>';
+ return '<div class="paperwrap '+(entry?'receipt':'')+'"><div class="paper"><div class="paperhead"><span>'+(entry?'第二联':'应聘材料')+'</span><b>'+tag+'</b><span>'+(entry?'留　存':'本人填写')+'</span></div><section>'+crop+'</section><div class="paperbottom"><span>'+(entry?'签收窗口':'本人签名')+'</span><i></i></div><div class="fold"></div></div>'+rub+'</div>';
+}
+const bookButton=()=>button('story','后日谈　<span>13</span> 篇',0,'',false, 'aria-label="翻阅十三人的后日谈"');
+const activeReturn=(r)=>S.history?button('archive','返回历次记录','',''):button('home','返回游戏大厅','','');
+function ending(r){
+ const cfg=presets[r.key],n=r.code==='N';
+ const primary=n?activeReturn(r):bookButton(),second=n?bookButton():activeReturn(r);
+ return '<div class="spread end"><button type="button" data-a="stage" class="paperlook" aria-label="放大纸面">'+slip(r)+'</button>'+
+  '<section class="endingtxt"><div class="endingtype"><i></i>ENDING <b>'+r.code+'</b></div><h1 class="'+(CODES[r.code].length>5?'longtitle':'')+'">'+CODES[r.code]+'</h1>'+
+  tabs(r)+'<div class="separator"></div><div class="prose">'+r.copy+'</div>'+
+  (r.key==='n'?'<div class="hand">「'+r.byline+'」</div>':r.code==='B'?'<div class="hand">'+r.byline+'</div>':'')+
+  '<div class="act">'+primary.replace('class=""','class="primary" data-default')+second+'</div>'+
+  '<div class="subact">'+(r.beats.length?button('again','↺　重看本段','','link'):'')+
+  (r.hero===LU?'<small>本人签收　／　'+(cfg.kept?'留灯':'接回')+'</small>':'')+'</div></section></div>';
+}
+function sceneLine(r){
+ const [name,quote]=r.beats[S.beat],dark=r.key==='b1';
+ const lines=dark?quote.replace('，纯粹的深渊','，<wbr>纯粹的深渊'):quote;
+ return '<section class="center actscene '+(dark?'black':'')+'">'+(name?eyebrow(name):'')+'<p class="linequote">'+lines+'</p>'+
+  '<div class="actions">'+button('next','继续　→','','primary',false,'data-default')+
+  button('end','跳至结局页','','ghost')+'</div>'+
+  '<div class="subact">'+(S.history?button('archive','返回历次记录','','link'):button('break','中断试演，回大厅','','link'))+'</div></section>';
+}
+function ask(){
+ const abyss=S.which==='b1';
+ return '<section class="center">'+eyebrow(abyss?'深渊之神':'省道')+'<h1 class="quote">'+(abyss?'「你想看真实的我吗？」':'「再往前走，就出去了。还走吗？」')+'</h1>'+
+ '<div class="actions">'+button('ask',abyss?'想':'离开','yes','ghost')+button('ask',abyss?'不想':'留下','no','ghost')+'</div>'+inline('请亲自作答。')+'</section>';
+}
+function onward(){
+ return '<section class="center">'+eyebrow('本局继续')+'<h1 class="quote">'+(S.which==='b1'?'深渊之神礼貌地离开了。':'你留在了省道上。')+'</h1>'+inline('操作权交还玩家。这里没有生成结局或后日谈。')+
+  '<div class="actions">'+button('picker','返回试演选段','','primary',false,'data-default')+'</div></section>';
+}
+function stop(r){
+ return '<section class="center">'+eyebrow(r.key==='j07'?'最后一页':'事件终止')+'<h1>本局结束</h1><p class="plain">'+r.did+'</p><div class="actions">'+activeReturn(r).replace('class=""','class="primary" data-default')+'</div></section>';
+}
+function stories(r){
+ const j=S.person,story=r.stories[j];
+ return '<div class="storygrid"><section class="storylist">'+eyebrow('人物后日谈')+
+ '<div class="people">'+r.stories.map((t,i)=>button('story',t.name,i,'person',false,'aria-pressed="'+(i===j)+'"')).join('')+'</div>'+
+ '<div class="booknote">'+PEOPLE[r.hero]+'　／　'+CODES[r.code]+'</div></section>'+
+ '<article class="letter"><div class="letterhead"><span>候场　／　后日谈</span><span>'+pad(j+1)+'　/　13</span></div>'+
+ '<div class="lettertxt"><h1>'+story.name+'</h1><p>'+story.line+'</p></div>'+
+ '<div class="letterend">'+button('story','←　上一篇',j-1,'',j===0)+button('story','下一篇　→',j+1,'',j===12,j!==12?'data-default':'')+'</div></article>'+
+ '<div class="bookfoot">'+button('end','返回结局页','','link',false,j===12?'data-default':'')+activeReturn(r)+'</div></div>';
+}
+function historyPage(){
+ const ids=[...S.seen],rows=S.rows;
+ return '<section class="archive"><div class="titleline"><div>'+eyebrow('游戏大厅')+'<h1>历次记录</h1></div>'+button('home','返回大厅','','ghost')+'</div>'+
+ '<div class="lineinfo">已见结局　'+(ids.length?ids.join('　·　'):'无')+'<span>共 '+rows.length+' 条经历</span></div>'+
+ '<div class="records">'+rows.map((r)=>{
+  const code=r.code,via=r.mode===1?'深渊之神':r.mode===2?'军方人造神明':r.hero===LU?'本人签收　·　'+presets[r.key].tag:'';
+  const title=code?CODES[code]:r.key==='j07'?'邪神书末页':'直接结束';
+  return '<article class="record"><div class="recCode">'+(code||'—')+'</div><div class="recText"><h2>'+title+'</h2><span>'+PEOPLE[r.hero]+'　·　'+DAY[r.phase]+'</span><small>'+recordRef(r)+(via?'　／　'+via:'')+'</small></div><div class="recBtns">'+
+    button('look',code?'结局页':'查看原因',r.rid)+
+    (code?button('rstory','后日谈',r.rid):'')+(r.beats.length?button('rplay','重看',r.rid):'')+'</div></article>';
+ }).join('')+'</div>'+inline('历次记录只供阅读。可载入的神仆节点在游戏大厅。')+'</section>';
+}
+function lobby(){
+ const n=S.node,latest=S.rows[0];
+ const older=n&&n.id!==latest.run;
+ return '<section class="lobby"><div class="titleline"><div>'+eyebrow('候场')+'<h1>游戏大厅</h1></div></div><div class="savebox">'+
+ '<div class="savehead"><b>神仆节点</b><span>'+(n?(older?'上一局':'本局')+'　／　第 '+pad(n.id)+' 局':'无有效节点')+'</span></div>'+
+ (n?'<p>'+PEOPLE[n.hero]+'　·　'+DAY[n.phase]+'　·　长桌</p>':'<p>没有可以载入的进度。</p>')+
+ inline(n?.valid?(older?'当前角色未保存。这一份属于上一局。':'载入后，回到神仆等待回答的时刻。'):n?'该局已经直接结束，节点停用。':latest.key==='j07'&&latest.was==='saved'?'本局的存档已被烧毁。':'未建立可供恢复的节点。')+
+ '<div class="act">'+button('load','载入','',n?.valid?'primary':'',!n?.valid,'data-default')+
+ button('archive','历次记录　<span>'+S.rows.length+'</span>','','',false,n?.valid?'':'data-default')+'</div></div>'+
+ '<div class="recent">'+word('最近一次　／　'+PEOPLE[latest.hero])+
+ '<div><span>'+(latest.code?'Ending '+latest.code+'　'+CODES[latest.code]:'本局结束')+'</span>'+button(latest.beats.length?'rplay':'look',latest.beats.length?'从头重看　→':'查看　→',latest.rid,'link')+'</div></div></section>';
+}
+function loaded(){
+ const n=S.node;
+ return '<section class="center">'+eyebrow('第 '+pad(n.id)+' 局　／　'+DAY[n.phase]+'　／　'+PEOPLE[n.hero])+'<h1 class="quote">神仆还在等你的回答。</h1>'+
+ '<p class="plain">已回到长桌。上一次结算的结果仍可查阅。</p><div class="actions">'+button('picker','从这一节点另试一次','','primary',false,'data-default')+button('home','返回大厅')+'</div>'+inline('仅模拟载入。选段用于代入此后的不同经历。')+'</section>';
+}
+function footer(){
+ const s=S.view,stage=['end','beat','stories','stop'].includes(s),current=S.current;
+ const location=S.history&&stage?'历次记录　·　只读':s==='loaded'?'神仆节点　·　载入试验':s==='ask'?'对白试写':s==='continue'?'本局继续':s==='archive'||s==='lobby'?'大厅试演':current?recordRef(current):'结算试演';
+ const helpText=s==='stories'?'← → 翻页　·　按姓名选读':s==='ask'?'选择后确认':s==='beat'?'确认继续　·　可跳至结局页':s==='end'?'点按纸面可放大':'仅在本页内保留';
+ return '<div>'+location+'</div><span>'+helpText+'</span>'+button('info','试演说明','','link');
+}
+function draw(){
+ const v=S.view,r=S.current;
+ document.body.className='v-'+v+(v==='beat'&&r?.key==='b1'?' abyss':'')+(v==='beat'&&r?.key==='c'?' pit':'');
+ $('nav').innerHTML=button('picker','试演选段','','link')+(v==='lobby'||v==='archive'?button('info','说明','','link'):v==='ask'||v==='beat'?button('info','说明','','link'):button('archive','历次记录','','link'));
+ $('page').innerHTML=({end:ending,beat:sceneLine,ask,continue:onward,stop,stories,archive:historyPage,lobby,loaded})[v](r);
+ $('foot').innerHTML=footer();
+ window.scrollTo(0,0);$('page').focus({preventScroll:true});
+}
+function dialog(name,title,body){
+ if($('dialog').open)dismiss();
+ S.modal=name;
+ $('dialog').className=name;
+ $('dialog').innerHTML='<div class="dtitle"><h2 id="dialogTitle">'+title+'</h2>'+button('close','关闭　×','','link')+'</div>'+body;
+ $('dialog').showModal();$('dialog').scrollTop=0;
+}
+function dismiss(){S.modal='';$('dialog').close()}
+function showPaper(){
+ if(S.view!=='end')return;
+ dialog('largepaper',S.current.hero===LU?'签收回执　／　局部':'个人简历　／　局部',slip(S.current));
+}
+function picker(){
+ const has=S.view==='loaded'&&S.loaded&&S.node?.valid;
+ const options=(has?'<option value="same">沿用刚载入的节点　·　'+PEOPLE[S.node.hero]+'</option>':'')+
+  '<option value="saved">本局已在第一晚保存</option><option value="unsaved">从未保存，也无旧节点</option><option value="older">本局尚未保存，保留上一局节点</option>';
+ dialog('menu','试演选段',inline('此处是制作对照。每次选段会代入一组样本，历次记录保留到网页关闭或刷新。')+
+   '<label class="slotlabel" for="slot">代入存档<select id="slot">'+options+'</select></label>'+
+   '<div id="menuKeys"></div>'+inline('从大厅载入后，可用同一节点重走不同结果。两次 DII 可以比较「留灯」和「接回」。'));
+ refreshKeys();$('slot').onchange=refreshKeys;
+}
+function refreshKeys(){
+ const order=['n','b1','b2','c','s','a','di','e','lamp','back','direct','j07'];
+ const same=$('slot').value==='same';
+ $('menuKeys').innerHTML=order.filter(k=>!same||who(k)===S.node.hero).map(k=>{
+ const x=presets[k];const t=x.code?CODES[x.code]:'本局结束';
+ return button('try','<strong>'+(x.code||'—')+'</strong><span>'+t+'<small>'+PEOPLE[who(k)]+'　／　'+x.tag+'</small></span>',k,'case')}).join('');
+}
+function help(){
+ dialog('help','试演说明',[
+  ['先看这张纸','普通死亡直接出现结局页。点按纸面放大。可回大厅，也能翻阅十三篇人物短文。结局页和后日谈都有独立入口。'],
+  ['分清三次死亡','选深渊之神的「想」可看 B 的固定黑屏原文。战胜神仆后同归于尽记 C。主角普通战死记 N。军方人造神明一段暂用生还样例，实际生死由剧情决定。选「不想」或留在省道不产生任何结局。'],
+  ['比较两次签收','试演 DII「留灯」，回大厅载入陆言第一晚的节点，沿用它再试 DII「接回」。在历次记录里分别翻到沈观澜和许闻舟。'],
+  ['试试烧档','选段顶部可设置三种存档状况。末页失败只删除本局已有的节点。仅明写直接结束则禁用本局节点。回看不会再次烧档。'],
+  ['中断与回看','已确定的演出可以中断。回到大厅后从最近一次记录重看，不再作答，也不追加记录。回看不提供读档。'],
+  ['使用键盘','新按一次确认键执行当前操作，可用 Tab 选择按钮，左右方向键翻阅短文。Esc 关闭浮层或返回。剧情选项需要亲自选择。'],
+  ['讨论稿 V0.1','只模拟收局后的呈现。角色经历、除固定原文外的文字与画面均为试配。只在本页内存中记账，不读写游戏存档。关闭或刷新即重置。正式动画、音效、战斗和存储恢复不在此原型内。']
+ ].map(([h,p])=>'<div class="para"><h3>'+h+'</h3><p>'+p+'</p></div>').join(''));
+}
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');
+ if(!b||b.disabled)return;
+ doIt(b.dataset.a,b.dataset.v);
+});
+$('dialog').addEventListener('cancel',()=>S.modal='');
+document.addEventListener('keydown',ev=>{
+ if(ev.repeat&&['Enter',' ','Escape','ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();return}
+ if($('dialog').open||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+ if(ev.key==='Escape'){ev.preventDefault();returnFrom();return}
+ if(S.view==='stories'&&['ArrowLeft','ArrowRight'].includes(ev.key)){ev.preventDefault();pageBy(S.person+(ev.key==='ArrowRight'?1:-1));return}
+ if(['Enter',' '].includes(ev.key)&&!ev.target.closest('button,select,input,[href]')){
+  ev.preventDefault();$('page').querySelector('[data-default]:not(:disabled)')?.click();
+ }
+});
+playChoice('n','saved');
+
+</script>
+</body></html>

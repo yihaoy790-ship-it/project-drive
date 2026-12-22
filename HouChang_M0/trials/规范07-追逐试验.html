@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候场 · 感知与追逐试验</title>
+<style>
+:root{--paper:#f5f2e9;--ink:#242e2b;--pale:#ebe6da;--muted:#625f56;--line:#c2beaf;--t:#155849;--r:#983f2d;--s:"Songti SC","Noto Serif CJK SC",serif;--m:ui-monospace,"SFMono-Regular",Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#d8d5cc;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:1120px;margin:clamp(0px,2vw,26px) auto;padding:clamp(16px,3.4vw,42px);background:var(--paper);box-shadow:0 10px 30px #1d30231c}
+header,.row,.tools,.range,.meta,footer,.switch,.title,.key,.notes{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{font-size:13px;letter-spacing:.1em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+header b:last-child{color:var(--r);letter-spacing:.04em}
+h1,h2,h3,p,figure{margin:0}
+.title{padding:16px 0 18px}
+h1{font:700 clamp(27px,3.6vw,38px)/1.45 var(--s);letter-spacing:.1em}
+button,select{appearance:none;border:1px solid var(--line);border-radius:2px;min-height:42px;cursor:pointer;touch-action:manipulation;color:inherit;background:transparent;font:inherit;padding:7px 11px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+@media(hover:hover){button:enabled:hover,select:hover{box-shadow:inset 0 0 0 1px currentColor}}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+nav button{display:flex;align-items:center;justify-content:center;gap:13px;padding:8px 4px;font-size:16px;letter-spacing:.08em}
+nav b{font:14px var(--m);opacity:.86}
+nav [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#brief{padding:14px 0 15px;font-size:15px}
+article{display:grid;grid-template-columns:minmax(0,1.81fr) minmax(304px,1fr);gap:clamp(20px,2.5vw,30px)}
+article>*{min-width:0}
+figure{background:#172928;color:#eee6ce}
+.meta{font:13px/1.3 var(--m);padding:14px 17px 2px}
+.meta b{color:#a6c5b8;letter-spacing:.1em}
+canvas{display:block;width:100%;height:auto;aspect-ratio:15/9}
+.key{justify-content:center;gap:18px;flex-wrap:wrap;padding:0 12px 14px;font-size:13px}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key i{width:11px;height:11px;background:#86e0c3;border-radius:100%}
+.key span:nth-child(2) i{border-radius:0;background:#f28c6a}
+.key span:nth-child(3) i{background:none;border:1.5px dashed #ffda8c}
+.key span:nth-child(4) i{background:none;border:3px double #89bded}
+#news{border:1px solid var(--line);border-top:0;min-height:54px;background:#ede9de;display:flex;align-items:center;padding:10px 14px;gap:12px;line-height:1.5}
+#news b{color:var(--r);white-space:nowrap}
+#say{font-size:14px}
+.range{padding:10px 0 7px;font:13px var(--m);font-variant-numeric:tabular-nums}
+input[type=range]{margin:0;min-width:0;width:100%;height:28px;accent-color:var(--t);cursor:pointer}
+.tools{display:grid;grid-template-columns:1.35fr 1fr 1.25fr 1fr;gap:6px}
+#play{background:var(--t);border-color:var(--t);color:white;font-weight:600}
+#speed{white-space:nowrap;font:14px var(--m);padding:6px;text-align:center}
+.switch{font-size:13px;margin-top:12px;color:var(--muted)}
+.switch label{display:flex;align-items:center;gap:6px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--t);margin:0}
+h2{font:700 18px/1.4 var(--s);letter-spacing:.09em}
+.row{border-top:2px solid var(--ink);padding:10px 0}
+.row small{font:12px var(--m);color:var(--muted)}
+legend{padding:0 0 6px;color:var(--muted);font-size:14px}
+fieldset{border:0;padding:0;margin:0 0 12px;min-width:0}
+.opts{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.opts button{font-size:14px;padding:6px 3px;min-height:40px}
+.opts button[aria-pressed=true]{color:white;background:var(--t);border-color:var(--t)}
+#outcome{padding:10px 13px;border-left:3px solid var(--r);background:#ece6da;font-size:14px;line-height:1.55;margin:5px 0 18px}
+#outcome strong{color:var(--r);margin-right:7px}
+dl{margin:0;font-size:14px}
+dl div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:7px 0}
+dt{color:var(--muted)}
+dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+details{border-top:1px solid var(--line);margin-top:12px;font-size:14px}
+summary{padding:11px 0;cursor:pointer;font-weight:600}
+#advanced{padding:0}
+section{margin-top:23px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:0 25px}
+#list button{display:flex;align-items:flex-start;text-align:left;border:none;border-radius:0;border-bottom:1px solid var(--line);font-size:14px;padding:10px 6px;line-height:1.5;gap:12px}
+#list button.now{background:#dee8dc}
+#list time{font:600 13px/1.6 var(--m);min-width:42px;color:var(--t);text-align:right}
+#list button:not(.past){color:#6a675d}
+footer{margin-top:18px;padding-top:14px;align-items:flex-start;color:var(--muted);font-size:13px;border-top:1px solid var(--ink)}
+footer span{color:var(--r);font:600 15px var(--m)}
+@media(max-width:830px){article{grid-template-columns:1fr;gap:17px}main{margin:0 auto;max-width:690px}.key{gap:15px}#vars,#extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 15px}#vars fieldset:only-child,#vars fieldset:first-child:nth-last-child(3){grid-column:1/-1}#list{grid-template-columns:1fr}}
+@media(max-width:545px){body{font-size:14px}.row{padding:9px 0}header{font-size:12px}.title{padding:12px 0}nav button{font-size:14px;letter-spacing:0;gap:5px;min-height:41px}nav b{font-size:11px}#brief{font-size:14px;padding:11px 0}.key{gap:10px;font-size:11px;padding:0 5px 9px}.key span{gap:4px}.key i{width:9px;height:9px}.meta{font-size:12px;padding:11px 10px 4px}#news{padding:8px 10px;gap:9px;min-height:51px}#say{font-size:13px}.tools button{padding:7px 3px;min-height:43px}.switch{font-size:12px;margin-top:9px}.range{padding:6px 0 5px}#vars,#extra{gap:0 9px}legend{font-size:13px}#vars fieldset[data-k=wall],#vars fieldset[data-k=volume],#extra fieldset{grid-column:1/-1}.opts button{font-size:13px}.title button{padding:5px 10px;font-size:13px}h2{font-size:17px}#outcome{font-size:13px}section{margin-top:10px}}
+@media(max-width:360px){main{padding:12px}nav b{display:none}.key{gap:6px}.switch{flex-wrap:wrap;gap:4px}.row small{font-size:11px}#vars{grid-template-columns:1fr}nav{gap:3px}.title button{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>候场　/　场地试验　07</b><b>V0.2　已确认</b></header>
+<div class="title"><h1>感知与追逐</h1><button id="reset">恢复默认</button></div>
+<nav aria-label="试验场地">
+<button data-s="0"><b>01</b>绕柱</button><button data-s="1"><b>02</b>隔断</button>
+<button data-s="2"><b>03</b>窄口</button><button data-s="3"><b>04</b>队尾</button>
+</nav>
+<p id="brief"></p>
+<article>
+<div>
+<figure>
+<div class="meta"><b id="zone"></b><span id="clock"></span></div>
+<canvas id="stage" width="1500" height="900" role="img" aria-label="单层站厅的整格试走回放"></canvas>
+<figcaption class="key"><span><i></i>队伍</span><span><i></i>追兵</span><span><i></i>最后目击</span><span><i></i>声源</span></figcaption>
+</figure>
+<div id="news" role="status"><b id="state"></b><span id="say"></span></div>
+<div class="range"><span id="at"></span><input type="range" id="seek" min="0" step="1" value="0" aria-label="拖动回放进度"><span id="end"></span></div>
+<div class="tools"><button id="play">播放</button><button id="rewind">回起点</button><button id="next">下一处</button><button id="speed" title="切换回放倍率" aria-label="切换回放倍率">1×</button></div>
+<div class="switch"><label><input id="layers" type="checkbox" checked>显示追兵视野和线索</label><span>拖动时间条可逐帧查看</span></div>
+</div>
+<aside>
+<div class="row"><h2>试验条件</h2><small>切换即从起点重算</small></div>
+<div id="vars"></div>
+<p id="outcome"></p>
+<div class="row"><h2>追兵的判断</h2><small id="where"></small></div>
+<dl>
+<div><dt>眼前的人</dt><dd id="eye"></dd></div>
+<div><dt>最后目击</dt><dd id="last"></dd></div>
+<div><dt>待查声源</dt><dd id="noise"></dd></div>
+<div><dt>当前去向</dt><dd id="goal"></dd></div>
+<div><dt id="timeLabel">连续目击</dt><dd id="delay"></dd></div>
+</dl>
+<details id="advanced"><summary>仅本次试验调整确认与搜索时间</summary><div id="extra"></div></details>
+</aside>
+</article>
+<section>
+<div class="row"><h2>过程记录</h2><small>点一行，回到当时</small></div>
+<div id="list"></div>
+</section>
+<footer><p>本页用全图视角对照普通追兵的四种反应。坐标从左上开始，横向向右，纵向向下。地格边长 0.8 米。格线、视野、声源和记录仅供验收。接触即结束本次试走，未连接战斗、存档或剧情。暂停只控制回放。</p><span>07</span></footer>
+</main>
+<script>
+'use strict';
+// 物理层只用整数格。回放每秒保留 60 个观察时刻，路径用未取整的行程。
+const HZ=60,W=15,H=9, XY=(x,y)=>({x,y}), key=p=>p.y*W+p.x;
+const same=(p,q)=>p&&q&&p.x===q.x&&p.y===q.y, diff=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+const D=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+const add=(p,d)=>XY(p.x+D[d][0],p.y+D[d][1]);
+const heading=(p,q)=>((Math.round(Math.atan2(q.y-p.y,q.x-p.x)*4/Math.PI)+8)%8);
+const tiles=(p,n)=>n===1?[p]:[p,XY(p.x+1,p.y),XY(p.x,p.y+1),XY(p.x+1,p.y+1)];
+const defaults=[
+ {pace:'walk',look:0.4,wait:3},
+ {wall:'glass',volume:6,dist:4,shade:0,look:0.4,wait:3},
+ {size:2,gap:1,extra:0,look:0.4,wait:3},
+ {count:1,pace:'run',look:0.4,wait:3}
+];
+function room(id,opts={}){
+ const c=Object.assign({},defaults[id],opts), n=c.size||1, solid=new Set();
+ const start=[XY(2,4),XY(4,4),XY(4-n,5-n),XY(3,4)][id];
+ const leader=[XY(8,4),XY(4+(c.dist||4),4),XY(10,4),XY(10,4)][id];
+ const party=Array.from({length:c.count||1},(_,i)=>XY(leader.x+i,leader.y));
+ let route=[],elapsed=0;
+ if(id===0||id===3){
+  for(let y=2;y<=3;y++)solid.add(key(XY(leader.x-1,y)));
+  for(let x=leader.x+1;x<=13;x++)solid.add(key(XY(x,3)));
+  let p=leader;
+  elapsed=id===0 ? .6 : 0;
+  for(let d of [6,6,0,0,0]){
+   let fast=c.pace==='run'&&(id===3||d===0);
+   elapsed+=.8/(fast?3:1.5);p=add(p,d);
+   route.push({tick:Math.round(elapsed*HZ),p,vol:fast?6:2});
+  }
+ }
+ const inside=p=>p.x>0&&p.x<W-1&&p.y>0&&p.y<H-1&&!solid.has(key(p));
+ function seam(y){
+  if(id===1)return y===4?c.wall:'solid';
+  if(id===2)return y===4||(y===3&&c.gap===2)||(y>=6&&c.extra)?'open':'solid';
+  return 'none';
+ }
+ function mat(p,q){
+  if(!inside(p)||!inside(q))return 'solid';
+  if(p.x!==q.x&&Math.min(p.x,q.x)===6)return seam(p.y);
+  return 'none';
+ }
+ function edge(p,q,mode){
+  const k=mat(p,q);
+  if(k==='solid')return false;
+  if(mode==='eye')return k!=='curtain'&&k!=='door';
+  return k!=='glass'&&k!=='door';
+ }
+ function local(p,q,mode){
+  if(p.x===q.x||p.y===q.y)return edge(p,q,mode);
+  const a=XY(p.x,q.y),b=XY(q.x,p.y);
+  return edge(p,a,mode)&&edge(a,q,mode)&&edge(p,b,mode)&&edge(b,q,mode);
+ }
+ // 格中心至格中心。过角时同时核对两条直角路线。
+ function line(p,q){
+  let a=p,dx=Math.abs(q.x-p.x),dy=Math.abs(q.y-p.y),ix=0,iy=0;
+  while(ix<dx||iy<dy){
+   let det=(2*ix+1)*dy-(2*iy+1)*dx;
+   let b=XY(a.x+(det<=0?Math.sign(q.x-p.x):0),a.y+(det>=0?Math.sign(q.y-p.y):0));
+   if(!local(a,b,'eye'))return false;
+   if(det<=0)ix++;if(det>=0)iy++;
+   a=b;
+  }
+  return true;
+ }
+ function view(me,dir,p){
+  let best=Infinity;
+  if(!inside(p))return best;
+  for(let a of tiles(me,n)){
+   let x=p.x-a.x,y=p.y-a.y,f=D[dir],r=x*x+y*y;
+   if(!r||r>(c.shade?16:64))continue;
+   if(x*f[0]+y*f[1]<Math.abs(x*f[1]-y*f[0]))continue;
+   if(r<best&&line(a,p))best=r;
+  }
+  return best;
+ }
+ const touching=(me,p)=>tiles(me,n).some(a=>Math.max(Math.abs(a.x-p.x),Math.abs(a.y-p.y))===1&&local(a,p,'hand'));
+ // 沿正向格边传播。代价达上限时可听，绝不穿过实墙。
+ function cost(src,me,limit=10){
+  if(!inside(src))return Infinity;
+  let dist=new Map([[key(src),0]]),todo=[src],goals=new Set(tiles(me,n).map(key));
+  while(todo.length){
+   let a=todo.shift(),v=dist.get(key(a));
+   for(let d=0;d<8;d+=2){
+    let b=add(a,d),k=mat(a,b);
+    if(k==='solid')continue;
+    let z=v+1+((k==='glass'||k==='door')?3:0);
+    if(z<=limit&&z<(dist.get(key(b))??Infinity)){dist.set(key(b),z);todo.push(b)}
+   }
+  }
+  return Math.min(...Array.from(goals,k=>dist.get(k)??Infinity));
+ }
+ function stepOK(a,b){
+  const hasGate=id===1||id===2,dx=b.x-a.x,dy=b.y-a.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))!==1)return false;
+  // 过门只准正进正退。已骑在门槛上的 2×2 不能沿门缝平移。
+  if(hasGate&&dy&&Math.min(a.x,b.x)<=6&&Math.max(a.x,b.x)+n-1>=7)return false;
+  const from=tiles(a,n),to=tiles(b,n);
+  return from.every((p,i)=>local(p,to[i],'walk'));
+ }
+ // 沿能走的通路找真实最短路。没有路，选当前可达区域里最靠近线索的格。
+ const neighbours=new Map(),paths=new Map();
+ function links(p){
+  if(!neighbours.has(key(p)))neighbours.set(key(p),D.map((_,d)=>add(p,d)).filter(q=>stepOK(p,q)));
+  return neighbours.get(key(p));
+ }
+ function path(from,to,purpose){
+  let memo=key(from)+'/'+key(to)+'/'+purpose;
+  if(paths.has(memo))return paths.get(memo);
+  let open=[{p:from,g:0,first:null}],seen=new Map([[key(from),0]]),best=Infinity,result=null;
+  while(open.length){
+   open.sort((a,b)=>a.g-b.g||key(a.p)-key(b.p));
+   const cur=open.shift(),p=cur.p;
+   if(cur.g>seen.get(key(p))+1e-7)continue;
+   let dist=purpose==='home'?diff(p,to):Math.min(...tiles(p,n).map(a=>diff(a,to)));
+   if(purpose==='touch'&&dist===0)continue;
+   if(purpose==='touch'?touching(p,to):dist===0){result=cur.first;break}
+   if(dist<best){best=dist;result=cur.first}
+   for(const q of links(p)){
+    let val=cur.g+diff(p,q);
+    if(val+1e-7<(seen.get(key(q))??Infinity)){
+     seen.set(key(q),val);open.push({p:q,g:val,first:cur.first||q});
+    }
+   }
+  }
+  paths.set(memo,result);
+  return result;
+ }
+ return {id,c,n,start,party,route,solid,inside,seam,mat,view,line,cost,stepOK,path,touching};
+}
+const words={idle:'守候',glimpse:'察觉',inspect:'查看',track:'追逐',blind:'丢失',search:'搜索',return:'归位',contact:'接触'};
+const loc=p=>p?'（'+p.x+'，'+p.y+'）':'—';
+function run(g){
+ const {id,c,n,route}=g,log=[],frames=[];
+ let people=g.party.slice(),me=g.start,dir=0,tick=0,mode='idle',confirmed=false;
+ let last=null,noise=null,goal=null,move=null,seenFrom=null,focus=-1,scan=null,base=0,finish=0,heard=null,contact=-1;
+ const emit=(s,event)=>log.push({t:tick,text:s,event});
+ const status=(m,s)=>{if(mode!==m){mode=m;emit(s,m)}};
+ function search(){
+  if(mode==='search')return;
+  scan=tick;base=dir;goal=null;
+  status('search','到达可查的位置，停步环顾。');
+ }
+ function investigate(p){
+  goal=p;noise=null;scan=null;
+  if(mode==='inspect')emit('转查新的声源'+loc(p)+'。','shift');
+  else status('inspect','按步速前往'+loc(p)+'查看。');
+ }
+ function retire(){
+  last=noise=scan=null;confirmed=false;goal=g.start;
+  status('return','放弃本次搜索，返回原岗位。');
+ }
+ function commitMotion(){
+  if(!move||move.end>tick+1e-7)return;
+  const next=move.p;
+  if(!people.some(p=>tiles(next,n).some(a=>same(a,p)))){
+   me=next;finish=move.end;
+  }else finish=0;
+  move=null;
+ }
+ function plan(){
+  if(move||!goal||mode==='contact')return;
+  let to=goal,kind=mode==='track'?'touch':mode==='return'?'home':'point';
+  let q=g.path(me,to,kind);
+  if(!q){
+   if(mode==='return'){goal=null;dir=0;status('idle','回到岗位，恢复守候。');return}
+   if(mode==='track'){
+    dir=heading(me,to);
+    if(log.at(-1)?.event!=='blocked')emit('能看见人，通路被挡住。','blocked');
+    return;
+   }
+   if(mode==='blind'){
+    emit('最后目击点已查到，或已无路可近。','reached');
+    if(noise&&!tiles(me,n).some(p=>same(p,noise))){investigate(noise);plan();return}
+   }
+   noise=null;search();return;
+  }
+  dir=heading(me,q);
+  const speed=mode==='track'||mode==='blind'?2.4:1.2;
+  const at=finish>tick-1?finish:tick;
+  move={p:q,end:at+.8*HZ*diff(me,q)/speed};
+ }
+ for(tick=0;tick<=HZ*20;tick++){
+  let pulses=[];
+  for(const r of route)if(r.tick===tick){
+   people=[r.p,...people.slice(0,-1)];
+   pulses=people.map(p=>({p,v:r.vol}));
+  }
+  if(id===1&&tick===24&&c.volume)pulses.push({p:people[0],v:c.volume});
+  commitMotion();
+  if(mode==='search')dir=(base+2*Math.floor((tick-scan)/(HZ*c.wait/4)))%8;
+  contact=people.findIndex(p=>g.touching(me,p));
+  let visible=people.map(p=>g.view(me,dir,p));
+  let who=visible[focus]<Infinity?focus:visible.indexOf(Math.min(...visible));
+  if(visible[who]===Infinity)who=-1;
+  const hit=who<0?null:people[who];
+  let pulse=null;
+  if(pulses.length){
+   pulse=pulses.map(a=>({...a,cost:g.cost(a.p,me,a.v)})).sort((a,b)=>(b.v-b.cost)-(a.v-a.cost))[0];
+   if(pulse.cost<=pulse.v){heard={...pulse,t:tick};
+    if(!hit&&contact<0){
+     emit('听见'+loc(pulse.p)+'的声响，花费 '+pulse.cost+' / '+pulse.v+'。','sound');
+     if(mode==='blind')noise=pulse.p;
+     else if(mode!=='glimpse')investigate(pulse.p);
+    }
+   }else if(id===1)emit('声响没有传到追兵所在处。','quiet');
+  }
+  if(contact>=0){
+   status('contact',(contact?'队员与追兵':'主角与追兵')+'形成近身接触，提交一次遭遇。');
+   goal=null;move=null;
+  }else if(hit){
+   noise=null;last=hit;scan=null;
+   if(focus!==who&&people.length>1)emit('视线落在'+(who===0?'主角':who===people.length-1?'队尾':'中间队员')+'身上。','focus');
+   focus=who;
+   if(!confirmed){
+    if(seenFrom===null)seenFrom=tick;
+    status('glimpse','第一次看见人，开始计时。');
+    if(!move)dir=heading(me,hit);
+    goal=null;
+    if(tick-seenFrom>=Math.round(HZ*c.look)){
+     confirmed=true;emit('连续目击满 '+c.look.toFixed(1)+' 秒，确认队伍。','confirm');
+    }
+   }
+   if(confirmed){
+    status('track','追向当前亲眼看到的位置。');goal=hit;
+   }
+  }else{
+   focus=-1;seenFrom=null;
+   if(mode==='track'){
+    goal=last;status('blind','视线被截断，先去最后目击点'+loc(last)+'。');
+   }else if(mode==='glimpse'){
+    emit('尚未确认就断视，清零连续目击时间。','short');
+    investigate(pulse&&pulse.cost<=pulse.v?pulse.p:last);
+   }else if(mode==='search'&&tick-scan>=Math.round(HZ*c.wait))retire();
+  }
+  plan();
+  frames.push({tick,people,me,dir,mode,last,noise,goal,seen:hit,focus,confirmed,heard,
+    pulse,contact,events:log.length,scan:mode==='search'?(c.wait-(tick-scan)/HZ):null,
+    look:seenFrom===null?0:Math.min(c.look,(tick-seenFrom)/HZ)});
+  if(contact>=0)break;
+  if(mode==='idle'&&tick>=HZ*4&&(!route.length||tick>route.at(-1).tick+HZ))break;
+  if(log.at(-1)?.event==='blocked'&&tick>=log.at(-1).t+HZ*2)break;
+ }
+ return {frames,log};
+}
+const $=id=>document.getElementById(id),canvas=$('stage'),ctx=canvas.getContext('2d');
+const ink='#182c2b',tone='#ebe3c9',mint='#98e9c6',rust='#ff9977',gold='#ffdb83',blue='#9ed4ff';
+const mid=p=>[p.x*50+25,p.y*50+25];
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function disc(x,y,r,c,fill=true,w=2){
+ ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+ if(fill){ctx.fillStyle=c;ctx.fill()}else{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+}
+function lines(pts,color,w=2,fill=false){
+ ctx.beginPath();pts.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...p));
+ if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+}
+function lbl(v,x,y,col,size=16,bold=false){
+ ctx.font=(bold?'bold ':'')+size+'px system-ui,"Noto Sans CJK SC",sans-serif';
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=col;ctx.fillText(v,x,y);
+}
+function plot(f){
+ const g=map, overlay=$('layers').checked;
+ ctx.setTransform(2,0,0,2,0,0);ctx.setLineDash([]);ctx.lineJoin='round';
+ rect(0,0,750,450,'#172928');
+ for(let y=1;y<=7;y++)for(let x=1;x<=13;x++){
+  let p=XY(x,y),u=50*x,v=50*y;
+  const exposed=overlay&&g.view(f.me,f.dir,p)<Infinity;
+  rect(u,v,49,49,exposed?'#694b3c':g.c.shade?'#203333':((x+y)%2?'#304744':'#2e4542'));
+  if(g.solid.has(key(p))){
+   rect(u,v,50,50,'#a7b0a0');rect(u+3,v+3,44,44,'#54635b');
+   for(let i=0;i<=40;i+=10){
+    lines([[u+4,v+4+i],[u+4+i,v+4]],'#96a18f',1.5);
+    lines([[u+46-i,v+46],[u+46,v+46-i]],'#96a18f',1.5);
+   }
+  }else if(exposed)disc(u+25,v+25,1.6,'#f5b18a91');
+ }
+ for(let i=1;i<=13;i++)lbl(i,i*50+25,25,'#b7c7b8',20);
+ for(let i=1;i<=7;i++)lbl(i,24,i*50+25,'#b7c7b8',20);
+ lines([[50,50],[700,50],[700,400],[50,400],[50,50]],'#98a898',2.5);
+ for(let [x,y,a,b] of [[50,50,1,1],[700,50,-1,1],[50,400,1,-1],[700,400,-1,-1]])
+  lines([[x+a*18,y],[x,y],[x,y+b*18]],tone,3);
+ if(g.id===1||g.id===2){
+  for(let y=1;y<=7;y++){
+   let k=g.seam(y),v=y*50;
+   if(k==='solid'){rect(344,v,12,50,'#ccd0b8');rect(348,v,4,50,'#899480')}
+   if(k==='door'){
+    rect(342,v,16,50,'#d4ad70');rect(349,v,3,47,'#654731');disc(355,v+37,3,ink);
+   }
+   if(k==='glass'){
+    rect(343,v,14,50,'#84cceb42');rect(343,v,2.5,50,blue);rect(354,v,2.5,50,blue);
+    for(let j of [18,26])lines([[343,v+j+11],[357,v+j-5]],blue,2);
+   }
+   if(k==='curtain'){
+    const pts=Array.from({length:11},(_,i)=>[350+(i%2?6:-6),v+5*i]);
+    lines(pts,'#d8b2df',4);
+   }
+   if(k==='open'){
+    if(g.seam(y-1)!=='open')rect(338,v,24,3,tone);
+    if(g.seam(y+1)!=='open')rect(338,v+47,24,3,tone);
+   }
+  }
+ }
+ const mapLabel=['站台柱后','隔断两侧','东西通道','窄巷转角'][g.id];
+ if(overlay) {
+  let [a,b]=mid(f.me);
+  if(f.goal){
+   const [jx,jy]=mid(f.goal);
+   ctx.setLineDash([6,6]);lines([[a+(g.n-1)*25,b+(g.n-1)*25],[jx,jy]],'#ffedbb99',1.8);ctx.setLineDash([]);
+  }
+  if(f.last){
+   const [x,y]=mid(f.last);ctx.setLineDash([6,4]);disc(x,y,21,gold,false,3);ctx.setLineDash([]);
+  }
+  const sound=f.noise||(f.heard&&f.tick-f.heard.t<34?f.heard.p:null)||(f.pulse&&f.pulse.p);
+  if(sound){
+   let [x,y]=mid(sound);
+   disc(x,y,19,blue,false,2.5);disc(x,y,25,blue,false,1.8);
+  }
+ }
+ f.people.slice().reverse().forEach((p,i)=>{
+  let [x,y]=mid(p),isMain=i===f.people.length-1;
+  disc(x,y,16,'#142f2b');disc(x,y,13,isMain?mint:'#347e69');disc(x,y,14,mint,false,2.4);
+  if(!isMain)lbl(f.people.length-i,x,y+1,tone,17,true);
+  else{disc(x,y-3.5,4,ink);lines([[x-6,y+6],[x-5,y+3],[x,y+1],[x+5,y+3],[x+6,y+6]],ink,3)}
+ });
+ let [x,y]=mid(f.me),n=g.n;
+ x+=25*(n-1);y+=25*(n-1);
+ const h=25*n-8;
+ rect(x-h,y-h,h*2,h*2,rust);rect(x-h+3,y-h+3,h*2-6,h*2-6,'#642f25');
+ if(n>1){rect(x-h+3,y-1,2*h-6,2,rust);rect(x-1,y-h+3,2,2*h-6,rust);disc(x,y,17,'#642f25')}
+ ctx.save();ctx.translate(x,y);ctx.rotate(f.dir*Math.PI/4);
+ lines([[11,0],[-8,-10],[-4,0],[-8,10]],'#ffbd99',2,true);
+ ctx.restore();
+ let material={glass:'完好玻璃',solid:'整面实墙',door:'关闭的门',curtain:'软布帘',open:'敞开门洞'};
+ lbl(mapLabel,103,425,'#b7c7b8',20);
+ let tag=[g.c.pace==='run'?'跑过柱背':'步行离开',(g.c.shade?'暗处 · ':'明处 · ')+material[g.c.wall],g.n+'×'+g.n+' 追兵',g.c.count+' 人队伍'][g.id];
+ ctx.save();ctx.fillStyle='#e1d9bd';ctx.textAlign='right';ctx.font='20px system-ui,sans-serif';ctx.fillText(tag,696,425);ctx.restore();
+ canvas.setAttribute('aria-label',mapLabel+'。队首'+loc(f.people[0])+'，追兵'+loc(f.me)+'，'+words[f.mode]+'。');
+}
+const specs={
+ pace:['移动方式',[['walk','步行'],['run','奔跑']]],
+ wall:['两人之间的隔断',[['glass','玻璃'],['curtain','布帘'],['door','关门'],['solid','实墙'],['open','开门']]],
+ volume:['一次声响的传播上限',[[0,'无声'],[2,'轻响 2'],[6,'响动 6'],[10,'巨响 10']]],
+ dist:['相距多远',[[4,'四格'],[5,'五格']]],
+ shade:['目标所在处',[[0,'明处'],[1,'暗处']]],
+ size:['追兵占地',[[1,'1×1'],[2,'2×2']]],
+ gap:['正门净宽',[[1,'一格'],[2,'两格']]],
+ extra:['下方绕路',[[0,'封闭'],[1,'开放']]],
+ count:['队伍人数',[[1,'单人'],[3,'三人']]],
+ look:['初次确认',[[.2,'0.2 秒'],[.4,'0.4 秒'],[.6,'0.6 秒']]],
+ wait:['原地环顾',[[1,'1 秒'],[3,'3 秒'],[5,'5 秒']]]
+};
+const brief=[
+ '先向北走两步，借柱子挡住视线，再向东走三步或跑三步。留意追兵第一次在什么地方转弯。',
+ '试走开始 0.4 秒后，在主角处测试一次声响。换一道隔断，比较追兵能否看见、听见、走过去。',
+ '两人之间有一扇敞开的门。保持门宽，改变追兵的体型，再打开下方通道看它会不会绕路。',
+ '队首向北移进转角，随后往东离开。同一路线，试试只让队尾多露面两步。'
+];
+let scene=0,settings=defaults.map(x=>({...x})),map,sim,idx=0,frameID=0,rate=1,playing=false,clock0=0,from=0;
+const seconds=t=>(t/HZ).toFixed(2), opt=k=>settings[scene][k];
+function controls(){
+ for(const id of ['vars','extra'])$(id).replaceChildren();
+ for(let k in settings[scene]){
+  const [label,choices]=specs[k],group=document.createElement('fieldset'),legend=document.createElement('legend'),bar=document.createElement('div');
+  group.dataset.k=k;legend.textContent=k==='pace'&&scene===0?'绕到柱背后':label;
+  bar.className='opts';bar.style.setProperty('--n',choices.length);
+  for(const [v,l] of choices){
+   const b=document.createElement('button');
+   b.type='button';b.textContent=l;b.dataset.val=String(v);
+   b.setAttribute('aria-pressed',String(opt(k)===v));
+   b.onclick=()=>{if(opt(k)===v)return;settings[scene][k]=v;
+    for(let a of bar.children)a.setAttribute('aria-pressed',String(a===b));
+    compute();
+   };bar.append(b);
+  }
+  group.append(legend,bar);$(['look','wait'].includes(k)?'extra':'vars').append(group);
+ }
+}
+function summary(){
+ const has=e=>sim.log.some(a=>a.event===e),caught=has('contact'),when=e=>seconds(sim.log.find(a=>a.event===e).t);
+ let s='';
+ if(scene===0){
+  if(caught)s='追兵先到旧位置，再循声折回，'+when('contact')+' 秒接触队伍。';
+  else if(has('return'))s='追兵在 '+when('search')+' 秒停下环顾，'+when('return')+' 秒放弃。步行声没有传过去。';
+  else s='追兵保留最后目击点，仍在寻找。';
+ }else if(scene===1){
+  let cost=map.cost(map.party[0],map.start,10);
+  let he=opt('volume')===0?'未发声':!Number.isFinite(cost)?'声音被墙截断':'声路花费 '+cost+'，'+(cost<=opt('volume')?'听得到':'听不到');
+  s=(sim.frames[0].seen?'起初能看见':'起初看不见')+'。'+he+'。'+(!sim.frames[0].seen&&has('confirm')?'靠近后才看见。':'')+(caught?'能通过并接触。':has('blocked')?'只能守在隔断前。':has('inspect')?'走到近侧查看后返回。':'没有移动。');
+ }else if(scene===2){
+  const around=sim.frames.some(f=>f.me.y>=6);
+  s=caught?(around?'从下方绕行':'从正门通过')+'，'+when('contact')+' 秒接触。':'能看到队伍，身体过不了窄门。追兵在门外守候。';
+ }else{
+  let t=sim.frames.find(f=>!f.seen)?.tick;
+  s='连续露面 '+seconds(t??0)+' 秒。'+(has('confirm')?'达到确认时间，追兵开始追跑。':'来不及确认，追兵只步行查看。');
+ }
+ $('outcome').innerHTML='<strong>本次结果</strong>'+s;
+}
+function compute(){
+ stop();map=room(scene,settings[scene]);sim=run(map);
+ $('list').replaceChildren();
+ sim.log.forEach(a=>{
+  const b=document.createElement('button'),tm=document.createElement('time'),s=document.createElement('span');
+  tm.textContent=seconds(a.t);s.textContent=a.text;b.append(tm,s);
+  b.onclick=()=>{stop();draw(a.t);if(innerWidth<=830)canvas.scrollIntoView({block:'center'})};$('list').append(b);
+ });
+ if(!sim.log.length){
+   const p=document.createElement('p');p.textContent='没有可见的人或可听的声音，追兵保持原位。';$('list').append(p);
+ }
+ $('seek').max=sim.frames.length-1;
+ $('end').textContent=seconds(sim.frames.length-1)+'s';summary();draw(0);
+}
+function draw(i){
+ idx=Math.max(0,Math.min(i,sim.frames.length-1));let f=sim.frames[idx];
+ $('at').textContent=seconds(idx)+'s';$('clock').textContent=seconds(idx)+' s';
+ $('seek').value=idx;$('seek').setAttribute('aria-valuetext',seconds(idx)+' 秒');
+ $('state').textContent=words[f.mode];$('say').textContent=sim.log[f.events-1]?.text||'追兵正在原地守候。';
+ $('where').textContent='位置 '+loc(f.me);
+ $('eye').textContent=f.focus===-1?'无人可见':f.focus===0?'主角':f.focus===f.people.length-1?'队尾':'中间队员';
+ $('last').textContent=loc(f.last);
+ $('noise').textContent=f.noise?loc(f.noise):f.mode==='inspect'&&f.heard&&same(f.goal,f.heard.p)?loc(f.goal)+'　正查看':'—';
+ $('goal').textContent=f.goal?loc(f.goal):f.mode==='search'?'原地环顾':f.mode==='contact'?'提交遭遇':'—';
+ $('timeLabel').textContent=f.scan!==null?'搜索剩余':'连续目击';
+ $('delay').textContent=f.scan!==null?f.scan.toFixed(2)+' 秒':f.confirmed?'已确认':f.look.toFixed(2)+' / '+opt('look').toFixed(1)+' 秒';
+ $('next').disabled=idx===sim.frames.length-1;
+ $('play').textContent=playing?'暂停':idx===sim.frames.length-1?'重播':'播放';
+ let logs=$('list').querySelectorAll('button');
+ logs.forEach((el,j)=>{el.classList.toggle('past',j<f.events);el.classList.toggle('now',j===f.events-1)});
+ plot(f);
+}
+function stop(){
+ playing=false;cancelAnimationFrame(frameID);frameID=0;
+ $('play').textContent=idx===sim?.frames.length-1?'重播':'播放';
+}
+function loop(now){
+ if(!playing)return;
+ const t=from+Math.floor((now-clock0)*rate*HZ/1000);
+ if(t>=sim.frames.length-1){stop();draw(sim.frames.length-1);return}
+ if(t>idx)draw(t);frameID=requestAnimationFrame(loop);
+}
+function toggle(){
+ if(playing){stop();return}
+ if(idx===sim.frames.length-1)draw(0);
+ playing=true;from=idx;clock0=performance.now();$('play').textContent='暂停';frameID=requestAnimationFrame(loop);
+}
+function pick(i){
+ scene=i;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.s)===scene)));
+ $('zone').textContent='0'+(i+1)+' / '+['绕柱','隔断','窄口','队尾'][i];$('brief').textContent=brief[i];
+ controls();compute();
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>pick(Number(b.dataset.s));
+$('play').onclick=toggle;
+$('next').onclick=()=>{stop();draw(sim.log.find(e=>e.t>idx)?.t??sim.frames.length-1)};
+$('rewind').onclick=()=>{stop();draw(0)};
+$('seek').oninput=e=>{stop();draw(Number(e.target.value))};
+$('layers').onchange=()=>draw(idx);
+$('speed').onclick=()=>{rate=rate===1?2:rate===2 ? .5 : 1;from=idx;clock0=performance.now();$('speed').textContent=rate+'×'};
+$('reset').onclick=()=>{settings[scene]={...defaults[scene]};rate=1;$('speed').textContent='1×';$('layers').checked=true;pick(scene)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+pick(0);
+</script>
+</body>
+</html>

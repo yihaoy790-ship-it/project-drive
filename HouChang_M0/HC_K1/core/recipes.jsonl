@@ -1,0 +1,12 @@
+{"id":"craft.med1","name":"初级药","need":"H051","material":"herb","count":1,"seconds":4}
+{"id":"craft.med2","name":"中级药","need":"H052","material":"herb","count":2,"seconds":4}
+{"id":"craft.med3","name":"高级药","need":"H053","material":"herb","count":3,"seconds":4}
+{"id":"craft.p1","name":"旧式护手","need":"H056","material":"scrap","count":2,"seconds":4}
+{"id":"craft.kit","name":"便携补给盒","need":"H056","material":"scrap","count":1,"seconds":4}
+{"id":"craft.p2","name":"双手重装","need":"H057","material":"scrap","count":4,"seconds":4}
+{"id":"craft.case","name":"精密补给盒","need":"H057","material":"scrap","count":2,"seconds":4}
+{"id":"craft.m1","name":"灵纹短杖","need":"H058","material":"fiber","count":2,"seconds":4}
+{"id":"craft.sigil","name":"微光符","need":"H058","material":"fiber","count":1,"seconds":4}
+{"id":"craft.m2","name":"双手灵器","need":"H059","material":"fiber","count":4,"seconds":4}
+{"id":"craft.ward","name":"回响符","need":"H059","material":"fiber","count":2,"seconds":4}
+{"id":"craft.coat","name":"加衬外套","need":"H056","material":"scrap","count":3,"seconds":4}

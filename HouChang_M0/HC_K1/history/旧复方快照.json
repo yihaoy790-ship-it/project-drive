@@ -1,0 +1,257 @@
+[
+ {
+  "id": "archive.Rx01",
+  "previous": {
+   "id": "Rx01",
+   "name": "绛点散",
+   "ingredients": {
+    "V01": 1
+   },
+   "effect": {
+    "hp": 10
+   },
+   "display": "生命+10",
+   "status": "仅游戏试配",
+   "tier": 1,
+   "need": "H051",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx02",
+  "previous": {
+   "id": "Rx02",
+   "name": "青叶丸",
+   "ingredients": {
+    "V02": 1
+   },
+   "effect": {
+    "clear": [
+     "D06"
+    ]
+   },
+   "display": "解除胃痛",
+   "status": "仅游戏试配",
+   "tier": 1,
+   "need": "H051",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx03",
+  "previous": {
+   "id": "Rx03",
+   "name": "澄夜滴剂",
+   "ingredients": {
+    "V03": 1
+   },
+   "effect": {
+    "clear": [
+     "D01"
+    ]
+   },
+   "display": "解除眩晕",
+   "status": "仅游戏试配",
+   "tier": 1,
+   "need": "H051",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx04",
+  "previous": {
+   "id": "Rx04",
+   "name": "回阳粉",
+   "ingredients": {
+    "V04": 1
+   },
+   "effect": {
+    "clear": [
+     "D07"
+    ]
+   },
+   "display": "解除乏力",
+   "status": "仅游戏试配",
+   "tier": 1,
+   "need": "H051",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx05",
+  "previous": {
+   "id": "Rx05",
+   "name": "凝霞膏",
+   "ingredients": {
+    "V01": 1,
+    "V02": 1
+   },
+   "effect": {
+    "hp": 8,
+    "clear": [
+     "D03"
+    ]
+   },
+   "display": "生命+8，解除流血",
+   "status": "仅游戏试配",
+   "tier": 2,
+   "need": "H052",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx06",
+  "previous": {
+   "id": "Rx06",
+   "name": "清明露",
+   "ingredients": {
+    "V03": 1,
+    "V04": 1
+   },
+   "effect": {
+    "clear": [
+     "D04"
+    ]
+   },
+   "display": "解除目盲",
+   "status": "仅游戏试配",
+   "tier": 2,
+   "need": "H052",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx07",
+  "previous": {
+   "id": "Rx07",
+   "name": "平波饮",
+   "ingredients": {
+    "V02": 1,
+    "V03": 1
+   },
+   "effect": {
+    "clear": [
+     "D02",
+     "D06"
+    ]
+   },
+   "display": "解除恶心、胃痛",
+   "status": "仅游戏试配",
+   "tier": 2,
+   "need": "H052",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx08",
+  "previous": {
+   "id": "Rx08",
+   "name": "赤金酊",
+   "ingredients": {
+    "V01": 1,
+    "V04": 1
+   },
+   "effect": {
+    "hp": 19
+   },
+   "display": "生命+19",
+   "status": "仅游戏试配",
+   "tier": 2,
+   "need": "H052",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx09",
+  "previous": {
+   "id": "Rx09",
+   "name": "归脉膏",
+   "ingredients": {
+    "V01": 2,
+    "V02": 1
+   },
+   "effect": {
+    "hp": 28,
+    "clear": [
+     "D03"
+    ]
+   },
+   "display": "生命+28，解除流血",
+   "status": "仅游戏试配",
+   "tier": 3,
+   "need": "H053",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx10",
+  "previous": {
+   "id": "Rx10",
+   "name": "净痕散",
+   "ingredients": {
+    "V02": 2,
+    "V04": 1
+   },
+   "effect": {
+    "clear": [
+     "D05",
+     "D07"
+    ]
+   },
+   "display": "解除感染、乏力",
+   "status": "仅游戏试配",
+   "tier": 3,
+   "need": "H053",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx11",
+  "previous": {
+   "id": "Rx11",
+   "name": "五更醒神露",
+   "ingredients": {
+    "V03": 2,
+    "V04": 1
+   },
+   "effect": {
+    "clear": [
+     "D01",
+     "D04"
+    ],
+    "battleMP": 3
+   },
+   "display": "解除眩晕、目盲，战斗中灵性+3",
+   "status": "仅游戏试配",
+   "tier": 3,
+   "need": "H053",
+   "useNeed": "H050"
+  }
+ },
+ {
+  "id": "archive.Rx12",
+  "previous": {
+   "id": "Rx12",
+   "name": "返照丹",
+   "ingredients": {
+    "V01": 1,
+    "V02": 1,
+    "V03": 1,
+    "V04": 1
+   },
+   "effect": {
+    "hp": 20,
+    "clear": [
+     "D02",
+     "D06",
+     "D07"
+    ]
+   },
+   "display": "生命+20，解除恶心、胃痛、乏力",
+   "status": "仅游戏试配",
+   "tier": 3,
+   "need": "H053",
+   "useNeed": "H050"
+  }
+ }
+]

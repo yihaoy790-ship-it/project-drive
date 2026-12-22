@@ -1,0 +1,9 @@
+# 《候场》工作区 M0 地图约定（试制）
+单个地图文件由一组整图组成。浏览器直接加载普通外部脚本，无构建依赖。[样例文件](maps/metro.json)可直接导入编辑器和试走大厅。
+
+```json
+{"version":1,"start":"office","maps":[{"id":"office","name":"值班室","rows":["###########","#.........#","#...#.....#","#....#....#","#.........#","#.........#","###########"],"spawn":[2,3],"objects":[{"id":"d1","kind":"door","x":5,"y":2,"open":false},{"id":"b1","kind":"bed","x":1,"y":1},{"id":"wall1","kind":"echo","x":4,"y":2},{"id":"port1","kind":"portal","x":9,"y":3,"to":"office","landings":[[2,3],[3,3]]},{"id":"m1","kind":"monster","x":7,"y":4,"size":1}]}]}
+```
+- 原点左上。x、y 从 0 起，x 向右，y 向下。每行字符数一致，最小 5×5，最大 48×36。# 实墙，. 可走，~ 不足一格的残面。echo 只可放在 # 上，用于本例复查墙。其余均位于 . 上。全包对象 id 唯一（字符 A-Z a-z 0-9 下划线与横线，首字符必须字母，1 到 40 位，排除 Object 原型键），地图 id 规则同上、地图间唯一，name 为纯显示名 1 至 40 字，禁止 HTML 注入。角色站位和对象不得重叠。door 表示门槛所在的完整格，能沿上下左右隔门传声，进该格额外 3 成本，站在开启的门格上不得关门。portal 是可接触的转场门，占一整格，必须指定已存在的 to 和至少一对目标整格落点。空床 bed、portal、monster 挡路。坐标为左上格。门洞以外的交互物视为 1 格。monster.size 仅 1、2（方形）。忽略未定义字段。V1 只做单层一人，存档状态另存。
+- 先加载 assets/catalog.js ，再加载 game/engine.js，浏览器全局 HC，Node 用 module.exports，纯 JS 无 DOM、无网络。HC.validate(doc) 返回错误字符串数组，不抛异常。HC.create(doc) 返回状态 s，s.doc 是完整深拷贝且含运行时门状态，s.id 当前地图 id，s.x,y 为玩家位置，s.dx,dy 为朝向，s.turns 成功转场数，s.period 时段 1～10，s.mode 是 map、battle、dream、end 之一，s.enemy 是敌对象 id 或 null，s.stamina 和 s.maxStamina 体力值，s.exhausted 是布尔值，s.visits 与 s.actors 保存进度。s 纯 JSON。HC.map(s) 返回当前地图对象，HC.act(s,cmd) 原地更新并返回 {ok:boolean,text:string,ms:number,...}，ms 表示耗时，text 为玩家反馈。cmd 是 {type:'turn'|'step',dx,dy,run?:boolean}、{type:'back'|'probe'|'use'|'wake'} 或 {type:'recover',ms:100}。战斗胜负仅由内部模块提交，外部动作见 [CORE.md](game/CORE.md)。HC.sound(map,[x,y],[x,y]) 仅返回最小正向路径花费，实墙封死为 Infinity。默认玩家 C02-001，M0 暂不做角色选择。
+- game/sample.js 暴露全局 HCSample，格式同 doc，Node 可 require，地图含至少值班室和站台。入口页 game/index.html，创作工具 tools/editor.html，编辑器可把独立地图 JSON 带到运行页。浏览器直接打开的 file 协议下两页存储区可能独立，靠导入导出文件，不强依赖跨页存储。

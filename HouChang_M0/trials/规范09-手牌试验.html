@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>候场　·　手牌与战斗行动　09</title>
+<style>
+*{box-sizing:border-box}body,h1,h2,p,figure,ol{margin:0}body{--iv:#f3edd9;--paper:#eee8d4;--gold:#f3cf87;--green:#8adccb;--line:#435658;--red:#ed9076;--ink:#14262c;--serif:"Songti SC","Noto Serif CJK SC","SimSun",serif;--mono:ui-monospace,Consolas,monospace;background:#071012;color:var(--iv);font:15px/1.55 system-ui,"Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;cursor:pointer;color:inherit;min-height:38px;background:transparent;border:1px solid var(--line);padding:5px 12px;border-radius:2px;touch-action:manipulation}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--gold)}main{max-width:1070px;margin:0 auto;padding:18px 22px 26px}
+header,.flex,.ctrl,nav button,.heading,.opt,footer,.note{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding-bottom:14px}.brand{font:700 27px/1.3 var(--serif);letter-spacing:.15em}.brand b{font:600 12px var(--mono);letter-spacing:.12em;color:var(--gold);display:block;margin-bottom:3px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+nav button{padding:9px 18px;justify-content:flex-start;gap:16px;font-size:16px}nav b{font:15px var(--mono);opacity:.75}nav i{font-style:normal;font-size:13px;opacity:.8;margin-left:auto}
+nav [aria-pressed=true]{color:#112329;background:var(--iv);border-color:var(--iv);font-weight:700}
+#brief{margin:10px 0;font-size:14px;color:#cad7d1}
+#scene{position:relative;isolation:isolate;background:#0a2637 url("../assets/station.png") center 50%/cover;height:clamp(250px,32vh,326px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 24px;overflow:hidden;border-top:1px solid #68828a}
+#scene:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#061419e8,#07192080 25%,#05152211 49%,#07151d80 75%,#041319f0),linear-gradient(0deg,#09181e 0%,transparent 22%,#04122545 90%)}
+#scene img{position:absolute;left:50%;bottom:5%;height:91%;width:50%;object-fit:contain;transform:translateX(-50%);z-index:-1;filter:drop-shadow(0 6px 5px #001922b3)}
+#scene img[hidden]{display:none}
+#scene[data-scene="1"] img{width:52%;bottom:7%}
+#team,#enemy{width:24%;min-width:0;align-self:stretch;display:flex;flex-flow:column;justify-content:center;gap:8px}
+.person,.plate{background:#071617dd;border:1px solid #78979688;padding:8px 13px}.person.active{border-color:var(--gold);border-left-width:4px}.person b,.plate b{font-family:var(--serif);font-size:18px;letter-spacing:.12em}.person.active b{color:var(--gold)}small{font-size:12px;color:#a1bcb8}.wound{color:var(--gold);font-size:12px}.bar{height:3px;background:#354248;margin-top:2px}.bar i{display:block;height:100%;background:var(--red)}.mp i{background:#6dcbd5}
+.unit,.part{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;gap:2px;line-height:1.5;margin-top:4px}
+.unit strong,.part strong{font:600 15px var(--mono)}
+#scene figcaption{position:absolute;bottom:6px;width:40%;left:30%;font-size:13px;color:var(--iv);text-align:center;text-shadow:0 1px 3px #000}
+.plate{padding:12px 14px}.part{margin-top:10px}.plate>div:last-child{margin-top:8px}.part.mute{color:#91a39f}
+#order{display:flex;align-items:stretch;gap:4px;padding:9px;background:#122529;border-top:1px solid #455b5c;white-space:nowrap}
+#order>strong{color:var(--gold);padding:6px 11px;text-align:center;align-self:center;font:17px var(--serif)}
+#order span{flex:1;background:#233d3e;text-align:center;font-size:14px;display:flex;gap:7px;align-items:center;justify-content:center;min-height:37px}
+#order span.m{color:#ffb299;background:#382a2a}#order span.skip,#order span.done{opacity:.55;background:#1c282a;text-decoration:line-through}#order span.turn{background:var(--gold);color:#172627;font-weight:700}#order span em{font:13px var(--mono);opacity:.85}
+#note{padding:8px 12px;background:#122529;color:#cbded7;border-top:1px solid #2b4041;font-size:14px}
+.heading{margin:14px 0 9px}h2{font:700 19px/1.4 var(--serif);letter-spacing:.08em}.heading>span{color:var(--green);font-size:14px}
+#cards{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:7px}
+#cards button{position:relative;color:var(--ink);background:linear-gradient(112deg,#fffbed,#ddd4bc);min-width:0;text-align:left;padding:9px 13px 11px;min-height:105px;border:0;border-top:4px solid #9a764a;box-shadow:inset 0 0 0 3px #eee6d4,inset 0 0 0 4px #7f715c88;overflow:hidden;isolation:isolate}
+#cards .skill{border-color:#3eaaa1}#cards .item{border-color:#ac6560}
+#cards b{font:700 21px/1.5 var(--serif);display:block;margin:5px 0;white-space:nowrap;letter-spacing:.04em}
+#cards .stamp{position:absolute;font:700 92px/1 var(--serif);color:#213a3613;right:-10px;top:14px;transform:rotate(-13deg);z-index:-1}
+#cards .category{color:#67472d;font-size:12px}#cards .skill .category{color:#0d554d}
+#cards .foot{border-top:1px solid #75694f66;display:block;font-size:13px;padding-top:5px}
+#cards [aria-pressed=true]{background:#ffda8f;box-shadow:inset 0 0 0 3px #ffda8f,inset 0 0 0 4px #916b2c}
+#cards [aria-disabled=true]{background:#b1b6ae;color:#283535;box-shadow:inset 0 0 0 3px #b1b6ae,inset 0 0 0 4px #71817e;border-color:#657778}
+#cards [aria-disabled=true] .foot{color:#651c0d}#cards [aria-disabled=true][aria-pressed=true]{outline:2px solid var(--red)}
+#commands{display:flex;gap:7px;margin:10px 0}#commands button{flex:1;font-size:14px}#commands [aria-disabled=true]{color:#82948e}#commands [aria-pressed=true],#targets [aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#332e22}
+#choice{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:13px 15px;background:#16292a;border-left:3px solid var(--gold)}#choice p{flex:1;font-size:14px}#choice p b{color:var(--gold);margin-right:9px}
+#targets{display:flex;gap:4px;flex-wrap:wrap}#targets button{font-size:14px;padding:5px 10px}#go{font-weight:700;color:var(--ink);background:var(--gold);border-color:var(--gold);min-width:108px;min-height:44px}
+details{margin-top:15px;border-top:1px solid var(--line);padding:9px 0;font-size:14px;color:#bfd0ca}
+summary{cursor:pointer;font-size:15px;padding:5px 0}details p{margin:10px 0}select,option{color:var(--iv);background:#102224}input{accent-color:var(--green);width:16px;height:16px;vertical-align:middle}.opt{flex-wrap:wrap;justify-content:flex-start;gap:15px;margin-top:10px}
+ol{list-style:none;padding:0;max-height:280px;overflow:auto}li{padding:7px 5px;border-bottom:1px dotted var(--line)}li em{font:13px var(--mono);margin-right:14px;color:var(--gold)}
+footer{color:#92aeac;font-size:12px;margin-top:6px}
+@media(max-width:780px){
+ main{padding:10px 12px 20px}nav button{padding:7px;gap:8px;font-size:15px}nav i{display:none}#scene{padding:10px;height:255px}#team,#enemy{width:25%}.person,.plate{padding:8px}
+ #order>strong{padding:4px}#order span{gap:2px;font-size:13px}#cards button{padding:7px 8px;min-height:92px}#cards b{font-size:17px;letter-spacing:0}#cards .foot{font-size:12px}#choice{flex-wrap:wrap;padding:10px;gap:8px}#choice p{flex:1 1 100%}
+ #choice #go{margin-left:auto}#commands button{font-size:13px;padding:5px}
+}
+@media(max-width:600px){
+ main{padding:10px 9px 18px}header{padding-bottom:10px}.brand{font-size:21px}.brand b{font-size:11px}header button{padding:5px 8px;font-size:13px}.ctrl{gap:4px}nav{gap:4px}nav button{justify-content:center;padding:6px 1px;gap:4px;font-size:14px}nav b{font-size:11px}
+ #brief{font-size:13px;line-height:1.45;margin:8px 2px}#scene{padding:6px;height:215px}#team,#enemy{width:28%;gap:5px}.person,.plate{padding:5px 6px}.person b,.plate b{font-size:14px;letter-spacing:0}.unit,.part{font-size:11px}.unit strong,.part strong{font-size:12px}
+ .person .flex{gap:0}.person.active{border-left-width:2px}.wound{font-size:11px}.person small,.plate small{font-size:10px}.plate>small{display:block}.plate .part{margin-top:7px}
+ #scene figcaption{font-size:10px;bottom:4px}#scene img{height:85%;bottom:9%;width:45%}#scene[data-scene="1"] img{width:51%}
+ #order{padding:6px 3px;gap:2px}#order>strong{font-size:13px;white-space:normal;padding:1px;width:30px}
+ #order span{flex-flow:column;line-height:1.2;padding:4px 0;font-size:12px}#order span em{font-size:11px}
+ #note{font-size:12px;padding:6px 8px}.heading{margin:10px 0 7px}h2{font-size:16px;letter-spacing:0}.heading>span{font-size:12px}
+ #cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#cards button{min-height:73px;padding:6px 8px}
+ #cards b{font-size:17px;margin:1px 0 2px;line-height:1.35}#cards .category,#cards .foot{font-size:11px}#cards .foot{padding-top:2px}
+ #cards .stamp{font-size:66px}#commands{gap:4px;margin:6px 0}#commands button{font-size:13px;min-height:38px;padding:4px 1px}#choice p,#targets button{font-size:13px}#choice{padding:8px;gap:6px}#go{min-width:85px;padding:4px 7px;font-size:14px;min-height:40px}#targets button{padding:4px 7px}
+ details{margin-top:10px}.opt{gap:9px}footer{font-size:11px}
+}
+@media(max-width:369px){.brand{font-size:19px}.person b,.plate b{font-size:13px}.person small{font-size:10px}.person,.plate{padding:5px 3px}#order span{font-size:11px}#cards b{font-size:15px}#commands button{font-size:12px}#cards button{padding:5px 6px}#choice{gap:5px;padding:7px}#targets button{padding:4px 5px}nav b{display:none}#go{min-width:76px}.unit strong{font-size:11px}}
+#inspo{display:none}
+@media(max-width:600px){#inspo{border:1px dashed var(--line);display:flex;flex-flow:column;align-items:center;justify-content:center;font-size:11px;color:#a9c9c3}#inspo b{font:700 17px/1.65 var(--serif);color:#f3cf87}}
+#area[hidden],#below[hidden],button[hidden]{display:none}
+#scene{height:clamp(248px,29vh,306px)}
+#sources{display:grid;grid-template-columns:auto auto 1fr auto;align-items:stretch;gap:5px;margin-bottom:9px}
+#sources .source{padding-inline:19px}
+#copies[aria-pressed=true]{background:#b9e0d4;color:#112b28;border-color:#b9e0d4;font-weight:700}
+#originals[aria-pressed=true]{color:#260c08;background:#efaa8b;border-color:#efaa8b;font-weight:700}
+#book{color:var(--gold);border-color:#a58757}
+#book[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#shelf{background:#11282a;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:5px 14px;color:#bed7cd}
+#shelf strong{color:var(--iv)}
+#shelf b,.risk{color:#ffa58d}#shelf em{color:#a6dacc;font-style:normal}
+#cards{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+#cards .copy{border-color:#3eaaa1}#cards .original{border-color:#ae503d;background:linear-gradient(115deg,#ffeeca,#dbb399)}
+#cards button.original[aria-pressed=true]{background:#ffbb91;box-shadow:inset 0 0 0 3px #ffbe95,inset 0 0 0 4px #893e34}
+#cards button[aria-disabled=true]{background:#a8b2a9;box-shadow:inset 0 0 0 3px #b1b6ae,inset 0 0 0 4px #71817e}
+#cards .sealed[aria-disabled=true]{background:#bda396;box-shadow:inset 0 0 0 3px #c4ac9b,inset 0 0 0 4px #69473e}
+#cards .sealed .stamp{font-size:68px;color:#6a231c39;border:2px solid #6a231c33}
+#cards button .category{display:flex;align-items:center;justify-content:space-between;gap:2px}
+#cards .category strong{color:#214b46;font:700 14px var(--mono)}
+#cards .original .category strong{color:#80311d}
+#cards .foot{white-space:nowrap}
+#cards button.copy .category small{color:#005147}
+#cards .empty{grid-column:1/-1;display:grid;place-items:center;border:1px dashed var(--line);min-height:85px;color:#b3c9c2;font-size:14px}
+#commands{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#commands button{padding:5px 2px;min-height:39px}
+#commands [data-card="change"]{border-color:#b39862;color:var(--gold)}
+#commands [data-card="dropall"]{color:#ccdfd5}
+#choice{min-height:72px}
+#go.force{background:#ffb28f;border-color:#ffb28f}
+#discard{color:var(--iv);border-color:#a6c6be}
+#stat table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;text-align:center}
+#stat th,#stat td{padding:6px 3px;border-bottom:1px solid #243e40}
+#stat tr :first-child{text-align:left}
+#stat th{color:var(--gold);font-weight:500}
+#below{text-align:right;margin-top:10px}
+#below button{color:var(--green)}
+@media(max-width:780px){#scene{height:250px}#sources .source{padding-inline:10px}#sources button{font-size:13px;padding:4px}#shelf{padding-inline:8px;font-size:13px}#cards .category strong{font-size:12px}#cards b{font-size:16px}#commands button{font-size:13px}}
+@media(max-width:680px){
+ #sources{grid-template-columns:auto auto 1fr;gap:5px;margin-bottom:6px}#shelf{grid-row:1;grid-column:1/-1;line-height:1.4}#book{justify-self:stretch}
+ #cards{grid-template-columns:repeat(var(--m),minmax(0,1fr))}#cards button{padding:6px 8px;min-height:81px}#cards .foot{font-size:12px}#commands{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:7px 0}#commands button{padding:4px 0;font-size:13px}
+ #commands [data-card="change"]{grid-column:span 2}
+ #choice{gap:5px;min-height:65px;flex-wrap:wrap}#choice p{flex:1 1 100%}#choice #go{margin-left:0}#targets{flex:1;gap:3px}#targets button{padding-inline:5px}#discard{padding:4px 7px;font-size:13px}#choice p b{margin-right:4px}
+ #stat table{font-size:12px}#stat th,#stat td{padding-inline:0}
+}
+@media(max-width:600px){#scene{height:206px}#cards button{min-height:75px;padding:5px 7px}#cards b{font-size:16px}#cards .foot{font-size:11px}#cards .category{font-size:11px}#shelf{font-size:12px}#scene figcaption{font-size:10px}#choice p{font-size:13px}#brief{font-size:12px}#sources button{min-height:36px}}
+@media(max-width:369px){#sources button{font-size:12px}#sources .source{padding-inline:6px}#cards button{padding:5px 6px}#cards b{font-size:15px}#choice #targets button{padding-inline:4px;font-size:12px}#discard{padding-inline:4px}#choice #go{font-size:13px;min-width:72px}#choice #targets{flex:auto}#note{font-size:12px}}
+#cards .copy.blocked .foot{color:#87391c;font-weight:600}
+#cards .copy.blocked:not([aria-pressed=true]){background:#d2d2c4;box-shadow:inset 0 0 0 3px #d2d2c4,inset 0 0 0 4px #6668}
+@media(min-width:681px) and (max-width:930px){#cards button{padding:7px 9px}#cards b{font-size:17px}#cards .foot{font-size:12px}#cards .category strong{font-size:12px}}
+
+</style>
+<main>
+<header><h1 class="brand"><b>候场　/　战斗试验 09　·　V0.2</b>手牌与战斗行动</h1><div class="ctrl"><button id="undo">上一步</button><button id="reset">重来</button></div></header>
+<nav aria-label="试验场景"><button><b>01</b>原件与拓本<i>日轮舞者</i></button><button><b>02</b>紧急撤离<i>翼上矛阵</i></button><button><b>03</b>回合结算<i>托眼祭司</i></button></nav>
+<p id="brief"></p>
+<figure id="scene">
+ <img alt="日轮舞者" src="../assets/foes/03.png"><img alt="翼上矛阵" hidden src="../assets/foes/07.png"><img alt="托眼祭司" hidden src="../assets/foes/09.png">
+ <div id="team"></div><div id="enemy"></div>
+ <figcaption>站台　36 秒 · 停表</figcaption>
+</figure>
+<div id="order" aria-label="本轮出手顺序"></div><p id="note" aria-live="polite"></p>
+<div class="heading"><h2 id="turn"></h2><span id="info"></span></div>
+<div id="area">
+<div id="sources">
+ <button id="copies" class="source">拓本</button><button id="originals" class="source">原件</button>
+ <div id="shelf"></div><button id="book"></button>
+</div>
+<div id="cards"></div><div id="commands"></div>
+</div>
+<div id="choice"><p id="hint"></p><div id="targets"></div><button id="discard">弃一张</button><button id="go"></button></div>
+<div id="below"><button id="again">下一场 · 仅沿用小牌包余量</button></div>
+<details id="setup"><summary>试验设置与三种走法</summary>
+<div class="opt">
+<label>许闻舟敏捷　<select id="agi"><option value="14">14 · 一动</option><option value="15">15 · 两动</option><option value="20">20 · 三动</option><option value="25">25 · 四动</option></select></label>
+<label>许闻舟的小牌包　<select id="pick"></select></label>
+<label>发牌　<select id="rand"><option value="0">示例起手</option><option value="1">随机起手</option></select></label>
+<label><input id="ban" type="checkbox"> 本战禁止撤退</label><button id="apply">应用并重来</button></div>
+<p><b>01　用原件还是等包？</b>　满手时选原件，调用焚烧。下次许闻舟行动时再调引符化火。或重来，预约焚烧、选火球术弃一张、打出影仆封左手，陆言放弃，观察许闻舟补到什么。</p>
+<p><b>02　抢在贯刺之前。</b>　对照直接撤退与主角放弃一动。陆言示例起手没有带队撤离，能直接调用原件。开启禁撤，原件也会被锁住。</p>
+<p><b>03　是一动还是一轮？</b>　比较普通休息、专注休息和普攻。选择偷窃会花掉许闻舟整轮，之后陆言仍能出手。连续两轮各放一次焚烧，观察轮末剩余次数。</p>
+<p>起手和换牌发到放不下，平时每动最多补一张。同名上限两张。刚打出的技能在下一次普通补牌时避让一次。点牌后可免费弃一张，包括暂不可用的牌。弃光不会立刻补发。</p>
+<p>每份原件每场限调一次。确认后本场不再发该技能，上限按占用降低。旧牌与其他原件仍可使用。小牌包从本人本场第二次实际行动起可领，预约可撤，成功发出才扣。离场会清除封存。下场试验只演示包的余量继承，其他属性重置为样例。</p>
+<p>固定起手方便对照，「重来」保持本次发牌顺序和初始库存。「应用并重来」重置样例库存，随机模式会换一组牌。敌方只打许闻舟。场上费用和数值为试配，固定命中，不含暴击、灵力追击、完整异常、剧情或真实地图。试验公开敌方行动和数值。上一步仅供对照。</p>
+</details>
+<details><summary>技能使用对照　·　本场</summary><p>「可打」按本人取得行动权时，手里有该牌且满足使用条件的次数计算。发放包含起手、重发和小牌包。「弃」只计主动弃掉的张数。</p><div id="stat"></div></details>
+<details><summary>行动记录　·　最新在前</summary><ol id="log"></ol></details>
+<footer><span>《候场》规范 09　·　V0.2 修订讨论稿</span><span>本地试验　/　不写入存档</span></footer>
+</main>
+<script>
+'use strict';
+const samples=[
+ {name:'日轮舞者',brief:'没有焚烧拓本。试着直接调用原件，或预约小牌包、弃一张再打出影仆。',a:'左手',b:'右手',verbs:['扼喉','抓挠'],dam:[12,9],hp:[58,18,16]},
+ {name:'翼上矛阵',brief:'许闻舟只剩 10 点生命。试着让出一动，由陆言调用「带队撤离」原件。',a:'矛阵',b:'左翼',verbs:['贯刺','拍击'],dam:[16,10],hp:[68,22,16]},
+ {name:'托眼祭司',brief:'许闻舟身上的异常还剩 6 轮。试试重复「焚烧」、普通休息和专注休息。',a:'托眼手',b:'右手',verbs:['凝视','拂击'],dam:[6,5],hp:[76,20,15]}
+];
+function battle(scene=0,agi=scene===2?25:20,ban=false,cfg={}){
+ const t=samples[scene],g={seed:cfg.seed||199703,scene,ban,round:1,q:[],end:'',fire:0,retreat:false,
+ x:{name:'许闻舟',max:80,hp:scene===1?10:80,mp:6,maxMP:6,agi,ail:scene===2?6:0},
+ l:{name:'陆言',max:100,hp:76,mp:4,maxMP:4,agi:scene===1?17:14,ail:0},
+ m:{name:t.name,body:t.hp[0],a:t.hp[1],b:t.hp[2],agi:16},aid:1,loot:1,taken:0,log:[]};
+ note(g,'站台剩余 36 秒，接战停表。'+(cfg.random?'随机起手。':'示例起手。'));
+ for(let k of ['x','l'])seedPile(g,k,cfg);
+ begin(g);offer(g);return g;
+}
+function note(g,msg){g.messages=(g.messages||0)+1;g.log.push([g.round,msg]);if(g.log.length>55)g.log.shift()}
+function moves(agi){return 1+(agi>=15)+(agi>=20)+(agi>=25)}
+function begin(g){
+ g.q=[];
+ const order=['x','l','m'].sort((a,b)=>g[b].agi-g[a].agi);
+ for(const a of ['x','l']){
+  Object.assign(g[a],{rest:0,used:0,guard:false});
+ }
+ let parts=['a','b'].filter(p=>g.m[p]>0);
+ for(let pass=1;pass<=4;pass++)for(const who of order){
+   if(who==='m'?pass>parts.length:(!g[who].hp||pass>moves(g[who].agi)))continue;
+   g.q.push({who,pass,part:who==='m'?parts[pass-1]:'',state:'ready',why:''});
+ }
+}
+const now=g=>g.end?null:g.q.find(z=>z.state==='ready')||null;
+function pending(g,p){return g.q.some(z=>z.state==='ready'&&z.who==='m'&&z.part===p)}
+function invalidate(g,cond,why){
+ for(let z of g.q)if(z.state==='ready'&&cond(z)){z.state='skip';z.why=why}
+}
+function finish(g,key,why){
+ invalidate(g,()=>true,'战斗已结束');g.end=key;note(g,why);cleanup(g);
+}
+const skills={
+ flame:{h:'H018',name:'引符化火',w:1,mp:2,tip:'选择敌方部位，魔攻 20 减魔防 2，造成 18 点伤害。'},
+ bind:{h:'H080',name:'影仆',w:1,mp:1,tip:'封锁一处尚有动作的部位，取消该部位本轮余动。'},
+ ball:{h:'H075',name:'火球术',w:1,mp:1,tip:'选择敌方部位，造成 11 点伤害。'},
+ burn:{h:'H076',name:'焚烧',w:2,mp:2,tip:'从本轮末起连续 3 次灼伤躯干，每次 6 点。再次施放刷新持续时间。'},
+ focus:{h:'H047',name:'专注休息',w:1,mp:0,whole:true,tip:'占用本人整轮，已有可消退的身体异常在轮末抵扣 3 轮。'},
+ steal:{h:'H042',name:'偷窃',w:1,mp:0,whole:true,tip:'占用本人整轮。对方只带了一枚车票，取走后不可再取。'},
+ heal:{h:'H003',name:'疏导与急救',w:1,mp:1,tip:'选择在队伤者，恢复 16 点生命。'},
+ crisis:{h:'H005',name:'危机干预',w:2,mp:3,tip:'选择在队伤者，恢复 32 点生命。'},
+ evac:{h:'H004',name:'带队撤离',w:1,mp:2,tip:'许闻舟恢复至多 12 点生命，全队立刻脱战。没有轮末。'}
+};
+const sum=ks=>ks.reduce((n,k)=>n+skills[k].w,0);
+const size=u=>sum(u.cards.map(c=>c.k));
+const limit=u=>Math.max(0,u.insp-sum(u.sealed));
+const num=(u,k)=>u.cards.filter(c=>c.k===k).length;
+const space=u=>Math.max(0,limit(u)-size(u));
+const drawWhy=(u,k)=>!u.known.includes(k)?'尚未掌握':u.sealed.includes(k)?'原件已封存':num(u,k)>=2?'同名已满':skills[k].w>space(u)?'余量不足':'';
+function eligible(u,skip=''){return u.known.filter(k=>k!==skip&&!drawWhy(u,k))}
+function insert(u,k,src='普通'){
+ if(drawWhy(u,k))throw Error('非法发牌 '+k);
+ u.cards.push({k,src,i:++u.serial});u.stats[k][src==='包'?'pkg':'draw']++;
+}
+function deal(g,u,whole){
+ const avoid=whole?'':u.avoid;
+ u.avoid='';u.redraw=false;
+ let used=false,ns=[];
+ if(u.book){
+   u.book=false;
+   const k=u.pack,why=drawWhy(u,k);
+   if(u.stock>0&&u.at>=2&&!why){
+    insert(u,k,'包');u.stock--;used=true;
+    note(g,u.name+'从小牌包拿到「'+skills[k].name+'」，库存余 '+u.stock+'。');
+   }else note(g,(why||'无法领取')+'，小牌包未扣。');
+ }
+ while(whole||(!used&&!ns.length)){
+   const p=eligible(u,avoid);if(!p.length)break;
+   g.seed=(g.seed*16807)%2147483647;
+   let k=p[Math.floor((g.seed-1)/2147483646*p.length)];
+   insert(u,k);ns.push(skills[k].name);
+ }
+ if(u.at>0){
+  if(whole)note(g,u.name+'整手重发，共 '+u.cards.length+' 张。');
+  else if(ns.length)note(g,u.name+'补到「'+ns[0]+'」。');
+  else if(!used&&size(u)>limit(u))note(g,u.name+'超额 '+(size(u)-limit(u))+' 点，本次不补。');
+  else if(!used&&space(u)>0)note(g,(avoid?'「'+skills[avoid].name+'」避让一次。':'')+'没有能补进手的拓本。');
+ }
+}
+function seedPile(g,key,cfg){
+ const u=g[key],ex=key==='x',special=g.scene===2;
+ const known=ex?['flame','bind','ball','burn']:['heal','crisis','evac'];
+ let fixed=ex?['flame','bind','ball','flame','bind','ball']:g.scene===1?['heal','crisis','crisis']:['heal','evac','heal','crisis'];
+ if(ex&&special){known.push('focus','steal');fixed.push('burn','burn','focus','steal')}
+ const stats=Object.fromEntries(known.map(k=>[k,{draw:0,pkg:0,ready:0,used:0,call:0,drop:0,swap:0}]));
+ Object.assign(u,{known,stats,serial:0,at:0,insp:ex?(special?12:6):5,stock:cfg.stock?.[key]??2,pack:ex&&known.includes(cfg.pack)?cfg.pack:ex?'burn':'heal',book:false,cards:[],sealed:[],redraw:false,avoid:''});
+ if(cfg.random)deal(g,u,true);else for(let k of fixed)insert(u,k);
+}
+function offer(g){
+ let z=now(g);if(!z||z.who==='m'||z.offered)return;
+ z.offered=true;
+ let u=g[z.who];u.at++;
+ if(u.at>1)deal(g,u,u.redraw);
+ for(let c of hand(g))if(c.type==='copy'&&!c.reason)u.stats[c.k].ready++;
+}
+function cleanup(g){
+ for(let a of ['x','l']){
+  let u=g[a];u.last={sealed:u.sealed.slice(),size:size(u),limit:limit(u)};
+  u.sealed=[];u.cards=[];u.book=u.redraw=false;u.avoid='';u.at=0;
+ }
+}
+function freeMove(old,id){
+ const actor=now(old);if(!actor||actor.who==='m')return old;
+ const g=structuredClone(old),u=g[actor.who];
+ if(id==='book'){
+  if(!u.stock||u.sealed.includes(u.pack))return old;
+  u.book=!u.book;note(g,u.name+(u.book?'已预约下一动的「'+skills[u.pack].name+'」，到手才扣库存。':'取消预约，库存不变。'));
+ }else{
+  const k=id.slice(5);if(!u.cards.length||(id!=='dropall'&&!num(u,k)))return old;
+  let value=size(u);
+  if(id==='dropall'){for(const c of u.cards)u.stats[c.k].drop++;u.cards=[]}
+  else{u.stats[k].drop++;u.cards.splice(u.cards.findIndex(c=>c.k===k),1)}
+  note(g,u.name+(id==='dropall'?'弃光手牌':'弃掉一张「'+skills[k].name+'」')+'，占用减少 '+(value-size(u))+'。本动不补。');
+ }
+ return g;
+}
+function paySkill(g,u,c){
+ if(c.type==='copy'){
+  u.cards.splice(u.cards.findIndex(v=>v.k===c.k),1);
+  u.stats[c.k].used++;u.avoid=c.k;
+ }else if(c.type==='original'){
+  const was=limit(u);
+  u.sealed.push(c.k);u.stats[c.k].call++;
+  let extra='';
+  if(u.pack===c.k&&u.book){u.book=false;extra='同名预约取消，库存未扣。'}
+  note(g,u.name+'调用并封存「'+c.title+'」，握牌上限 '+was+'→'+limit(u)+'。'+extra);
+ }
+}
+function hand(g){
+ const z=now(g);if(!z||z.who==='m')return [];
+ let u=g[z.who],res=[];
+ function put(id,title,tip,targets=[],type='command',reason='',mode='一动',cost=0,k=id){
+  if(!reason&&mode==='整轮'&&(z.pass!==1||u.used>0))reason='本轮已动';
+  if(!reason&&u.mp<cost)reason='灵性不足';
+  res.push({id,title,tip,targets,type,reason,mode,cost,k});
+ }
+ const parts=['body','a','b'].filter(p=>g.m[p]>0),free=parts.filter(p=>p!=='body'&&pending(g,p)),hurt=['x','l'].filter(k=>g[k].hp>0&&g[k].hp<g[k].max);
+ for(let k of u.known){
+  const sk=skills[k],t=({flame:parts,ball:parts,bind:free,burn:['field'],heal:hurt,crisis:hurt,steal:['foe']})[k]||[];
+  const blocked=k==='bind'&&!free.length?'无可封部位':(k==='crisis'||k==='heal')&&!hurt.length?'无人受伤':k==='evac'&&g.ban?'本战禁撤':k==='steal'&&!g.loot?'已无物品':'';
+  let m=sk.whole?'整轮':'一动';
+  if(num(u,k))put(k,sk.name,sk.tip,t,'copy',blocked,m,sk.mp,k);
+  put('o:'+k,sk.name,sk.tip,t,'original',u.sealed.includes(k)?'本场已封存':blocked,m,sk.mp,k);
+ }
+ put('hit','普攻','物攻 12 减物防 4，造成 8 点伤害。',parts);
+ put('guard','防御','本轮剩余时间双防各加 6，同一轮不叠加。',[],'command',u.guard?'已在防御':'');
+ if(z.who==='l')put('aid','急救包','消耗一个急救包，恢复 24 点生命。陆言已学卫生知识。',hurt,'command',!g.aid?'已经用尽':!hurt.length?'无人受伤':'');
+ put('rest','普通休息','本人整轮休息。已有异常在轮末抵扣 2 轮。',[],'command','','整轮');
+ put('pass','放弃一动','跳过当前行动，下一次仍按顺序出手。');
+ if(z.who==='x')put('retreat','撤退','全队放弃本轮余动，敌方照常出手。须撑到轮末。',[],'command',g.ban?'本战禁撤':'');
+ put('change','整手换牌','现在弃光。本人下次可行动时重发到放不下。不会解除封存。');
+ return res;
+}
+function endRound(g){
+ if(g.fire){
+  g.fire--;g.m.body=Math.max(0,g.m.body-6);
+  note(g,'焚烧命中躯干，生命 −6。剩余 '+g.fire+' 次。');
+ }
+ if(!g.m.body)return finish(g,'win','焚烧击倒对手，按击杀结算。');
+ for(const id of ['x','l']){
+  let u=g[id];
+  u.guard=false;
+  if(u.hp&&u.ail>0&&u.used){
+   const cut=Math.min(u.ail,u.rest||1);u.ail-=cut;
+   note(g,u.name+'的异常消退 '+cut+' 轮，剩余 '+u.ail+' 轮。');
+  }
+ }
+ if(g.retreat)return finish(g,'escape','撑到轮末，全队撤退。原追兵的接战间隔为 1 秒。');
+ g.round++;begin(g);note(g,'进入第 '+g.round+' 回合，按敏捷重新排定顺序。');
+}
+function next(old,id,target=''){
+ const src=now(old);if(!src)return old;
+ if(id==='book'||id==='dropall'||id.startsWith('drop:'))return target?old:freeMove(old,id);
+ const c=hand(old).find(v=>v.id===id);
+ if(src.who==='m'){if(id!=='foe'||target)return old}
+ else if(!c||c.reason||(c.targets.length?!c.targets.includes(target):!!target))return old;
+ const g=JSON.parse(JSON.stringify(old)),t=samples[g.scene],z=now(g),u=g[z.who],name=u.name;
+ z.state='done';
+ if(z.who==='m'){
+   const k=z.part==='a'?0:1,damage=Math.max(0,t.dam[k]-(g.x.guard?6:0));
+   g.x.hp=Math.max(0,g.x.hp-damage);note(g,t[z.part]+'发动「'+t.verbs[k]+'」，许闻舟生命 −'+damage+'。');
+   if(!g.x.hp)finish(g,'dead','许闻舟死亡。停止本次行动。');
+ }else{
+   u.used++;u.mp-=c.cost;paySkill(g,u,c);id=c.k;
+   if(c.mode==='整轮')invalidate(g,a=>a.who===z.who,'整轮行动');
+   const heal=(k,d)=>{let gain=Math.min(d,g[k].max-g[k].hp);g[k].hp+=gain;return g[k].name+'生命 +'+gain+'。'};
+   const verb=name+(c.type==='copy'?'打出「':'使用「')+c.title+'」，';
+   switch(id){
+   case 'hit':case 'ball':case 'flame':{
+    let d=id==='hit'?8:id==='ball'?11:18;
+    g.m[target]=Math.max(0,g.m[target]-d);note(g,verb+(target==='body'?'躯干':t[target])+'受到 '+d+' 点伤害。');
+    if(!g.m[target]){
+     if(target==='body')finish(g,'win','躯干归零，对手死亡。');
+     else {invalidate(g,a=>a.part===target,'已经破坏');note(g,t[target]+'已破坏，其余动作取消。')}
+    }
+    break;
+   }
+   case 'bind':invalidate(g,a=>a.part===target,'影仆封锁');note(g,verb+t[target]+'本轮无法再行动。');break;
+   case 'burn':note(g,verb+(g.fire?'持续刷新至 3 轮，不叠加。':'从本轮末起灼烧 3 次。'));g.fire=3;break;
+   case 'steal':g.loot--;g.taken++;note(g,verb+'对手失去一枚车票。许闻舟本轮不再行动。');break;
+   case 'guard':u.guard=true;note(g,name+'进入防御，本回合双防各提高 6。');break;
+   case 'pass':note(g,name+'放弃当前一动。');break;
+   case 'rest':case 'focus':u.rest=id==='rest'?2:3;note(g,name+'选择'+c.title+'，轮末按 '+u.rest+' 轮抵扣。');break;
+   case 'change':for(const a of u.cards)u.stats[a.k].swap++;u.cards=[];u.redraw=true;note(g,name+'整手换牌，下次本人行动前重发。');break;
+   case 'heal':case 'crisis':case 'aid':if(id==='aid')g.aid--;note(g,verb+heal(target,id==='aid'?24:id==='crisis'?32:16));break;
+   case 'evac':note(g,verb+heal('x',12));finish(g,'evac','全队立即撤离，取消剩余行动。没有经过轮末。');break;
+   case 'retreat':g.retreat=true;invalidate(g,a=>a.who!=='m','全队撤退');note(g,'许闻舟下令撤退，全队放弃余动，等待轮末。');break;
+   }
+ }
+ if(!g.end&&!now(g))endRound(g);
+ if(!g.end)offer(g);
+ return g;
+}
+
+const $=s=>document.getElementById(s),html=(id,s)=>$(id).innerHTML=s;
+const tab=[...document.querySelectorAll('nav button')];
+let g,stack=[],choice='',aim='',config={},page='copy';
+const ends={dead:'许闻舟死亡',win:'战斗胜利',escape:'撤退成功',evac:'带队撤离'};
+const tags={flame:'火',bind:'缚',burn:'焚',steal:'取',guard:'守',heal:'愈',aid:'药',evac:'撤',ball:'炎',focus:'息',crisis:'援'};
+const newSeed=()=>1+Math.floor(Math.random()*2147483645);
+function start(scene,agi=scene===2?25:20,ban=false,cfg={}){
+ config={scene,agi,ban,cfg};g=battle(scene,agi,ban,cfg);stack=[];choice=aim='';page='copy';
+ $('agi').value=agi;$('ban').checked=ban;
+ $('rand').value=cfg.random?'1':'0';
+ html('pick',g.x.known.map(k=>'<option value="'+k+'">'+skills[k].name+' · '+skills[k].w+' 点</option>').join(''));$('pick').value=g.x.pack;
+ tab.forEach((b,i)=>b.setAttribute('aria-pressed',i===scene));
+ let board=$('scene');board.dataset.scene=scene;
+ board.querySelectorAll('img').forEach((im,i)=>im.hidden=i!==scene);paint();
+}
+function reset(){start(config.scene,config.agi,config.ban,config.cfg)}
+tab.forEach((b,i)=>b.onclick=()=>start(i));
+$('reset').onclick=reset;
+$('apply').onclick=()=>{start(config.scene,+$('agi').value,$('ban').checked,{pack:$('pick').value,random:$('rand').value==='1',seed:newSeed()});$('setup').open=false;window.scrollTo(0,0)};
+$('undo').onclick=()=>{if(stack.length){g=stack.pop();choice=aim='';page='copy';paint()}};
+$('again').onclick=()=>{if(g.end)start(g.scene,g.x.agi,g.ban,{...config.cfg,seed:newSeed(),stock:{x:g.x.stock,l:g.l.stock}})};
+$('book').onclick=()=>perform('book');
+for(let id of ['copies','originals'])$(id).onclick=()=>{page=id==='copies'?'copy':'original';choice=aim='';paint()};
+function perform(id,t=''){
+ let out=next(g,id,t);if(out===g)return;
+ stack.push(g);if(stack.length>100)stack.shift();g=out;choice=aim='';page='copy';paint();
+}
+function bar(num,max,cls=''){
+ return '<div class="bar '+cls+'"><i style="width:'+100*num/max+'%"></i></div>';
+}
+function paint(){
+ const t=samples[g.scene],z=now(g),who=z?.who;
+ $('brief').textContent=(g.ban?'禁撤试验。两种撤离均不可用，试着封住第一击。':g.scene===1&&g.x.agi<16?'许闻舟的敏捷低于敌人。检查陆言能否先一步使用「带队撤离」。':config.cfg.random?'随机起手。比较拓本、直接调用和预约小牌包的代价。':t.brief);
+ if(g.end)$('brief').textContent='本场结算完成。查看下方的技能使用对照和行动记录，或重来比较另一条路径。';
+ else if(g.scene===0&&g.x.sealed.length)$('brief').textContent='许闻舟本场已封存「'+g.x.sealed.map(k=>skills[k].name).join('」「')+'」。旧拓本仍可打出。';
+ else if(g.scene===0&&g.x.at>1)$('brief').textContent='查看握牌空余和包的余量。每次本人行动最多补一张，整手换牌可重发。';
+ else if(g.scene===1&&g.round>1&&!g.ban)$('brief').textContent='留意贯刺的次序。主角撤退要撑过轮末，带队撤离确认后立即生效。';
+ $('undo').disabled=!stack.length;
+ html('team',['x','l'].map(a=>{
+  const u=g[a];return '<div class="person '+(a===who?'active':'')+'"><div class="flex"><b>'+u.name+'</b><small>敏 '+u.agi+'</small></div>'+
+   '<div class="unit">生命<strong>'+u.hp+'/'+u.max+'</strong></div>'+bar(u.hp,u.max)+
+   '<div class="unit">灵性<strong>'+u.mp+'/'+u.maxMP+'</strong></div>'+bar(u.mp,u.maxMP,'mp')+
+   (u.guard||u.ail||u.rest?'<div class="wound">'+(u.ail?'异常 '+u.ail+' 轮 ':'')+(u.guard?'防御':u.rest?'休息':'')+'</div>':'')+'</div>';
+ }).join(''));
+ const partname=p=>({body:'躯干',a:t.a,b:t.b,x:'许闻舟',l:'陆言',foe:t.name,field:'敌方场地'})[p];
+ html('enemy','<div class="plate"><b>'+t.name+'</b> <small>敏 '+g.m.agi+'</small>'+
+  ['body','a','b'].map((p,i)=>{
+    let locked=g.q.find(q=>q.part===p&&q.why==='影仆封锁');
+    return '<div class="part '+(g.m[p]?'':'mute')+'">'+partname(p)+'<strong>'+(g.m[p]?(locked?'封 · ':'')+g.m[p]:'破坏')+'</strong></div>'+bar(g.m[p],t.hp[i]);
+  }).join('')+'<div class="wound">'+(g.fire?'焚烧 '+g.fire+' 轮 ':'')+(g.taken?'车票已取走':'')+'</div></div>');
+ html('order','<strong>第 '+g.round+' 轮</strong>'+g.q.map(v=>{
+   let n=v.who==='m'?t[v.part]:v.who==='x'?'闻舟':'陆言';
+   let desc=n+' 第'+v.pass+'动 '+(v.why||(v.state==='done'?'已执行':v===z?'当前':'待行动'));
+   return '<span title="'+desc+'" aria-label="'+desc+'" class="'+v.who+' '+v.state+(v===z?' turn':'')+'">'+n+'<em>'+(v.state==='skip'?'×':v.state==='done'?'✓':v.pass)+'</em></span>';
+ }).join(''));
+ const prev=stack.at(-1);
+ let news=g.log.slice(-Math.max(1,Math.min(4,g.messages-(prev?.messages||0))));
+ html('note',news.map(v=>v[1]).join(' '));
+ html('log',g.log.slice().reverse().map(([r,m])=>'<li><em>第 '+r+' 轮</em>'+m+'</li>').join(''));
+ $('turn').textContent=g.end?ends[g.end]:who==='m'?t.name+' · '+t[z.part]:g[who].name+'的手牌';
+ $('info').textContent=g.end?'战斗已结束，封存已解除':who==='m'?'敌方第 '+z.pass+' 动':'本轮第 '+z.pass+' 动　·　本场本人第 '+g[who].at+' 动';
+ $('area').hidden=!!g.end||who==='m';$('below').hidden=!g.end;
+ html('stat',['x','l'].map(a=>{
+  let u=g[a];return '<b>'+u.name+'</b>　掌握 '+u.insp+'／'+u.insp+'　包余 '+u.stock+' 张<table><thead><tr><th>技能</th><th>发放</th><th>包发</th><th>可打</th><th>打出</th><th>调用</th><th>弃</th><th>换掉</th></tr></thead><tbody>'+u.known.map(k=>{
+   const s=u.stats[k];return '<tr><td>'+skills[k].name+'</td>'+[s.draw+s.pkg,s.pkg,s.ready,s.used,s.call,s.drop,s.swap].map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+  }).join('')+'</tbody></table>';
+ }).join(''));
+ for(const a of ['commands','cards'])$(a).replaceChildren();
+ if(!$('area').hidden){
+  const u=g[who],deck=hand(g),copies=page==='copy',current=deck.filter(c=>c.type===page);
+  $('copies').textContent='拓本 '+u.cards.length;$('originals').textContent='原件 '+(u.known.length-u.sealed.length);
+  $('copies').setAttribute('aria-pressed',copies);$('originals').setAttribute('aria-pressed',!copies);
+  html('shelf','<strong>握牌 '+size(u)+'／'+limit(u)+'</strong>'+(size(u)>limit(u)?'<b>超额 '+(size(u)-limit(u))+'</b>':'<em>空余 '+space(u)+'</em>')+'<span>封存 '+u.sealed.length+' 份</span>');
+  $('book').disabled=!u.stock||u.sealed.includes(u.pack);
+  $('book').setAttribute('aria-pressed',u.book);
+  $('book').textContent='小牌包 · '+skills[u.pack].name+' '+u.stock+' 张　'+(!u.stock?'已用尽':u.sealed.includes(u.pack)?'已封存':u.book?'撤销预约':'预约下动');
+  $('cards').style.setProperty('--n',Math.max(3,current.length));
+  $('cards').style.setProperty('--m',current.length===4||current.length===2?2:3);
+  if(!current.length)html('cards','<div class="empty">没有在手拓本。可选原件、普攻或换牌。</div>');
+  for(let c of [...current,...deck.filter(c=>c.type==='command')]){
+    const b=document.createElement('button'),cmd=c.type==='command';
+    b.dataset.card=c.id;b.className=c.type;b.title=c.reason||c.tip;
+    if(c.reason)b.classList.add('blocked');
+    b.setAttribute('aria-disabled',!!c.reason&&!copies||!!c.reason&&cmd);
+    if(cmd)b.textContent=c.title+(c.id==='aid'?' ×'+g.aid:'');
+    else{
+     const k=c.k,d=skills[k],sealed=u.sealed.includes(k);
+     const tag=copies?(u.cards.some(v=>v.k===k&&v.src==='包')?'包发':sealed?'旧拓本':c.mode):(sealed?'已封存':c.mode);
+     b.classList.toggle('sealed',sealed&&!copies);
+     b.innerHTML='<i aria-hidden="true" class="stamp">'+(sealed&&!copies?'封':tags[k])+'</i><span class="category">'+tag+'<strong>'+(copies?'×'+num(u,k):d.h)+'</strong></span><b>'+c.title+'</b><span class="foot">'+(c.reason||(copies?'占 '+d.w:'上限 −'+d.w)+' · 灵性 '+c.cost)+'</span>';
+    }
+    b.onclick=()=>{choice=choice===c.id?'':c.id;aim=choice&&c.targets.length===1?c.targets[0]:'';showChoice();if(choice&&$('choice').getBoundingClientRect().bottom>innerHeight)$('choice').scrollIntoView({block:'nearest'})};
+    $(cmd?'commands':'cards').append(b);
+  }
+  const drop=document.createElement('button');
+  drop.textContent='免费弃光';drop.dataset.card='dropall';drop.disabled=!u.cards.length;drop.onclick=()=>perform('dropall');$('commands').append(drop);
+ }
+ showChoice();
+}
+function showChoice(){
+ const t=samples[g.scene],z=now(g),c=hand(g).find(o=>o.id===choice);
+ document.querySelectorAll('[data-card]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.card===choice));
+ let go=$('go'),ts=$('targets');ts.replaceChildren();go.disabled=false;go.onclick=null;go.className='';
+ const discard=$('discard');discard.hidden=true;discard.onclick=null;
+ if(g.end){
+  let after=({win:'躯干已破坏。',escape:'撑到轮末，队伍原地脱战。',evac:'治疗生效，全队立即脱战，没有轮末。',dead:'主角死亡，剩余行动全部取消。'})[g.end];
+  html('hint',after+'许闻舟握牌上限恢复至 '+g.x.insp+'，灵性剩 '+g.x.mp+'，小牌包剩 '+g.x.stock+' 张。');
+  go.textContent='重新试验';go.onclick=reset;return;
+ }
+ if(z.who==='m'){
+  let k=z.part==='a'?0:1;
+  html('hint','<b>'+t.verbs[k]+'</b>目标为许闻舟。预计扣除 '+Math.max(0,t.dam[k]-(g.x.guard?6:0))+' 点生命。'+(g.retreat?'全队正在撤退。':''));
+  go.textContent='敌方行动';go.onclick=()=>perform('foe');return;
+ }
+ let u=g[z.who];
+ go.textContent=page==='copy'?'确认出牌':'调用原件';
+ if(!c){
+   let msg=page==='copy'?'选一张拓本，可打出或免费弃一张。缺牌时可切换到原件。':'每份原件每场能调用一次。封存后该技能停发，已有同名牌保留。';
+   if(u.book)msg='已预约「'+skills[u.pack].name+'」。'+(drawWhy(u,u.pack)?'目前'+drawWhy(u,u.pack)+'。下动仍不能发则不扣库存。':'下动优先发 1 张，成功后扣 1 张库存。');
+   html('hint',msg);go.disabled=true;return
+ }
+ if(c.type==='copy'){discard.hidden=false;discard.onclick=()=>perform('drop:'+c.k)}
+ let msg='<b>'+c.title+' · '+c.mode+'</b>'+(c.reason?'不可用，'+c.reason+'。':'')+c.tip;
+ if(c.type==='original'&&!c.reason){
+  let after=Math.max(0,limit(u)-skills[c.k].w),ex=Math.max(0,size(u)-after);
+  msg+='<span class="risk"> 本场封存，握牌上限 '+limit(u)+'→'+after+(ex?'，超额 '+ex:'')+'。同名旧牌保留 '+num(u,c.k)+' 张。'+(u.book&&u.pack===c.k?'同名预约取消。':'')+'</span>';
+  go.className='force'
+ }
+ html('hint',msg);
+ if(c.reason){go.disabled=true;go.textContent='不可用';return}
+ if(c.targets.length){
+  for(let target of c.targets){
+   let b=document.createElement('button');b.dataset.target=target;
+   b.textContent=({x:'许闻舟',l:'陆言',field:'敌方场地',foe:t.name,body:'躯干',a:t.a,b:t.b})[target];
+   b.setAttribute('aria-pressed',target===aim);b.onclick=()=>{aim=target;showChoice()};ts.append(b);
+  }
+  if(!aim){go.disabled=true;go.textContent='先选目标';return}
+ }
+ go.textContent=c.type==='original'?'调用原件':c.type==='command'?'确认指令':'打出拓本';
+ const fixedAim=aim,seen=g;go.onclick=()=>{if(g===seen)perform(c.id,fixedAim)}
+}
+start(0);
+
+</script>
+</html>

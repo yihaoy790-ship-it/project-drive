@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>候场 · 07 站台</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--paper:#f1eee6;--low:#b4c6de;--edge:#5969817a;--cold:#8ad9ff;--mint:#96ebcd;--ruby:#ff8370;--ink:#09121e}
+body{margin:0;background:#04070d;color:var(--paper);min-height:100vh;min-height:100dvh;display:grid;place-items:center;font:15px/1.45 'Noto Sans CJK SC','Microsoft Yahei',sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+h1,h2,p{margin:0} .serif,h1,h2,b{font-family:"Noto Serif CJK SC","Songti SC","SimSun",serif;font-weight:700}
+button{color:inherit;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.42em;font:inherit;touch-action:manipulation;padding:7px 10px;min-height:36px;letter-spacing:.04em;white-space:nowrap;border-radius:2px}
+button:hover,button:focus-visible{background:#fff1;color:white}button:focus-visible{outline:2px solid var(--cold)}
+button[aria-pressed=true]{background:#173548;color:#a5ddff;box-shadow:inset 0 -2px var(--cold)}
+svg{width:1.3em;height:1.3em;display:block;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#app{width:min(100vw,calc((100vh - 150px)*1.777),1770px);width:min(100vw,calc((100dvh - 150px)*1.777),1770px);position:relative}
+header,.foot,.tips,.top,.thing,.nav,.objective,.controls,.legend{display:flex;align-items:center}
+header,.foot,.tips{justify-content:space-between;gap:16px}
+header{padding:9px 13px 10px;min-height:60px}
+.top{gap:14px}
+header .branding{font-size:23px;letter-spacing:.23em;padding-left:.1em}
+.id{display:inline-flex;gap:9px;align-items:center;border-left:1px solid #62728785;padding-left:17px;font-weight:500;letter-spacing:.14em;}
+.id i{font:bold 14px/1 'Courier New';background:var(--paper);padding:4px 5px;color:#061122;letter-spacing:.03em;border-radius:1px}
+#tm{color:var(--low);font-size:13px}
+header .nav{gap:6px;font-size:14px;color:#c8d4e4}
+.stage{position:relative;isolation:isolate;background:#061225;aspect-ratio:1672/941;overflow:hidden;box-shadow:0 0 56px #10305825}
+canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+canvas.hover{cursor:pointer}
+.layer{pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 0 1px #94b8eb29}
+.foot{min-height:62px;padding:10px 14px;border-bottom:1px solid #52678250}
+.thing{gap:10px;flex:none}
+.thing b{font-size:17px;letter-spacing:.08em}
+#bars{display:flex;gap:3px;width:93px}
+#bars i{position:relative;flex:1;height:6px;transform:skewX(-19deg);background:#283f47}
+#bars span{background:var(--mint);display:block;height:100%}
+#barTitle{font-size:12px;color:var(--low);letter-spacing:.1em}
+#sn{min-width:2.2em;font:14px monospace;color:#d6ffef}
+.controls{gap:8px}
+.controls button{padding:8px 13px;border:1px solid var(--edge);height:40px;font-size:14px}
+.primary{background:var(--paper);color:var(--ink);font-weight:700;letter-spacing:.09em}
+.primary:hover,.primary:focus-visible{background:#d9edff;color:#081021}
+#start{min-width:144px;border:0}
+#start.active{background:#192534;color:var(--paper);font-variant-numeric:tabular-nums}
+#start.late{color:#ffb198;box-shadow:inset 0 -2px #eb5c45}
+#status{font-size:14px;color:#d6e4f8;text-align:center;flex:1;letter-spacing:.035em;line-height:1.6}
+#status.hot{color:var(--ruby)}
+.tips{height:28px;font-size:12px;color:#94a7be;padding:5px 14px 1px;letter-spacing:.02em;}
+kbd{font:12px 'Segoe UI',sans-serif;color:#d5dfed;background:#19202d;outline:1px solid #394252;min-width:18px;display:inline-block;text-align:center;padding:0 4px;border-radius:2px;margin-right:4px;line-height:17px}
+#debug{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:6px 14px;font-size:12px;background:#08101de8;white-space:nowrap;gap:14px;border:1px solid #aabac04f}
+#debug span:before{content:"";display:inline-block;margin-right:5px;vertical-align:middle;width:8px;height:8px;border-radius:50%;background:var(--c)}
+#debug span:nth-child(1){--c:#a2ffe3}#debug span:nth-child(2){--c:#f8b56b}#debug span:nth-child(3){--c:#f37963}#debug span:nth-child(4){--c:#eee7bf}
+#debug .size{pointer-events:auto;color:#c5dfff;border:1px solid #779ac7;font-size:12px;min-height:24px;padding:3px 9px}
+#dot{background:#a9e6d5;width:6px;height:6px;border-radius:100%;display:inline-block;margin-right:7px}
+#mode{color:#c5d4e6}
+[hidden]{display:none!important}
+#shade{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#010611af;z-index:10;backdrop-filter:blur(4px);padding:10px}
+#slip{width:min(480px,96vw);padding:23px 27px;background:linear-gradient(106deg,#ebeae5 25%,#f5f4ee 49%,#dfded8 50%,#efeee9 50.5%,#e8e7e0);color:#141b22;border:1px solid #aca9a3;box-shadow:3px 4px 0 #b5b5b3,0 20px 70px #0007;max-height:94dvh;overflow:auto;line-height:1.65;}
+#slip .line{align-items:baseline;display:flex;justify-content:space-between;border-bottom:3px double #232a37;padding-bottom:7px;margin-bottom:12px}
+#slip h2{letter-spacing:.16em;font-size:26px}
+#slip small{letter-spacing:.12em}
+#more{font-size:14px}
+#more p{margin:.7em 0}
+#more em{color:#803324;font-style:normal;font-weight:bold}
+#slip .nav{gap:10px;justify-content:flex-end;margin-top:18px;border-top:1px solid #43474f;padding-top:14px}
+#slip button{border:1px solid #17212d;min-width:90px}
+#slip button:hover,#slip button:focus-visible{background:#46566d;color:white}
+#ok{background:#18212c;color:#fefefe}
+#alt{color:#17212d}
+#phoneTip{display:none}
+@media(max-height:670px) and (orientation:landscape),(min-aspect-ratio:18/10) and (max-height:830px){
+ #app{width:min(100vw,calc((100dvh - 86px)*1.777))}header,.foot{min-height:0;height:42px;padding:2px 6px;gap:8px}header .branding{font-size:18px} .top{gap:9px}.controls{gap:5px}.controls button{height:34px;min-height:34px;padding:5px 8px;font-size:13px}.tips,#sn,#barTitle{display:none}header .nav{font-size:13px;gap:1px}.id{padding-left:9px;font-size:13px}#start{min-width:112px}#bars{width:56px}.thing b{font-size:14px}.thing{gap:6px}#status{font-size:12px;line-height:1.35}#tm{display:none}#slip{padding:14px 20px} #slip h2{font-size:21px} #more{font-size:13px}#debug{top:3px;font-size:11px;padding:3px 6px;gap:8px}#debug .size{font-size:11px}
+}
+@media(max-width:940px){#tm,.optional{display:none}.top{gap:9px}header .nav{gap:0}header button{padding:6px 8px}#bars{width:62px}.foot{padding-inline:7px}.thing{gap:6px}.controls button{padding-inline:9px}.thing b{font-size:15px}#start{min-width:108px}}
+@media(max-width:740px){.trim{display:none}header .branding{font-size:19px}.nav button{font-size:13px;min-width:34px}.id{font-size:14px;padding-left:10px}#status{font-size:12px}}
+@media(orientation:portrait),(max-width:590px) and (min-height:430px){
+ #app{width:100vw}.foot{flex-wrap:wrap;padding:11px 14px;gap:12px}.controls{width:100%;gap:9px}.controls button{height:47px;flex:1;min-width:max-content}#start{flex:1.45}#status{order:2;text-align:left;flex-basis:100%;min-height:3.25em;font-size:14px}.thing{width:100%;gap:11px}#bars{width:min(32vw,150px)}.thing b{font-size:17px}#barTitle{display:block}.tips{height:auto;padding:12px 14px;align-items:start;line-height:1.7;gap:6px}.tips .keys{display:none}#phoneTip{display:block;max-width:68%}#mode{min-width:max-content}#debug{top:0;font-size:10px;gap:8px;padding:2px 4px}#debug .size{font-size:10px;min-height:28px;padding:2px 5px}header{padding:8px 10px;gap:6px}.top{gap:6px}.id{gap:6px;font-size:13px}header .nav{gap:0}header button{padding:6px}.trim{display:none}#slip{padding:18px}
+}
+@media (max-width:450px){.id i{font-size:12px}.id{border:0;padding-left:2px}.branding{font-size:17px!important}.nav button{padding:5px;min-width:31px}.noteHide{display:none}}
+
+#compare{color:#b8e2ff}
+#app.playing .controls button:not(#start),#app.playing #help,#app.playing #reset{display:none}
+#app.playing #scene{cursor:default}#app.playing #compare{color:#e4f4ff}
+#app.playing #start{color:#111e2b;background:#eeeae1}
+@media(max-width:600px){#debug{bottom:0;top:auto}#app.playing #start{min-width:68px}#app.playing .controls{flex-shrink:0}}
+@media(max-width:450px){.top{gap:2px}header{gap:2px}.id{gap:4px}.nav button{min-width:28px;padding:5px 4px;font-size:12px}.nav button svg{width:16px}.tips{font-size:11px}#phoneTip{max-width:58%}#app header .branding{letter-spacing:.1em}.nav button#compare{gap:1px}.id i{padding:3px 4px}}
+@media(max-width:365px){#audio{display:none}header .nav{gap:0}#app header{padding-left:4px;padding-right:4px}}
+@media (max-height:510px) and (orientation:landscape){#app .trim{display:none}header .nav{gap:0}header .nav button{font-size:12px;padding:3px 5px} #app .tips{display:none}#app .foot{gap:8px}#app #start{min-width:85px}#app #sn{display:none}.foot .thing{flex-direction:column;gap:0}.foot #bars{width:54px}.foot .thing b{font-size:12px}.controls button{padding:4px 6px}#app.playing #start{min-width:75px}}
+</style></head>
+<body>
+<main id="app">
+<header>
+ <div class="top"><h1 class="branding">候场</h1><span class="id"><i>07</i>站台</span><span id="tm">第 1 天　·　晚间</span></div>
+ <div class="nav">
+ <button id="compare" title="两次绕柱对照" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z"/></svg><span><span class="noteHide">绕柱</span>对照</span></button>
+ <button id="xray" aria-pressed="false" title="显示脚印、视线和路径 (V)"><svg viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>判定层</button>
+ <button id="help" title="操作说明 (H)" aria-label="操作说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.85 2.85 0 1 1 4.3 2.5c-1.3.7-1.5 1.2-1.5 2.5M12 17h.01"/></svg><span class="trim">操作</span></button>
+ <button id="reset" title="重新试走 (R)" aria-label="重新试走"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1.8 6"/></svg></button>
+ <button id="audio" aria-label="开启音效" title="音效" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="wave" d="m16 10 5 5m-5 0 5-5"/></svg></button>
+ <button id="wide" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ </div>
+</header>
+<div class="stage">
+<canvas id="scene" width="1672" height="941" aria-label="站台试走。点击地面移动，点击白色菱形靠近查看。"></canvas>
+<div class="layer"><div id="debug" class="legend" hidden><span>脚印</span><span>柱脚</span><span>视野</span><span>声响</span><button id="zoom" class="size" aria-pressed="false">立绘 ×1</button></div></div>
+</div>
+<div class="foot">
+ <div class="thing"><b>许闻舟</b><span id="barTitle">体力</span><span id="bars" aria-label="体力"></span><span id="sn">6/6</span></div>
+ <div id="status">点击地面走动，点白色菱形走近查看。</div>
+ <div class="controls">
+ <button id="run" aria-pressed="false" title="切换跑步，或按住 Shift"><svg viewBox="0 0 24 24"><path d="M2 17h6l4-7m-8 1 4-5 6 2 3 5h5m-10-1 4 3 1 6"/><circle cx="16" cy="4" r="2"/></svg><span id="runLabel">奔跑</span></button>
+ <button id="look" title="就近查看 (E)"><svg viewBox="0 0 24 24"><path d="M1.8 12S6 5.5 12 5.5 22.2 12 22.2 12 18 18.5 12 18.5 1.8 12 1.8 12z"/><circle cx="12" cy="12" r="3"/></svg>查看</button>
+ <button id="start" class="primary" title="候车或暂停 (空格)">开始候车　90 s</button>
+ </div>
+</div>
+<div class="tips"><span class="keys"><kbd>WASD</kbd> 移动　 <kbd>Shift</kbd> 按住跑　 <kbd>E</kbd> 查看　 <kbd>V</kbd> 判定层　 <span class="optional"><kbd>空格</kbd> 候车 / 暂停</span></span><span id="phoneTip">轻点地面自动绕行，点「奔跑」切换速度。横屏可放大场景。</span><span id="mode"></span></div>
+</main>
+<div id="shade" role="dialog" aria-modal="true" aria-labelledby="head" hidden>
+ <section id="slip"><div class="line"><h2 id="head">候车须知</h2><small>07　/　站台</small></div><div id="more"></div><div class="nav"><button id="alt">重来</button><button id="ok">继续</button></div></section>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const files={room:'../assets/station.png',man:'../assets/turn.png',foe:'../assets/foes/03.png'};
+// Ground coordinates are independent of the paper cutouts. Draw y is compressed by the camera.
+const W=1672,H=941,K=.63,D=64,V=181,FRAME=1/120,MAX=6;
+const A=(x,y)=>({x,y}), pt=(x,screenY)=>A(x,screenY/K), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), copy=a=>A(a.x,a.y),clamp=(a,l,h)=>Math.min(h,Math.max(l,a));
+const B=[12,194/K,1660,900/K], pillars=[[436,574/K,581,655/K],[1083,574/K,1229,655/K]];
+const views=[[[429,390],[463,328],[585,328],[587,580],[565,656],[431,656]],[[1079,328],[1203,328],[1233,390],[1231,656],[1099,656],[1078,581]]];
+const sites=[
+ {name:'售货机',icon:[70,95],at:pt(71,242),text:'一罐汽水落进取货槽。声音传遍了站台。',lure:true},
+ {name:'失物单',icon:[218,155],at:pt(208,247),text:'“失物  漆木雨伞一把。” 认领人签着许闻舟。'},
+ {name:'夏日广告',icon:[626,88],at:pt(628,242),text:'你停下了。耳机里还响着你的脚步声。'},
+ {name:'线路图',icon:[1164,501],at:pt(1163,711),text:'顺着线路往下摸。纸背也有根手指，正往上摸。'}
+];
+const inside=(q,r)=>q.x>=B[0]+r&&q.x<=B[2]-r&&q.y>=B[1]+r&&q.y<=B[3]-r&&pillars.every(([l,t,u,b])=>Math.hypot(q.x-clamp(q.x,l,u),q.y-clamp(q.y,t,b))>=r-.000001);
+// Segment vs box, with round end caps for a swept circular footprint.
+function slab(a,b,l,t,u,v){
+ let lo=0,hi=1;
+ for(let [p,d,min,max] of [[a.x,b.x-a.x,l,u],[a.y,b.y-a.y,t,v]]){
+  if(Math.abs(d)<1e-9){if(p<min||p>max)return false;continue}
+  let m=(min-p)/d,n=(max-p)/d;
+  lo=Math.max(lo,Math.min(m,n));hi=Math.min(hi,Math.max(m,n));
+  if(lo>hi)return false;
+ }
+ return true
+}
+function cuts(a,b,r=0){
+ for(const [l,t,u,v] of pillars){
+  if(slab(a,b,l-r,t,u+r,v)||r>0&&slab(a,b,l,t-r,u,v+r))return true;
+  if(!r)continue;
+  let dx=b.x-a.x,dy=b.y-a.y;
+  for(let x of [l,u])for(let y of [t,v]){
+    const f=clamp(((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
+    if((a.x+f*dx-x)**2+(a.y+f*dy-y)**2<r*r)return true;
+  }
+ }
+ return false
+}
+function legalPoint(p,r,from){
+ let x=clamp(p.x,B[0]+r+1,B[2]-r-1),y=clamp(p.y,B[1]+r+1,B[3]-r-1),q=A(x,y);
+ if(inside(q,r+1))return q;
+ for(let [l,t,u,v] of pillars)if(x>l-r-1&&x<u+r+1&&y>t-r-1&&y<v+r+1){
+  let c=[A(l-r-2,y),A(u+r+2,y),A(x,t-r-2),A(x,v+r+2)];
+  const score=a=>dist(q,a)+.1*dist(from,a);
+  return c.sort((a,b)=>score(a)-score(b))[0];
+ }
+ return copy(from)
+}
+const graphs={};
+function route(p,goal){
+ const r=p.r,to=legalPoint(goal,r,p);
+ if(!cuts(p,to,r-.01))return [to];
+ if(!graphs[r]){
+  const points=[],g=r+2;
+  for(const [l,t,u,v] of pillars)for(let x of [l-g,u+g])for(let y of [t-g,v+g])points.push(A(x,y));
+  const matrix=points.map(a=>points.map(b=>cuts(a,b,r-.01)?Infinity:dist(a,b)));
+  graphs[r]={points,matrix};
+ }
+ const {points,matrix}=graphs[r],ps=[...points,p,to],n=ps.length,d=ps.map(()=>Infinity),prev=[],used=[];
+ d[n-2]=0;
+ for(let k=0;k<n;k++){
+   let j=-1;for(let i=0;i<n;i++)if(!used[i]&&(j<0||d[i]<d[j]))j=i;
+   if(j<0||!isFinite(d[j]))break;
+   if(j===n-1){const ans=[];while(j!==n-2){ans.unshift(ps[j]);j=prev[j]}return ans}
+   used[j]=true;
+   for(let i=0;i<n;i++)if(!used[i]){
+    let w=i<n-2&&j<n-2?matrix[j][i]:cuts(ps[i],ps[j],r-.01)?Infinity:dist(ps[i],ps[j]);
+    if(d[j]+w<d[i]){d[i]=d[j]+w;prev[i]=j}
+   }
+ }
+ return [];
+}
+function walk(p,budget){
+ let moved=0;
+ while(p.path.length&&budget>0){
+   let q=p.path[0],d=dist(p,q),s=Math.min(budget,d);
+   if(d>0){p.x+=(q.x-p.x)*s/d;p.y+=(q.y-p.y)*s/d}
+   budget-=s;moved+=s;
+   if(d<=s+1e-6)p.path.shift();else break;
+ }
+ return moved
+}
+function slide(p,dx,dy){
+ const old=copy(p),next=A(p.x+dx,p.y+dy);
+ if(inside(next,p.r)){p.x=next.x;p.y=next.y}
+ else {if(inside(A(p.x+dx,p.y),p.r))p.x+=dx;if(inside(A(p.x,p.y+dy),p.r))p.y+=dy}
+ return dist(p,old)
+}
+const loop=[[1330,454],[854,354],[340,372],[278,766],[847,794],[1410,757],[1450,369]].map(v=>pt(...v));
+const spawn=(q,r)=>({...q,r,path:[],face:1,steps:0,moving:false});
+function initial(active=false){
+ const p=spawn(pt(336,731),D/2),e=spawn(pt(1415,431),D*.63);
+ Object.assign(e,{mode:active?'patrol':'still',dir:Math.PI,interest:0,look:null,index:0,sweep:0,retarget:0,age:0});
+ return {active,p,e,t:0,remain:90,sta:MAX,spent:false,slow:0,loud:0,heard:0,sound:null,focus:-1,progress:0,found:new Set(),noise:0,run:false,info:'',life:0,escaped:0,hits:0,seen:false,fast:false,visited:false,canWait:0,freeze:0}
+}
+let s=initial(),held=new Set(),overlay='',xray=false,giant=false,controls={x:0,y:0},message=()=>{},beep=()=>{};
+function note(str,sec=3){s.info=str;s.life=sec}
+function cancel(){s.focus=-1;s.progress=0;s.p.path.length=0}
+function go(q){cancel();s.p.path=route(s.p,q)}
+function canRead(i){return dist(s.p,sites[i].at)<100&&!cuts(s.p,sites[i].at)}
+function closest(){
+ let n=-1;
+ sites.forEach((a,i)=>{if(canRead(i)&&(n<0||dist(s.p,a.at)<dist(s.p,sites[n].at)))n=i});
+ return n
+}
+function inspect(i){
+ if(i<0){note('先靠近白色菱形，或直接点它。',2);return}
+ if(s.spent)return;
+ cancel();s.focus=i;
+ if(!canRead(i))s.p.path=route(s.p,sites[i].at);
+}
+function transition(mode){
+ let e=s.e;
+ if(e.mode===mode)return;
+ if(mode==='chase'){s.seen=true;beep('chase')}
+ if(mode==='patrol'&&s.seen){s.escaped++;s.seen=false;note('脚步远了。你甩开了它。',2.2)}
+ e.mode=mode;e.age=0;e.path=[];e.retarget=0;
+}
+function sound(q,rad){
+ s.noise=.75;s.sound=copy(q);s.heard=rad;
+ const e=s.e;
+ if(s.active&&dist(e,q)<rad&&!['chase','warn'].includes(e.mode)){
+   transition('hear');e.look=copy(q);e.path=route(e,e.look);e.age=0;
+ }
+}
+function moveHuman(dt){
+ let {p}=s;
+ let dx=(+(held.has('d')||held.has('arrowright')))- (+(held.has('a')||held.has('arrowleft')))+controls.x,
+     dy=(+(held.has('s')||held.has('arrowdown')))- (+(held.has('w')||held.has('arrowup')))+controls.y;
+ let n=Math.hypot(dx,dy);
+ if(n>.1)cancel();
+ if(s.spent){s.sta=Math.min(MAX,s.sta+dt*2);p.moving=false;s.fast=false;
+    if(s.sta>=MAX){s.spent=false;s.run=false}return}
+ s.fast=s.run||held.has('shift');let l=V*dt*(s.fast?2:1),old=copy(p);
+ let m=n>.1?slide(p,l*dx/n,l*dy/n):walk(p,l);
+ p.moving=m>.03;
+ if(p.moving){
+   p.steps+=m;
+   p.dx=(p.x-old.x)/m;p.dy=(p.y-old.y)/m;
+   if(Math.abs(p.dx)>.25)p.face=p.dx>0?1:-1;
+ }
+ if(s.fast&&p.moving){
+   s.sta=Math.max(0,s.sta-dt*1.62);s.slow=.62;
+   if(s.loud<=0){s.loud=.37;sound(p,D*6)}
+   if(s.sta<.0001){s.sta=0;s.spent=true;s.run=false;cancel();s.life=0;beep('spent');return}
+ }else{
+   s.slow-=dt;
+   if(s.slow<=0)s.sta=Math.min(MAX,s.sta+dt*1.18)
+ }
+ if(s.focus>=0&&canRead(s.focus)){
+   p.path=[];
+   s.progress+=dt;
+   if(s.progress>=.55){
+     let i=s.focus,a=sites[i]; s.found.add(i);cancel();s.visited=true;
+     note(a.text,4.8);beep('paper');if(a.lure)sound(a.at,2600);
+   }
+ }
+}
+const turn=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a)), bearing=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x);
+const FAR=565,FOV=1.105,LOCK=755;
+function sees(){
+ const {p,e}=s,d=dist(p,e);
+ if(cuts(p,e))return false;
+ if(e.mode==='chase')return d<LOCK;
+ return d<125||(d<FAR&&Math.abs(turn(e.dir,bearing(e,p)))<FOV)
+}
+function pursue(dt){
+ const {e,p}=s,prev=copy(e),visible=sees(); e.age+=dt;
+ if(visible){
+   e.look=copy(p);
+   if(e.mode!=='chase'){
+     if(e.mode!=='warn'){transition('warn');beep('warn')}
+     e.dir=bearing(e,p);
+     if(e.age>=.38)transition('chase')
+   }
+ }else if(e.mode==='chase'||e.mode==='warn'){
+   transition('lost');e.path=route(e,e.look)
+ }
+ let pace=0;
+ if(e.mode==='patrol'){
+   if(!e.path.length){
+     if(dist(e,loop[e.index])<16)e.index=(e.index+1)%loop.length;
+     e.path=route(e,loop[e.index])
+   }
+   pace=V*.63;
+ }else if(e.mode==='chase'){
+   e.retarget-=dt;
+   if(!e.path.length||e.retarget<=0){e.path=route(e,e.look);e.retarget=.095}
+   pace=V*1.32
+ }else if(e.mode==='lost'||e.mode==='hear'){
+   pace=V*(e.mode==='lost'?1.09:.92);
+   if(!e.path.length){transition('search');e.sweep=e.dir}
+ }else if(e.mode==='search'){
+   e.dir=e.sweep+Math.sin(e.age*2.8)*1.67;
+   if(e.age>2.24){
+     transition('patrol');e.look=null;
+     e.index=loop.reduce((m,v,i)=>dist(e,v)<dist(e,loop[m])?i:m,0)
+   }
+ }
+ const m=walk(e,pace*dt);e.steps+=m;e.moving=m>.01;
+ if(m>.01)e.dir=bearing(prev,e);
+ if(!cuts(e,p)&&dist(e,p)<=p.r+e.r){s.hits++;cancel();s.run=false;message('battle');beep('contact')}
+}
+function resumeAfter(){
+ let old=s.e;
+ s.freeze=1.1;s.seen=false;s.life=0;s.noise=0;
+ const remote=[pt(1452,292),pt(187,305),pt(1476,771),pt(206,777)].sort((a,b)=>dist(b,s.p)-dist(a,s.p))[0];
+ s.e={...initial(true).e,...remote,index:remote.x>800?0:2};s.e.dir=bearing(s.e,s.p);
+ s.slow=0;note('已模拟脱战。候车继续。',1.8);
+}
+function tick(dt){
+ if(overlay)return;
+ s.t+=dt;s.life-=dt;s.loud-=dt;s.noise-=dt;s.freeze-=dt;
+ moveHuman(dt);
+ if(s.active){
+  s.remain=Math.max(0,s.remain-dt);
+  if(s.remain<1e-5){s.remain=0;message('end');beep('end');return}
+  if(s.freeze<=0)pursue(dt);
+ }
+}
+
+const cv=$('scene'),ctx=cv.getContext('2d'),img={},pi=Math.PI,TAU=pi*2;
+let hoverIndex=-1,down=null,soundOn=false,audioCtx,appReady=false;
+
+const positions=[[75,98,277,765,135,749],[382,100,420,765,219,750],[807,100,506,765,260,748],[1338,92,254,780,129,755]];
+const font='"Noto Serif CJK SC","SimSun",serif';
+function curve(x,y,rx,ry,col,st='',lw=2,a=0,b=TAU){
+ ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,a,b);
+ if(col){ctx.fillStyle=col;ctx.fill()}
+ if(st){ctx.strokeStyle=st;ctx.lineWidth=lw;ctx.stroke()}
+}
+function line(p,col,width=2,dash=[]){
+ ctx.beginPath();p.forEach((q,i)=>ctx[i?'lineTo':'moveTo'](q.x,q.y*K));
+ ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])
+}
+function path2(points){
+ ctx.beginPath();points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](x,y));ctx.closePath()
+}
+function label(x,y,txt,col='#fff',px=23){
+ ctx.save();ctx.font='bold '+px+'px '+font;ctx.textBaseline='middle';ctx.textAlign='center';
+ const w=ctx.measureText(txt).width+28;
+ x=clamp(x,w/2+4,W-w/2-4);y=clamp(y,24,H-24);
+ ctx.fillStyle='#050b15e6';ctx.fillRect(x-w/2,y-px*.9,w,px*1.8);
+ ctx.fillStyle=col;ctx.fillText(txt,x,y);ctx.restore();
+}
+function lit(x,y,r,color){
+ let m=ctx.createRadialGradient(x,y,0,x,y,r);m.addColorStop(0,color);m.addColorStop(1,'transparent');
+ ctx.fillStyle=m;ctx.fillRect(x-r,y-r,2*r,2*r);
+}
+function rx(e,a,limit){
+ const dx=Math.cos(a),dy=Math.sin(a);
+ let d=Math.min(limit,dx>0?(B[2]-e.x)/dx:dx<0?(B[0]-e.x)/dx:Infinity,dy>0?(B[3]-e.y)/dy:dy<0?(B[1]-e.y)/dy:Infinity);
+ for(const [l,t,u,v]of pillars){
+   let x1=(l-e.x)/(dx||1e-9),x2=(u-e.x)/(dx||1e-9),y1=(t-e.y)/(dy||1e-9),y2=(v-e.y)/(dy||1e-9);
+   let start=Math.max(Math.min(x1,x2),Math.min(y1,y2),0),end=Math.min(Math.max(x1,x2),Math.max(y1,y2),d);
+   if(start<=end)d=start
+ }
+ return A(e.x+dx*d,e.y+dy*d)
+}
+function diagnostic(){
+ const {p,e}=s;
+ ctx.save();
+ ctx.fillStyle='#01091759';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#e5fdfb80';ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.strokeRect(B[0],B[1]*K,B[2]-B[0],(B[3]-B[1])*K);
+ ctx.setLineDash([]);
+ // Clipped cone plus a circle of proximity around the enemy.
+ let vertices=[];
+ for(let i=0;i<=380;i++){
+  let a=-pi+i*TAU/380;
+  let q=rx(e,e.dir+a,e.mode==='chase'?LOCK:Math.abs(a)<=FOV?FAR:125);
+  vertices.push([q.x,q.y*K])
+ }
+ path2(vertices);ctx.fillStyle='#fc72602b';ctx.strokeStyle='#ff9f8caa';ctx.lineWidth=2;ctx.fill();ctx.stroke();
+ for(let {at}of sites){curve(at.x,at.y*K,100,100*K,'#94ddff12','#90dfff94',2)}
+ ctx.restore()
+}
+function diagnosticsFront(){
+ const {p,e}=s;
+ for(let [x,y,z,w]of pillars){
+  ctx.strokeStyle='#ffc37f';ctx.fillStyle='#ffbd603f';ctx.lineWidth=3;
+  ctx.fillRect(x,y*K,z-x,(w-y)*K);ctx.strokeRect(x,y*K,z-x,(w-y)*K);
+ }
+ for(let [h,col]of [[p,'#91ffe5'],[e,'#ffa18e']]){
+   curve(h.x,h.y*K,h.r,h.r*K,col+'33',col,3);
+   curve(h.x,h.y*K,4,4,col);
+   if(h.path.length)line([h,...h.path],col,3,[9,8])
+ }
+ const block=cuts(p,e);
+ if(block){
+   for(let [a,b] of [[p,e],[e,p]])line([a,rx(a,bearing(a,b),dist(a,b))],'#ffb762',2.6,[7,7]);
+ }else line([e,p],sees()?'#ff6957':'#ebeee388',2,[5,7]);
+ if(e.look&&!['warn','chase'].includes(e.mode)){
+   let {x,y}=e.look;curve(x,y*K,14,14,'','#ffb098',2);label(x,y*K+37,e.mode==='hear'?'声源':'搜寻点','#ffbaa9',19)
+ }
+}
+function drawActor(o,ghost){
+ let x=o.x,y=o.y*K,side=o.face;
+ const h=(ghost?212:155)*(.88+.25*(y-194)/706)*(giant?1.45:1),right=ghost||side===1;
+ const r=ghost?53:39;
+ const m=ctx.createRadialGradient(0,0,2,0,0,r*1.62);
+ m.addColorStop(0,'#02020bee');m.addColorStop(.53,'#040a18ad');m.addColorStop(1,'#02081800');
+ ctx.save();ctx.translate(x,y);ctx.scale(1,.34);ctx.fillStyle=m;ctx.fillRect(-r*2,-r*2,r*4,r*4);ctx.restore();
+ let place=ghost?[0,0,1024,1536,494,1523]:positions[o.moving?o.dy<-.72?3:o.dy>.84?0:s.fast?2:1:0];
+ const [sx,sy,sw,sh,cx,cy]=place,k=h/cy;
+ const bob=o.moving?-Math.abs(Math.sin(o.steps/(ghost?30:27)))*(ghost?5:4):0;
+ ctx.save();
+ ctx.translate(x,y+bob);
+ if(!right)ctx.scale(-1,1);
+ if(ghost){ctx.rotate(Math.sin(s.t*1.55)*.027);ctx.globalAlpha=s.active?1:.82}
+ if(!ghost&&s.spent)ctx.rotate(.06+.02*Math.sin(s.t*8));
+ ctx.drawImage(ghost?img.foe:img.man,sx,sy,sw,sh,-cx*k,-cy*k,sw*k,sh*k);ctx.restore();
+ o.high=h;
+}
+function drawPillars(){
+ for(const [i,poly] of views.entries()){
+   let [l,t,u,v]=pillars[i];
+   const hiding=[s.p,s.e].some(o=>o.y<v&&o.y*K>322&&o.x>=l-35&&o.x<=u+35);
+   ctx.save();path2(poly);ctx.clip();
+   ctx.globalAlpha=hiding?.34:1;
+   ctx.drawImage(img.room,0,0);
+   if(hiding){ctx.globalAlpha=.52;ctx.strokeStyle='#bfdfff';ctx.lineWidth=3;ctx.stroke()}
+   ctx.restore()
+ }
+}
+function marker(i,a){
+ const [x,y]=a.icon,hover=hoverIndex===i,near=canRead(i),selected=i===s.focus,old=s.found.has(i),r=(near||hover||selected?14:11)*clamp(800/cv.clientWidth,1,1.92);
+ const col=selected?'#a1ebff':old?'#acc8df':'#fffada';
+ ctx.save();ctx.translate(x,y);ctx.rotate(pi/4);ctx.shadowBlur=8;ctx.shadowColor='#010308';
+ ctx.fillStyle='#08132ac2';ctx.fillRect(-r,-r,2*r,2*r);ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.strokeRect(-r,-r,2*r,2*r);
+ ctx.globalAlpha=.78+.22*Math.cos(s.t*3+i);ctx.fillStyle=col;if(!old||selected)ctx.fillRect(-r*.48,-r*.48,r*.96,r*.96);
+ ctx.restore();
+ if(selected&&s.progress>0)curve(x,y,26,26,'','#b2ffd7',5,-pi/2,-pi/2+TAU*s.progress/.55);
+ if(hover||near||selected)label(x,y+47,(near?'E  ':'')+a.name,col,21)
+}
+const names={still:'试走',patrol:'巡游',warn:'察觉',chase:'追逐',lost:'失去视线',hear:'闻声靠近',search:'搜寻'};
+function draw(){
+ let {p,e}=s;
+ ctx.drawImage(img.room,0,0);
+ if(xray)diagnostic();
+ if(s.noise>0){
+   let t=1-s.noise/.75,r=(xray?s.heard:117)*t;
+   ctx.save();ctx.globalAlpha=(1-t)*.76;curve(s.sound.x,s.sound.y*K,r,r*K,'','#fff2bf',xray?3:1.6);ctx.restore()
+ }
+ if(p.path.length){
+  const v=p.path.at(-1);curve(v.x,v.y*K,23,13,'#cdeeff19','#e2f8ff',2.5);curve(v.x,v.y*K,6,4,'#e6fdff');
+  if(!xray)line([p,...p.path],'#c3e9ff8c',2,[5,12])
+ }
+ if(!xray)curve(p.x,p.y*K,34,16,'','#b0e7ffca',2);
+ for(let it of [e,p].sort((a,b)=>a.y-b.y))drawActor(it,it===e);
+ drawPillars();
+ if(xray)diagnosticsFront();
+ if(s.active){
+   let col=['warn','chase'].includes(e.mode)?'#ff8974':'#f9debc';
+   let tx=e.x,ty=e.y*K-e.high-20;
+   if(ty<35)ty=e.y*K+42;
+   if(e.mode!=='patrol')label(tx,ty,names[e.mode],col,21);
+   const v=e.dir;
+   path2([[55,0],[35,-10],[35,10]].map(([u,w])=>[e.x+u*Math.cos(v)-w*Math.sin(v),e.y*K+(u*Math.sin(v)+w*Math.cos(v))*K]));
+   ctx.fillStyle=col;ctx.fill();
+   if(e.mode==='chase'||e.mode==='warn'){
+     ctx.save();ctx.strokeStyle='#ff4b39';ctx.shadowColor='#ff3827';ctx.shadowBlur=34;ctx.globalAlpha=.55;ctx.lineWidth=9;ctx.strokeRect(0,0,W,H);ctx.restore();
+   }
+ }
+ if(!trial)sites.forEach((v,i)=>marker(i,v));else showTrial();
+ if(s.spent)label(p.x,p.y*K>460?p.y*K-p.high-15:p.y*K+36,'力竭 · 原地休息','#ffb293',22);
+ hud()
+}
+const bars=Array.from({length:6},()=>{let el=document.createElement('i'),fill=document.createElement('span');el.append(fill);$('bars').append(el);return fill});
+function put(id,msg){if($(id).textContent!==msg)$(id).textContent=msg}
+const pressed=(id,on)=>{if($(id).ariaPressed!==String(on))$(id).setAttribute('aria-pressed',String(on))};
+function timeText(){
+ let v=Math.ceil(s.remain);return '0'+Math.floor(v/60)+':'+String(v%60).padStart(2,'0')
+}
+function hud(){
+ let e=s.e,near=closest(),hot=e.mode==='chase'||e.mode==='warn'||s.spent;
+ bars.forEach((b,i)=>{let percent=Math.round(clamp(s.sta-i,0,1)*100)+'%';if(b.style.width!==percent)b.style.width=percent;
+ const color=s.spent?'#ff947e':'var(--mint)';if(b.style.background!==color)b.style.background=color;});
+ put('sn',Math.ceil(s.sta)+'/6');pressed('run',s.run||held.has('shift'));pressed('xray',xray);pressed('zoom',giant);
+ put('zoom',giant?'立绘 ×1.45':'立绘 ×1');put('runLabel',s.spent?'力竭':s.run?'跑步中':'奔跑');
+ put('start',s.active?'Ⅱ　'+timeText():'开始候车　90 s');
+ $('start').classList.toggle('active',s.active);$('start').classList.toggle('late',s.active&&s.remain<14);
+ put('mode',s.active?'避开追兵　·　已甩开 '+s.escaped+' 次':'自由试走　·　'+s.found.size+' / 4');
+ let msg=s.spent?'体力耗尽，原地恢复后才能移动。':s.focus>=0?(s.progress>0?'正在查看':'走向')+' · '+sites[s.focus].name:s.life>0?s.info:
+ e.mode==='chase'?'绕到柱后，停跑，换个方向走。':
+ e.mode==='warn'?'它看见你了。':e.mode==='lost'?'它追向你最后露面的位置。':e.mode==='hear'?'它听见了声音。':e.mode==='search'?'它在找你。别跑。':
+ near>=0?'查看 · '+sites[near].name:xray?'圈是脚下占地，虚线显示路径与视线。':s.active?'拖到列车进站。加速会暴露脚步声。':'点地面移动，点白色菱形走近查看。';
+ if(trial){msg=trial.loud?'同一路线，绕过柱角后改跑。':'同一路线，绕过柱角后步行。';put('start','退出对照');put('mode',trial.loud?'对照 · 2 / 2':'对照 · 1 / 2');hot=false}put('status',msg);$('status').classList.toggle('hot',hot&&s.life<=0);
+}
+const resetKeys=()=>{held.clear();controls={x:0,y:0};down=null;hoverIndex=-1};
+function closeSlip(){
+ overlay='';$('shade').hidden=true;$('app').inert=false;resetKeys();document.activeElement?.blur();last=performance.now()
+}
+function reset(play){
+ closeSlip();s=initial(play);if(play)note('避开它，等列车进站。',2.5)
+}
+function start(){
+ if(trial){finishTrial();return}
+ if(overlay||!appReady)return;
+ if(s.active){message('pause');return}
+ cancel();s.active=true;s.e=initial(true).e;s.run=false;s.noise=0;s.freeze=.65;beep('end');note('保持距离。两根柱子都能截断视线。',3.4)
+}
+message=mode=>{
+ if(trial&&mode==='battle'){trial.contact=true;return}
+ overlay=mode;resetKeys();$('app').inert=true;
+ const heads={battle:'发生遭遇',pause:'候车暂停',end:'列车进站',help:'站台行动',reset:'重新试走'};
+ let txt='',ok='继续',alt='',f=closeSlip,g=closeSlip;
+ if(mode==='battle'){
+   txt='<p>脚下的两个圈碰在了一起。候车倒计时停在 <em>'+timeText()+'</em>。</p><p>这一段只试走位。正式游戏会在这里进入手牌战斗。模拟脱战后，追兵会从站台另一端重新靠近。</p>';
+   ok='模拟脱战';alt='重新候车';f=()=>{closeSlip();resumeAfter()};g=()=>reset(true)
+ }else if(mode==='end'){
+   txt='<p>屏蔽门打开了。广播里没有报站名。</p><p>甩开追兵 '+s.escaped+' 次　·　遭遇 '+s.hits+' 次　·　查看 '+s.found.size+' / 4</p>';
+   ok='再试一次';alt='自由试走';f=()=>reset(true);g=()=>reset(false)
+ }else if(mode==='pause'){
+   txt='<p>距列车进站还有 <em>'+timeText()+'</em>。追兵和计时都已暂停。</p>';alt='自由试走';g=()=>reset(false)
+ }else if(mode==='reset'){
+   txt='<p>回到起点，清空查看记录和候车进度。</p>';ok='重来';alt='取消';f=()=>reset(false)
+ }else{
+  txt='<p><b>移动</b>　点地面自动绕柱，或用方向键、WASD。手机上也可以按住空地，往想走的方向拖。</p><p><b>查看</b>　点白色菱形，或走近按 E。停留半秒读出线索。移动能打断查看。售货机会发出响声。</p><p><b>奔跑</b>　按住 Shift 或点奔跑切换。跑速是步速两倍，体力耗尽会被迫原地休息。</p><p><b>候车</b>　按空格或点开始候车。绕柱切断视线，走开避开搜寻。追兵能听见附近的跑步声。碰到后停表，可模拟脱战。</p><p><b>判定层</b>　按 V 查看视野与脚印。点「立绘」或按 G 改变人物大小，脚印不变。</p><p>点「对照」看同一路线先走再跑，比较破除视线后的声响。<br>本页只测试单个追兵，省略正式怪潮与战斗。按 Esc 暂停。</p>';
+ }
+ $('head').textContent=heads[mode];$('more').innerHTML=txt;$('ok').textContent=ok;$('alt').hidden=!alt;$('alt').textContent=alt;
+ $('ok').onclick=f;$('alt').onclick=g;$('shade').hidden=false;$('ok').focus({preventScroll:true});$('slip').scrollTop=0
+};
+function toggle(){xray=!xray;$('debug').hidden=!xray;hud()}
+function zoom(){giant=!giant;if(!xray)toggle();hud()}
+function run(){if(!s.spent){s.run=!s.run;hud()}}
+$('start').onclick=start;$('xray').onclick=toggle;$('zoom').onclick=zoom;$('look').onclick=()=>inspect(closest());$('run').onclick=run;
+$('help').onclick=()=>message('help');$('reset').onclick=()=>message('reset');
+$('wide').hidden=!document.fullscreenEnabled;
+$('wide').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();if(matchMedia('(pointer:coarse)').matches)await screen.orientation?.lock?.('landscape').catch(()=>{})}}catch{note('请试试横屏查看。')}};
+$('audio').onclick=()=>{
+ try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();soundOn=!soundOn;pressed('audio',soundOn);$('audio').ariaLabel=soundOn?'关闭音效':'开启音效';$('wave').setAttribute('d',soundOn?'M16 8q4 4 0 8m3-11q7 7 0 14':'m16 10 5 5m-5 0 5-5');beep('paper')}
+ catch{note('此浏览器不支持音效。')}
+};
+beep=kind=>{
+ if(!audioCtx||!soundOn)return;
+ const seq={warn:[730],chase:[202,170],contact:[109,55],spent:[96],paper:[635,850],end:[660,880,990]}[kind];
+ seq.forEach((hz,i)=>{
+ let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+.13*i;
+ o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.085,t+.016);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.43)
+ })
+};
+const keyset=['arrowright','arrowleft','arrowup','arrowdown','a','d','w','s','shift','e',' ','escape','h','r','g','v','z','enter'];
+addEventListener('keydown',ev=>{
+ let k=ev.key.toLowerCase();if(!appReady||ev.ctrlKey||ev.altKey||ev.metaKey||!keyset.includes(k))return;
+ if(overlay){
+   if(k==='escape'&&overlay!=='battle'&&overlay!=='end'){ev.preventDefault();closeSlip()}
+   if(k===' '){ev.preventDefault();if(overlay==='pause'&&!ev.repeat)closeSlip()}
+   return
+ }
+ if(trial&&!['g','v'].includes(k)){
+   ev.preventDefault();if(!ev.repeat&&['escape',' '].includes(k))finishTrial();return
+ }
+ if(k==='enter'&&ev.target.tagName==='BUTTON')return;
+ ev.preventDefault();if(ev.repeat)return;
+ held.add(k);
+ if(k==='v')toggle();if(k==='g')zoom();if(k===' ')start();
+ if(k==='e'||k==='z'||k==='enter')inspect(closest());
+ if(k==='r')message('reset');
+ if(k==='h')message('help');
+ if(k==='escape'){if(s.active)message('pause');else cancel()}
+});
+addEventListener('keyup',ev=>held.delete(ev.key.toLowerCase()));
+function blur(){resetKeys();if(trial){trial.paused=true;return}if(appReady&&s.active&&!overlay)message('pause')}
+addEventListener('blur',blur);addEventListener('focus',()=>{if(trial)trial.paused=false});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)blur();else if(trial)trial.paused=false});
+function eventPt(ev){
+ let b=cv.getBoundingClientRect();return {x:(ev.clientX-b.left)*W/b.width,y:(ev.clientY-b.top)*H/b.height,scale:W/b.width}
+}
+function matchSite(q){
+ let best=-1,r=Math.max(41,21*q.scale);
+ sites.forEach(({icon:[x,y]},i)=>{let d=Math.hypot(x-q.x,y-q.y);if(d<r){r=d;best=i}});
+ return best
+}
+cv.addEventListener('pointerdown',ev=>{
+ if(trial||!appReady||overlay||ev.button!==0||down)return;
+ let q=eventPt(ev);down={...q,id:ev.pointerId,sliding:false,i:matchSite(q)};cv.setPointerCapture(ev.pointerId);ev.preventDefault();
+});
+cv.addEventListener('pointermove',ev=>{
+ let q=eventPt(ev);hoverIndex=matchSite(q);cv.classList.toggle('hover',hoverIndex>=0);
+ if(!down||down.id!==ev.pointerId||down.i>=0)return;
+ let dx=q.x-down.x,dy=q.y-down.y;
+ if(Math.hypot(dx,dy)>9*q.scale){down.sliding=true;controls={x:dx,y:dy}}
+ else if(down.sliding)controls=A(0,0)
+});
+cv.addEventListener('pointerup',ev=>{
+ if(!down||down.id!==ev.pointerId)return;
+ if(!down.sliding&&!overlay&&appReady){
+  let q=eventPt(ev);
+  if(down.i>=0)inspect(down.i);else if(s.spent)note('体力耗尽，先休息。',1);else go(pt(q.x,q.y))
+ }
+ down=null;controls=A(0,0);if(ev.pointerType!=='mouse')hoverIndex=-1
+});
+cv.addEventListener('pointercancel',()=>{down=null;controls=A(0,0)});
+cv.addEventListener('pointerleave',()=>hoverIndex=-1);
+let last=0,acc=0;
+function animate(now){
+ if(!overlay){
+   let delta=Math.min(1,Math.max(0,(now-last)/1000));acc+=delta;
+   while(acc>=FRAME&&!overlay){if(trial)playExample(FRAME);else tick(FRAME);acc-=FRAME}
+   draw();
+   if(down?.sliding){
+    curve(down.x,down.y,29*down.scale,29*down.scale,'#0c182a55','#c9edff95',2);
+    let a=Math.atan2(controls.y,controls.x),d=Math.min(24*down.scale,Math.hypot(controls.x,controls.y));
+    curve(down.x+d*Math.cos(a),down.y+d*Math.sin(a),9*down.scale,9*down.scale,'#d4edffca')
+   }
+ }else acc=0;
+ last=now;requestAnimationFrame(animate)
+}
+// Identical input destinations. Only running on the last leg differs.
+let trial=null;
+function example(loud=false){
+ if(!appReady||overlay)return;
+ if(!trial)trial={back:s,debug:xray};
+ trial.loud=loud;trial.frame=0;trial.hold=0;trial.contact=false;trial.paused=false;
+ resetKeys();s=initial(true);xray=true;$('debug').hidden=false;Object.assign(s.p,pt(382,704));Object.assign(s.e,pt(863,707));s.e.dir=pi;
+ $('app').classList.add('playing');pressed('compare',true);
+}
+function finishTrial(){
+ s=trial.back;xray=trial.debug;trial=null;resetKeys();
+ $('debug').hidden=!xray;$('app').classList.remove('playing');pressed('compare',false);
+ if(!s.active)note('同一条路。走开能甩掉它，跑步会把它引回来。',4.5)
+}
+function playExample(dt){
+ if(trial.paused)return;
+ if(trial.hold>0){
+   trial.hold-=dt;if(trial.hold<=0){if(trial.loud)finishTrial();else example(true)}
+   return;
+ }
+ if(trial.frame===60)go(pt(382,606));
+ if(trial.frame===163){s.run=trial.loud;go(pt(640,470))}
+ trial.frame++;tick(dt);
+ if(s.escaped||trial.contact)trial.hold=1.65;
+}
+function showTrial(){
+ let text=trial.loud?'绕柱后奔跑':'绕柱后步行';
+ if(trial.contact)text='脚步暴露位置，发生遭遇';
+ else if(s.escaped)text='搜寻落空，回到巡游';
+ else if(s.e.mode==='hear')text='脚步声引它折返';
+ else if(s.e.mode==='lost')text='它正在追最后目击点';
+ else if(s.e.mode==='search')text='它在旧位置搜寻';
+ else if(s.e.mode==='chase'&&trial.frame>163)text='重新发现了你';
+ const q=trial.loud?'02  ·  跑':'01  ·  走';
+ const textColor=trial.loud?'#ffc4ac':'#bef7e3';
+ ctx.save();ctx.translate(1275,310);ctx.scale(1.22,1.22);
+ ctx.fillStyle='#040a14ed';ctx.fillRect(-245,-66,490,127);
+ ctx.fillStyle=textColor;ctx.fillRect(-245,-66,5,127);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 24px '+font;
+ ctx.fillText(q,0,-31);ctx.fillStyle='#f2f1e8';ctx.font='bold 31px '+font;ctx.fillText(text,0,18);
+ ctx.restore();
+}
+$('compare').onclick=()=>trial?finishTrial():example();
+
+Promise.all(Object.entries(files).map(([id,url])=>new Promise((res,rej)=>{const im=img[id]=new Image();im.onload=res;im.onerror=rej;im.src=url}))).then(()=>{appReady=true;last=performance.now();requestAnimationFrame(animate)}).catch(()=>put('status','载入失败。请下载完整文件后用浏览器打开。'));
+
+</script>
+</body>
+</html>

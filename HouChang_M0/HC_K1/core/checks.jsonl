@@ -1,0 +1,8 @@
+{"id":"J01","name":"闪避断肢技能","check":"R11","trigger":"遭遇带断肢效果的技能","success":"躲过断肢","failure":"对应肢体断肢，更新立绘和像素小人","ref":"B03","note":"部位闪避值不影响此判定，是否同时免除技能伤害待定。"}
+{"id":"J02","name":"开箱子","check":"R11","trigger":"开启可开宝箱","success":"有东西","failure":"空无一物","note":"结果决定箱内是否有物品，不表示能否开锁。"}
+{"id":"J03","name":"启动非剧情刚性机关","check":"R11","trigger":"满足该机关的尝试条件，含所需技能","success":"机关启动","failure":"启动失败","note":"缺少必需技能不能尝试，不播放动画。技能不增加通过率。街头手艺仍只免指定消耗。","ref":"H062"}
+{"id":"J04","name":"搜查","check":"R11","trigger":"在可搜查处进行搜查","success":"有东西","failure":"空无一物","特殊剧情":"R26 的指定肉壁按连续搜查次数触发。普通搜查仍遵守 R11。"}
+{"id":"J05","name":"看书","check":"R11","trigger":"翻到普通书籍的最后一页","success":"学到知识","failure":"无用的文字","timing":"onEnterLastPage","readable":true}
+{"id":"J06","name":"死灵法术","check":"R11","trigger":"施放死灵法术","success":"招募成功","failure":"强制与愤怒的死尸交战","ref":"H077"}
+{"id":"J07","name":"读邪神相关书籍","check":"R11","trigger":"翻到邪神相关书籍的最后一页","success":"获得黑魔法知识","failure":"游戏直接结束","note":"对应神明的知识与祭坛绘制要求见 R08。游戏结束不默认追加角色死亡或精英怪转化。","ref":"R08","timing":"onEnterLastPage","readable":true}
+{"id":"J08","name":"谛听·沉默不动","check":"R11","trigger":"沉默不动选中一名角色","success":"照常行动","failure":"该角色本回合强制普通休息","ref":"R12"}

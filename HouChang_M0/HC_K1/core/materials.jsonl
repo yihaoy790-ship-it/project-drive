@@ -1,0 +1,16 @@
+{"id":"V01","name":"朱唇","alias":"红色草药","latin":"Salvia coccinea L.","icon":"深红二唇形花冠，花沿直立茎分层。","region":"郊区","suggestedSite":"旧苗圃的铁栅栏边","source":"中国植物志 · 朱唇","url":"https://www.iplant.cn/z/frps/41410","needsDraft":null,"category":"草药","status":"原型与布点提案"}
+{"id":"V02","name":"积雪草","alias":"绿色草药","latin":"Centella asiatica (L.) Urb.","icon":"贴地铺开，近圆或肾形绿叶有钝齿。","region":"郊区","suggestedSite":"涵洞口的背阴湿地","source":"深圳植物志 · 积雪草","url":"https://www.iplant.cn/fsz/info/Centella%20asiatica","needsDraft":null,"category":"草药","status":"原型与布点提案"}
+{"id":"V03","name":"鸭跖草","alias":"蓝色草药","latin":"Commelina communis L.","icon":"深蓝花瓣从折叠的苞片上探出。","region":"郊区","suggestedSite":"废弃泵站的排水沟","source":"中国植物志 · 鸭跖草","url":"https://www.iplant.cn/z/frps/15144","needsDraft":"H064","category":"草药","status":"原型与布点提案"}
+{"id":"V04","name":"旋覆花","alias":"黄色草药","latin":"Inula japonica Thunb.","icon":"黄色舌状花绕成一圈，呈小日轮形。","region":"郊区","suggestedSite":"河滩堤坡","source":"张掖黑河湿地国家级自然保护区管理局 · 旋覆花","url":"https://www.zhangye.gov.cn/sdj/ztzl/sdwyfgkp/202605/t20260507_1539805_ghb.html","needsDraft":"H064","category":"草药","status":"原型与布点提案"}
+{"id":"V05","name":"烟草","alias":"烟草","latin":"Nicotiana tabacum L.","icon":"长而宽大的叶片，顶端点缀粉色漏斗形花。","region":"郊区","suggestedSite":"旧烤烟房旁的荒田","source":"植物智 · 烟草","url":"https://www.iplant.cn/bk/C014E0F22B8F6BAB","needsDraft":null,"category":"特殊植物","status":"原型与布点提案"}
+{"id":"F01","name":"蘑菇","category":"食材","suggestedSite":"林下朽木旁","sourceDraft":"郊区采集","ordinaryCooking":true}
+{"id":"F02","name":"毒蘑菇","category":"特殊食材","suggestedSite":"林下背阴处","sourceDraft":"郊区采集","ordinaryCooking":false}
+{"id":"F03","name":"豆","category":"食材","suggestedSite":"农舍粮袋","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F04","name":"鱼","category":"食材","suggestedSite":"水产摊冷柜","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F05","name":"米","category":"食材","suggestedSite":"住家米缸","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F06","name":"面粉","category":"食材","suggestedSite":"面点铺","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F07","name":"鸡蛋","category":"食材","suggestedSite":"养鸡场","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F08","name":"牛奶","category":"食材","suggestedSite":"小卖部冷柜","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F09","name":"油","category":"食材","suggestedSite":"后厨","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F10","name":"肉","category":"食材","suggestedSite":"肉铺冷柜","sourceDraft":"搜查或库存","ordinaryCooking":true}
+{"id":"F11","name":"酒","category":"食材","suggestedSite":"小卖部货架","sourceDraft":"搜查或库存","ordinaryCooking":true}

@@ -1,0 +1,696 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候场 · 装备标定室</title>
+<style>
+*{box-sizing:border-box}body{--ink:#202c29;--green:#1c514a;--mute:#67756d;--edge:#d3d3c7;--red:#a03d24;--gold:#deb26c;background:#edece4;color:var(--ink);margin:0;font:14px/1.5 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #c6cbbf;border-radius:5px;background:#fffef8;min-width:0;padding:8px 11px}button,select,input[type=checkbox]{cursor:pointer}button{white-space:nowrap}button:hover:enabled{border-color:#547e76;filter:brightness(.96)}button:disabled{cursor:default;opacity:.4}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #c68f3a;outline-offset:1px}button.primary{background:var(--green);border-color:var(--green);color:white}button.plain{background:none;border-color:transparent}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}h1,h2,h3,p{margin:0}h1,h2,.serif{font-family:"Noto Serif CJK SC","Songti SC",serif}header{color:#f5f2e6;background:#142f2e;border-top:4px solid #c69048}.inner,main{width:min(1340px,95%);margin:auto}.row,.title,.actions,.tabs,.group,.slotline,.filters{display:flex;align-items:center;gap:10px}.row{justify-content:space-between}.title{gap:14px}.brand{font:700 23px serif;line-height:1;color:#edce96;text-align:center;display:grid;place-content:center;outline:1px solid #d4ac67;outline-offset:-4px;border:1px solid #e4be81;width:46px;height:46px;transform:rotate(-4deg)}header .inner{padding:17px 0;flex-wrap:wrap}h1{font-size:24px;letter-spacing:2px;line-height:1.25}.code,small,.meta{font:12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1px}.meta{color:#adbfaf;font-size:11px;margin-top:4px}.actions button{color:#e8e9da;background:#203f3c;border-color:#47615d}.actions button.gold{background:#e5be7b;color:#202c29;border-color:#e5be7b;font-weight:bold}.actions{gap:7px;flex-wrap:wrap}.nav{border-bottom:1px solid #c6c9bd;background:#f9f8f0}.tabs{gap:24px}.tabs button{background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:14px 2px 11px;color:#707b74;font-weight:bold}.tabs button.active{color:var(--green);border-color:var(--green)}.muted,#status,.code{color:var(--mute);font-size:12px}#status{max-width:40%;text-align:right}#status.bad,.warn,.neg{color:var(--red)}.pos{color:#126754}.shell{display:grid;grid-template-columns:minmax(264px,27%) minmax(0,1fr);gap:18px}main{margin-top:18px;margin-bottom:24px}.box{background:#fbfaf3;border:1px solid var(--edge);box-shadow:0 2px 4px #273a2510;border-radius:8px;overflow:hidden}.shelf{align-self:start;position:sticky;top:8px}.filters{padding:12px 14px;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--edge)}.filters input{flex:1;width:100px}.filters select{max-width:116px}.list{max-height:calc(100vh - 290px);min-height:315px;overflow:auto;scrollbar-width:thin}.list button{display:flex;align-items:center;gap:11px;text-align:left;border:none;border-bottom:1px solid #e6e5da;border-radius:0;width:100%;padding:9px 13px;background:none;white-space:normal}.list button.sel{box-shadow:inset 4px 0 #236054;background:#e2ebe1}.list button .info{flex:1;line-height:1.4}.list button .info span{display:block;font-size:12px;color:var(--mute);margin-top:3px}.dot{font-size:12px;color:#a85328}.head,.bottom{padding:11px 15px;border-bottom:1px solid var(--edge)}.head{font-weight:bold}.bottom{border:0;border-top:1px solid var(--edge);font-size:12px}.glyph{display:grid;place-items:center;min-width:38px;height:38px;border-radius:5px;color:#39605a;background:#e4e8db}.glyph svg{height:28px;width:28px}.sel .glyph,.big.glyph{background:#1c4541;color:#f2ce8d}.big.glyph{width:78px;height:78px;flex:none;border-radius:6px;background-image:repeating-linear-gradient(135deg,#ffffff06 0 1px,transparent 1px 6px)}.big svg{width:57px;height:57px}.editor{padding:20px 22px}#detail{min-width:0}#identity{flex:1;min-width:0}#name{width:100%;font:700 22px/1.4 "Noto Serif CJK SC",serif;padding:4px 0;border:0;background:none;border-bottom:1px dashed var(--edge);border-radius:0}.badge{font-size:12px;background:#f0e4d2;color:#82582c;padding:2px 8px;border-radius:3px}.slotline{margin-top:16px;flex-wrap:wrap;gap:10px 20px}.slotline label{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px}.slotline select,.slotline input{color:var(--ink);padding:5px 8px}.slotline input{width:72px}.section{border-top:1px solid var(--edge);margin-top:18px;padding-top:15px}.section h3,.box h3{font-size:15px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 18px;margin-top:12px}.stat label{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:3px}.stat small{font-size:11px;letter-spacing:0}.step{display:grid;grid-template-columns:35px minmax(0,1fr) 35px;background:#fffef9;border:1px solid #cdd1c6;border-radius:5px;align-items:center;margin-top:4px;overflow:hidden}.step button,.step input{border:0;background:none;text-align:center;font:600 18px/1.3 monospace;padding:7px 0}.step button{color:#607a73;background:#f0f1ea;border-radius:0}.step input{width:100%}.step input:focus,.step button:focus-visible{outline-offset:-2px}.step.changed{border-color:#be8a43;background:#fcf3db}.step button:hover{background:#d5e3d7}.step small{margin-right:5px}textarea{display:block;width:100%;resize:vertical;margin:9px 0 14px;min-height:54px}#tip{margin-top:7px;font-size:13px}.gridbar{padding:15px;flex-wrap:wrap}.tableWrap{overflow:auto;max-height:calc(100vh - 282px);min-height:330px}table{border-collapse:separate;border-spacing:0;text-align:center;font-size:13px;width:100%}td,th{border-bottom:1px solid #daddd1;background:#fbfaf3;padding:6px 4px;white-space:nowrap}th{position:sticky;top:0;background:#e0e7dd;z-index:2}th button{background:transparent;border:0;font-size:12px;padding:5px}th:first-child,td:first-child{position:sticky;left:0;text-align:left;z-index:1;padding-left:12px;max-width:230px;box-shadow:2px 0 1px #00000010}th:first-child{z-index:3}td input{width:64px;padding:6px;text-align:right;font:15px monospace;background:transparent;border-color:transparent}td input:focus,td:hover input{border-color:#95a297;background:white}td input.dirty{color:#99501f;background:#f7e8c8}td button{padding:2px 6px;font-size:13px;max-width:210px;overflow:hidden;text-overflow:ellipsis;text-align:left}tbody tr:hover td{background:#edf0e4}.slotgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.wear{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:14px 0}.wear label{display:block;font-size:13px}.wear select{display:block;width:100%;margin-top:5px}.wear label:last-child{grid-column:1/-1}.wear select:disabled{background:#ebebe1}.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 20px;margin-top:14px}.summary>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px dashed #c4ccc4;padding:5px 0}.summary b{font:600 17px monospace}.summary small{width:60px;text-align:right;letter-spacing:0}.note{padding:12px 15px;background:#ecece1;border-left:3px solid #c2ab7e;font-size:13px;margin:12px 0}.check{display:flex;align-items:center;gap:6px}input[type=checkbox]{accent-color:var(--green)}.note p{margin-top:5px}.bottom button,.mini{padding:6px 9px;font-size:13px}footer{color:#69716a;font-size:12px;margin:14px auto}.hidden,[hidden]{display:none!important}.empty{padding:22px;text-align:center;color:var(--mute)}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:11px 20px;color:white;background:#163b39;box-shadow:0 4px 16px #0003;z-index:6;border-radius:6px;max-width:95%;width:max-content;pointer-events:none}.mobile{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shell{grid-template-columns:265px minmax(0,1fr)}.editor{padding:15px}.slotgrid{grid-template-columns:1fr}.title{gap:9px}}
+@media(max-width:760px){.shell{display:block}.shelf{display:none;position:static;margin-bottom:12px}.shelf.open{display:block}.shelf.open+#detail{display:none}.list{max-height:none;min-height:80px}.mobile{display:flex}body{font-size:14px}.inner,main{width:95%}.tabs{gap:15px}.tabs button{font-size:13px;padding-top:12px}.actions{width:100%;justify-content:flex-start;margin-top:6px;gap:6px}.actions button{font-size:12px;padding:7px 10px;flex:1}header .inner{padding:10px 0 12px;gap:5px}.brand{width:39px;height:39px;font-size:19px}h1{font-size:20px}.meta{font-size:10px}#status{max-width:36%;font-size:11px}.editor{padding:12px}.big.glyph{width:54px;height:54px}.big svg{width:42px;height:42px}#name{font-size:17px}.stats{gap:10px 12px}.step{grid-template-columns:34px minmax(0,1fr) 34px}.step button,.step input{padding:9px 0;font-size:17px}.section{padding-top:12px;margin-top:13px}.slotline{gap:9px}.slotline select{max-width:160px}.stat small{font-size:10px}.tableWrap{max-height:68vh}td button{max-width:126px}.gridbar{gap:7px}.gridbar label{font-size:12px}.summary{gap:5px 10px}.summary small{width:35px;font-size:11px}.summary>div{gap:4px;font-size:12px}.summary b{font-size:14px}main{margin-top:10px}.mobile button{min-height:38px}.mobile{margin-bottom:9px}.section .muted{font-size:11px}.wear{gap:10px}.wear select{font-size:13px;padding:8px 4px}.check{font-size:13px}.bottom{flex-wrap:wrap}}
+@media(min-width:761px){.list{max-height:calc(100vh - 350px);min-height:255px}.shelf .bottom{gap:5px;flex-wrap:wrap}.bottom button{padding:6px 7px}}
+@media(max-width:430px){.actions button{padding:7px 4px;flex:auto}.tabs{gap:10px}.tabs button{font-size:12px}.slotline label{gap:5px}.summary>div{flex-wrap:wrap}.group{gap:6px}.group button{padding:6px 8px}.gridbar label{font-size:11px}.gridbar select{padding:6px 4px}.note{overflow-wrap:anywhere}}
+.info{overflow-wrap:anywhere}.slotline select{max-width:200px}.slotline label{max-width:100%}
+</style></head><body>
+<header><div class="inner row"><div class="title"><div class="brand">候</div><div><h1>候场 · 装备标定室</h1><div class="meta">物资登记处　 /　 EQUIPMENT　01</div></div></div>
+<div class="actions"><button id="undo" disabled>撤销</button><button id="import">导入 JSON</button><input hidden id="file" type="file" accept=".json,application/json"><button id="csv">导出 CSV</button><button class="gold" id="export">导出 JSON ↓</button></div></div></header>
+<div class="nav"><div class="inner row"><div class="tabs"><button data-view="single" class="active">逐件标定</button><button data-view="batch">批量改值</button><button data-view="wear">试穿对比</button></div><span id="status"></span></div></div>
+<main>
+<div id="single" class="shell">
+<aside id="side" class="shelf box"><div class="head row">物品目录 <span id="count" class="code"></span><button class="mini mobile" id="back">返回</button></div>
+<div class="filters"><input type="search" id="search" placeholder="名称 / 编号" aria-label="搜索"><select id="filter" aria-label="筛选"></select></div>
+<div id="list" class="list"></div>
+<div class="bottom row"><button id="add">＋ 新增</button><button id="clone">复制当前</button><button id="resetAll">还原全部</button></div></aside>
+<div id="detail"><div class="mobile row"><button id="menu">☰　物品目录</button><div class="group"><button id="before">上一件</button><button id="after">下一件</button></div></div><section id="edit" class="editor box"></section></div></div>
+<div id="batch" class="box hidden"><div class="gridbar row"><div><h3>数值总表</h3><span class="muted">点列名排序，点名称打开单件。金色标出改动。</span></div><div class="group"><label class="check"><input type="checkbox" id="only">只看已修改</label><select id="group" aria-label="属性分组"><option value="0">基础战斗</option><option value="1">命中与灵异</option><option value="2">全部属性</option></select></div></div><div class="tableWrap"><table id="matrix"></table></div><div class="bottom muted">支持方向键移动、Tab 换格，直接粘贴表格中的连续数值。百分比填整数或小数，如 5 表示 5 个百分点。</div></div>
+<div id="wear" class="slotgrid hidden"><div class="box editor"><h2>试穿配置</h2><p class="muted">按装备栏汇总。选择双手物品自动占用两格。</p><div class="wear" id="wearSlots"></div><label class="check"><input id="strong" type="checkbox">已点亮「上肢健硕」</label><label class="check"><input id="ammo" type="checkbox">计入配对弹药的属性修正</label><div class="note" id="gearNotes"></div><div class="row"><button id="empty">全部卸下</button><button class="primary" id="pin">记录当前配置为对照</button></div></div>
+<div class="box editor"><h2>属性合计</h2><div id="compare" class="muted"></div><div class="summary" id="totals"></div><div class="note" id="pinned"></div><button id="clearPin">对照改为空装</button></div></div>
+<footer>试配值可改。属性为装备增量，百分比按百分点相加，特殊效果仅作文字记录。HP 仍由角色档位决定。离线编辑后建议导出 JSON 备份。</footer>
+<div role="status" id="toast" hidden></div>
+</main>
+<script type="application/json" id="seed">{
+  "format": "HouChang.Gear.v1",
+  "title": "候场 · 装备试配",
+  "fields": [
+    {
+      "key": "atk",
+      "label": "物攻",
+      "unit": ""
+    },
+    {
+      "key": "mag",
+      "label": "魔攻",
+      "unit": ""
+    },
+    {
+      "key": "pdef",
+      "label": "物防",
+      "unit": "%"
+    },
+    {
+      "key": "mdef",
+      "label": "魔防",
+      "unit": "%"
+    },
+    {
+      "key": "agi",
+      "label": "敏捷",
+      "unit": ""
+    },
+    {
+      "key": "guard",
+      "label": "防御",
+      "unit": ""
+    },
+    {
+      "key": "hit",
+      "label": "命中",
+      "unit": "%"
+    },
+    {
+      "key": "crit",
+      "label": "暴击",
+      "unit": "%"
+    },
+    {
+      "key": "eva",
+      "label": "闪避",
+      "unit": "%"
+    },
+    {
+      "key": "power",
+      "label": "灵力",
+      "unit": ""
+    },
+    {
+      "key": "sight",
+      "label": "灵视",
+      "unit": ""
+    },
+    {
+      "key": "mana",
+      "label": "灵性",
+      "unit": ""
+    },
+    {
+      "key": "stam",
+      "label": "体力",
+      "unit": ""
+    }
+  ],
+  "slots": {
+    "head": "头部",
+    "body": "躯干",
+    "one": "单手",
+    "two": "双手",
+    "trinket": "装饰",
+    "ammo": "弹药",
+    "consume": "消耗品"
+  },
+  "items": [
+    {
+      "id": "EQ001",
+      "name": "纸月手枪",
+      "slot": "one",
+      "icon": "moon",
+      "mods": {
+        "atk": 22,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": -1,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "虚构型号。枪术精准效果由角色技能另算。",
+      "pair": "EQ002",
+      "stock": 1
+    },
+    {
+      "id": "EQ002",
+      "name": "纸月弹药 · 甲型",
+      "slot": "ammo",
+      "icon": "box",
+      "mods": {
+        "atk": 0,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "游戏专用弹药。仅配对预览时计入修正。",
+      "pair": "",
+      "stock": 12
+    },
+    {
+      "id": "EQ003",
+      "name": "长汀步枪",
+      "slot": "two",
+      "icon": "mountain",
+      "mods": {
+        "atk": 37,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": -3,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "虚构型号。枪术精准效果由角色技能另算。",
+      "pair": "EQ004",
+      "stock": 1
+    },
+    {
+      "id": "EQ004",
+      "name": "长汀弹药 · 乙型",
+      "slot": "ammo",
+      "icon": "box",
+      "mods": {
+        "atk": 0,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "游戏专用弹药。仅配对预览时计入修正。",
+      "pair": "",
+      "stock": 6
+    },
+    {
+      "id": "EQ005",
+      "name": "遮阳帽",
+      "slot": "head",
+      "icon": "hat",
+      "mods": {
+        "atk": 0,
+        "mag": 0,
+        "pdef": 1,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "薄布，软檐。聊胜于无。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ006",
+      "name": "衬衣",
+      "slot": "body",
+      "icon": "shirt",
+      "mods": {
+        "atk": 0,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 1,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "袖口磨损。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ007",
+      "name": "乡下的厚外套",
+      "slot": "body",
+      "icon": "coat",
+      "mods": {
+        "atk": 0,
+        "mag": 0,
+        "pdef": 8,
+        "mdef": 0,
+        "agi": -2,
+        "guard": 4,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "夹棉，吸水后变重。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ008",
+      "name": "漆木雨伞",
+      "slot": "one",
+      "icon": "umbrella",
+      "mods": {
+        "atk": 4,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 4,
+        "agi": 0,
+        "guard": 2,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "伞面有裂纹，伞骨下挂着一缕湿发。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ009",
+      "name": "黑魔法书",
+      "slot": "one",
+      "icon": "book",
+      "mods": {
+        "atk": 0,
+        "mag": 10,
+        "pdef": 0,
+        "mdef": 6,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 2,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "持有时生效。阅读判定与装备分开处理。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ010",
+      "name": "砍树用的钝斧头",
+      "slot": "two",
+      "icon": "wood",
+      "mods": {
+        "atk": 19,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": -2,
+        "guard": 0,
+        "hit": -5,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "钝口。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ011",
+      "name": "水果刀",
+      "slot": "one",
+      "icon": "apple",
+      "mods": {
+        "atk": 5,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 1,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "塑料柄上仍贴着价签。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ012",
+      "name": "手术刀",
+      "slot": "one",
+      "icon": "cross",
+      "mods": {
+        "atk": 5,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 7,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "包装上的日期已被涂掉。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ013",
+      "name": "吸收到一只灵魂的妖刀",
+      "slot": "two",
+      "icon": "soul",
+      "mods": {
+        "atk": 26,
+        "mag": 12,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 2,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "已吸收灵魂 ×1。没有套用额外成长倍率。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ014",
+      "name": "金属球棍",
+      "slot": "two",
+      "icon": "ball",
+      "mods": {
+        "atk": 16,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 1,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "手柄处缠有胶带。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ015",
+      "name": "突兀的17世纪欧洲贵族头盔",
+      "slot": "head",
+      "icon": "helm",
+      "mods": {
+        "atk": 0,
+        "mag": 0,
+        "pdef": 15,
+        "mdef": 0,
+        "agi": -2,
+        "guard": 4,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": -1,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "内衬缝着一张本市洗衣店的取件单。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ016",
+      "name": "喋喋不休的嘴臭干枯人头",
+      "slot": "trinket",
+      "icon": "face",
+      "mods": {
+        "atk": 0,
+        "mag": 4,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 3,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "它说自己认得路。它刚才也是这么说的。",
+      "pair": "",
+      "stock": 1
+    },
+    {
+      "id": "EQ017",
+      "name": "自制燃烧瓶",
+      "slot": "consume",
+      "icon": "flame",
+      "mods": {
+        "atk": 20,
+        "mag": 0,
+        "pdef": 0,
+        "mdef": 0,
+        "agi": 0,
+        "guard": 0,
+        "hit": 0,
+        "crit": 0,
+        "eva": 0,
+        "power": 0,
+        "sight": 0,
+        "mana": 0,
+        "stam": 0
+      },
+      "note": "一次性战斗道具。属性栏只记录单次面板，持续效果待定。",
+      "pair": "",
+      "stock": 2
+    }
+  ]
+}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),seed=JSON.parse($('seed').textContent),fields=seed.fields,kinds=seed.slots,key=seed.format+'.draft',copy=x=>JSON.parse(JSON.stringify(x)),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),opt=(v,l,w)=>'<option value="'+esc(v)+'" '+(v===w?'selected':'')+'>'+esc(l)+'</option>',kindOpts=v=>Object.entries(kinds).map(([id,l])=>opt(id,l,v)).join(''),round=n=>Number(n.toFixed(8)),show=n=>n>0?'+'+n:String(n);
+const art={
+moon:'M18 18A9 9 0 0 1 7 3a9 9 0 1 0 11 15ZM17 3v7m-3.5-3.5h7',mountain:'M2 19l6-11 3 4 4-8 7 15H2Zm6-1 3-6m2-3 2 2 2-2',
+box:'M3 7l9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4m-9 4v10M8 5l9 4v5',
+hat:'M5 13 7 6Q12 3 17 6l2 7q-7 3-14 0Zm0 0Q-5 19 12 19t7-6M6 10q6 2 12 0',
+shirt:'M8 3 2 7l2 5 3-2v11h10V10l3 2 2-5-6-4q-4 7-8 0ZM12 7v14m2-11v.3m0 4v.3',
+coat:'M8 3 4 6 2 18l4 1 1-8-1 10h12l-1-10 1 8 4-1-2-12-4-3ZM8 3l4 7 4-7M7 15h3m4 0h3m-5-5v11',
+umbrella:'M2 12Q3 4 12 4t10 8Q19 10 16 12q-4-2-8 0-3-2-6 0Zm10-10v2m0 7v8q0 4-4 1M8 12q0-6 4-8 4 2 4 8',
+book:'M5 3h14v18H5Q2 21 4 18V5Q4 3 5 3ZM4 18h15M7 3v15m6-12 3 4-3 4-3-4Z',
+wood:'M12 2 5 10h3l-5 6h7v5h4v-5h7l-5-6h3Z',
+apple:'M12 8Q3 3 4 13t8 7q7 3 8-7T12 8Zm0 0q0-6 6-6-1 5-6 6Zm0 0-3-5',
+cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',
+soul:'M6 21Q1 12 8 8l1 4q5-4 3-10 13 12 6 18l-3-1-3 3-3-3ZM9 15h.1m5.9 0h.1',
+ball:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18ZM5 7q8 5 0 10M19 7q-8 5 0 10',
+helm:'M4 12q0-9 8-9t8 9l-3 9H7Zm0 0h16M8 12l1 6m3-6v6m4-6-1 6M12 3V1',
+face:'M5 5Q12 0 19 5l-1 10-6 7-6-7ZM7 9l3 1m4 0 3-1m-7 7 2-2 2 2-2 2Z',
+flame:'M12 22Q1 21 5 9l3 4Q12 9 11 2q6 3 5 11l3-4q4 12-7 13ZM9 21l3-6 3 6'};
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.35" aria-hidden="true"><path d="'+(Object.hasOwn(art,i)?art[i]:art.box)+'"/></svg>';
+const empty=()=>({head:'',body:'',left:'',right:'',trinket:''}),labels={head:'头部',body:'躯干',left:'左手',right:'右手',trinket:'装饰'},initial=()=>({items:copy(seed.items),slots:empty(),strong:false,ammo:false,pin:null});
+let d=initial(),cur='EQ007',view='single',historyList=[],timer,sortCol='',direction=1,editToken=null;
+const get=id=>d.items.find(o=>o.id===id),base=id=>seed.items.find(o=>o.id===id),dirty=o=>JSON.stringify(o)!==JSON.stringify(base(o.id)),hand=o=>['one','two'].includes(o?.slot),finite=n=>Number.isFinite(n)&&Math.abs(n)<=999999;
+function say(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2800)}
+function record(token=null){if(!token||token!==editToken){historyList.push([JSON.stringify(d),cur]);if(historyList.length>75)historyList.shift()}editToken=token}
+document.addEventListener('focusout',()=>editToken=null);
+function save(){
+ let text=d.items.filter(dirty).length+' 项改动';
+ try{localStorage.setItem(key,JSON.stringify({...d,cur}));text+=' · 本机已存';$('status').className=''}catch{text+=' · 请导出';$('status').className='bad'}
+ $('status').textContent=text;$('undo').disabled=!historyList.length
+}
+function validate(data){
+ const arr=data.items;
+ if(!Array.isArray(arr)||arr.length<17||arr.length>2000)throw Error('条目数不符');
+ const ids=new Set();
+ const items=arr.map(o=>{
+ if(typeof o.id!=='string'||!/^EQ\d{3,7}$/.test(o.id)||ids.has(o.id)||typeof o.name!=='string'||!o.name.trim()||!Object.hasOwn(kinds,o.slot)||!Number.isInteger(o.stock)||o.stock<0||o.stock>999999||typeof o.note!=='string'||typeof o.pair!=='string'||!fields.every(f=>finite(o.mods?.[f.key])))throw Error('条目格式或数值错误 '+(o.id||''));
+ ids.add(o.id);return {id:o.id,name:o.name,slot:o.slot,icon:Object.hasOwn(art,o.icon)?o.icon:'box',mods:Object.fromEntries(fields.map(f=>[f.key,o.mods[f.key]])),note:o.note,pair:o.pair,stock:o.stock}});
+ if(seed.items.some(o=>!ids.has(o.id))||items.some(o=>o.pair&&(!hand(o)||!items.some(j=>j.id===o.pair&&j.slot==='ammo'))))throw Error('缺少初始编号或弹药引用无效');
+ const out=initial();out.items=items;out.strong=data.strong===true;out.ammo=data.ammo===true;
+ for(let k in out.slots)if(ids.has(data.slots?.[k]))out.slots[k]=data.slots[k];
+ if(typeof data.pin?.label==='string'&&fields.every(f=>Number.isFinite(data.pin.mods?.[f.key])))out.pin={...data.pin,mods:Object.fromEntries(fields.map(f=>[f.key,data.pin.mods[f.key]]))};
+ return out
+}
+function clean(){
+ const s=d.slots;
+ for(const k in s){let o=get(s[k]);if(!o||(['left','right'].includes(k)?!hand(o):o.slot!==k))s[k]=''}
+ if(get(s.left)?.slot==='two'||get(s.right)?.slot==='two'){if(!d.strong||s.left!==s.right)s.left=s.right=''}
+ else if(s.left===s.right)s.right='';
+ d.items.forEach(o=>{if(!hand(o)||get(o.pair)?.slot!=='ammo')o.pair=''})
+}
+function list(){
+ const q=$('search').value.trim().toLowerCase(),filter=$('filter').value;
+ const rows=d.items.filter(o=>(!filter||o.slot===filter)&&(o.name+o.id).toLowerCase().includes(q));
+ $('count').textContent=rows.length+' / '+d.items.length;
+ $('list').innerHTML=rows.map(o=>'<button data-id="'+o.id+'" class="'+(o.id===cur?'sel':'')+'"><span class="glyph">'+icon(o.icon)+'</span><span class="info">'+esc(o.name)+'<span>'+o.id+'　·　'+kinds[o.slot]+'</span></span><span class="dot">'+(dirty(o)?'●':'')+'</span></button>').join('')||'<div class="empty">没有匹配物品</div>'
+}
+function render(){
+ clean();if(!get(cur))cur=d.items[0].id;
+ document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);$(b.dataset.view).classList.toggle('hidden',b.dataset.view!==view)});
+ if(view==='single'){list();editor()}else if(view==='batch')matrix();else wear();
+ save()
+}
+function openView(v,id){if(id)cur=id;view=v;$('side').classList.remove('open');render();if(v==='wear')window.scrollTo(0,0);if(id){if(innerWidth>760)$('list').querySelector('.sel')?.scrollIntoView({block:'nearest'});else window.scrollTo(0,0)}}
+function card(f,o,b){
+ const val=o.mods[f.key],orig=b?.mods[f.key]??0;
+ return '<div class="stat"><label for="v'+f.key+'">'+f.label+f.unit+'<small class="muted">原 '+orig+'</small></label><div class="step '+(val!==orig?'changed':'')+'"><button data-step="-1" aria-label="减少'+f.label+'">−</button><input type="number" step="any" id="v'+f.key+'" data-field="'+f.key+'" value="'+val+'"><button data-step="1" aria-label="增加'+f.label+'">＋</button></div></div>'
+}
+function editor(){
+ let o=get(cur),b=base(cur);
+ const group=(label,hint,fs)=>'<div class="section"><div class="row"><h3>'+label+'</h3><span class="muted">'+hint+'</span></div><div class="stats">'+fs.map(f=>card(f,o,b)).join('')+'</div></div>';
+ $('edit').innerHTML='<div class="row"><div class="big glyph">'+icon(o.icon)+'</div><div id="identity"><div class="row"><span class="code">'+o.id+'</span><span id="tag" class="badge"></span></div><input id="name" aria-label="物品名称" value="'+esc(o.name)+'"></div></div>'+
+ '<div class="slotline"><label>类别<select id="kind">'+kindOpts(o.slot)+'</select></label><label>数量<input type="number" id="stock" min="0" max="999999" value="'+o.stock+'"></label>'+
+ (hand(o)?'<label>关联弹药<select id="pair">'+opt('','无',o.pair)+d.items.filter(a=>a.slot==='ammo').map(a=>opt(a.id,a.name,o.pair)).join('')+'</select></label>':'')+'</div><div id="tip" class="muted">'+
+ ({one:'可放入左手或右手。',two:'同时占用双手。试穿需点亮「上肢健硕」。',ammo:'不占装备栏。可在试穿时计入关联修正。',consume:'不占装备栏。下方属性记录单次效果。'}[o.slot]||'全身防御统一计算。')+'</div>'+
+ group('基础战斗','物防、魔防用百分比，防御用点数',fields.slice(0,6))+group('命中与灵异','支持负数与小数',fields.slice(6))+
+ '<div class="section"><h3>物品说明与特殊效果</h3><textarea id="note" aria-label="说明">'+esc(o.note)+'</textarea><div class="row"><button id="restore">'+(b?'还原本件':'删除本件')+'</button>'+(o.slot==='ammo'||o.slot==='consume'?'':'<button id="try" class="primary">加入试穿 →</button>')+'</div></div>';
+ function mark(){$('tag').textContent=b?(dirty(o)?'已修改':'初始试配'):'新增物品';$('restore').disabled=!!b&&!dirty(o)}
+ mark();
+ function update(){save();mark();list()}
+ $('kind').onchange=e=>{record();o.slot=e.target.value;render()};
+ if($('pair'))$('pair').onchange=e=>{record();o.pair=e.target.value;update()};
+ for(let k of ['name','stock','note']){let el=$(k);el.oninput=()=>{let v=el.value;if(k==='name'&&!v.trim())return;if(k==='stock'){if(!v||!el.validity.valid)return;v=+v}record(el);o[k]=v;update()};el.onblur=()=>el.value=o[k]}
+ $('edit').querySelectorAll('[data-field]').forEach(el=>{
+ let k=el.dataset.field;
+ function put(n,token){if(!finite(n))return;record(token);o.mods[k]=n;el.parentNode.classList.toggle('changed',n!==(b?.mods[k]??0));update()}
+ el.oninput=()=>{if(el.value!=='')put(el.valueAsNumber,el)};
+ el.onblur=()=>{if(el.value===''&&!el.validity.badInput)put(0,el);el.value=o.mods[k]};
+ el.parentNode.querySelectorAll('button').forEach(bt=>bt.onclick=()=>{put(round(o.mods[k]+Number(bt.dataset.step)));el.value=o.mods[k]})
+ });
+ $('restore').onclick=()=>{if(!b&&!confirm('删除这件新增物品？'))return;record();if(b)d.items[d.items.indexOf(o)]=copy(b);else{d.items.splice(d.items.indexOf(o),1);cur=d.items[0].id}render()};
+ if($('try'))$('try').onclick=()=>{if(o.slot==='two'&&!d.strong&&!confirm('这件装备占用双手。试穿时同时点亮「上肢健硕」？'))return;record();if(o.slot==='two')d.strong=true;equip(hand(o)?(!d.slots.left?'left':'right'):o.slot,o.id);openView('wear')}
+}
+function matrix(){
+ let fs=[fields.slice(0,6),fields.slice(6),fields][+$('group').value],rows=d.items.filter(o=>!$('only').checked||dirty(o));
+ if(sortCol)rows.sort((a,b)=>direction*(sortCol==='id'?a.id.localeCompare(b.id):a.mods[sortCol]-b.mods[sortCol]));
+ let header=(k,txt)=>'<th><button data-sort="'+k+'">'+txt+(k===sortCol?(direction===1?' ↑':' ↓'):'')+'</button></th>';
+ $('matrix').innerHTML='<thead><tr>'+header('id','编号 / 物品')+fs.map(f=>header(f.key,f.label+f.unit)).join('')+'</tr></thead><tbody>'+rows.map((o,r)=>'<tr><td><button class="plain" data-id="'+o.id+'">'+o.id.slice(2)+'　'+esc(o.name)+'</button></td>'+fs.map((f,c)=>'<td><input value="'+o.mods[f.key]+'" inputmode="decimal" aria-label="'+esc(o.name)+' '+f.label+'" data-r="'+r+'" data-c="'+c+'" class="'+(o.mods[f.key]!==base(o.id)?.mods[f.key]?'dirty':'')+'"></td>').join('')+'</tr>').join('')+(!rows.length?'<tr><td class="empty" colspan="'+(fs.length+1)+'">还没有改动</td></tr>':'')+'</tbody>';
+ let table=$('matrix');
+ table.onclick=e=>{let s=e.target.dataset.sort,id=e.target.dataset.id;if(id)openView('single',id);if(s){direction=sortCol===s?-direction:1;sortCol=s;matrix()}};
+ const cell=(r,c)=>table.querySelector('[data-r="'+r+'"][data-c="'+c+'"]');
+ function set(r,c,n){let o=rows[r],k=fs[c].key;o.mods[k]=n;cell(r,c).classList.toggle('dirty',base(o.id)?.mods[k]!==n)}
+ function num(v){return v.trim()===''?0:Number(v.trim().replace('−','-'))}
+ table.querySelectorAll('input').forEach(el=>{
+ const r=+el.dataset.r,c=+el.dataset.c;
+ el.onfocus=()=>el.select();
+ el.oninput=()=>{let n=num(el.value);if(!finite(n))return;record(el);set(r,c,n);save()};
+ el.onblur=()=>{if(!finite(num(el.value)))say('无效数值已还原');el.value=rows[r].mods[fs[c].key]};
+ el.onkeydown=e=>{const move={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1],Enter:[1,0]}[e.key];if(move&&!e.shiftKey){e.preventDefault();cell(r+move[0],c+move[1])?.focus()}};
+ el.onpaste=e=>{let data=e.clipboardData.getData('text/plain').replace(/\r/g,'').replace(/\n+$/,'');if(!/[\t\n]/.test(data))return;e.preventDefault();
+ const entries=data.split('\n').flatMap((line,i)=>line.split('\t').map((v,j)=>[r+i,c+j,num(v)]));
+ if(entries.some(([i,j,v])=>!rows[i]||!fs[j]||!finite(v)))return say('超出表格或数值无效，未粘贴');
+ record();entries.forEach(([i,j,v])=>{set(i,j,v);cell(i,j).value=v});save();say('已粘贴 '+entries.length+' 格，可一次撤销')}
+ })
+}
+function equip(k,id){
+ let s=d.slots;
+ if(k==='left'||k==='right'){
+ if(get(id)?.slot==='two'){if(d.strong)s.left=s.right=id;return}
+ let alt=k==='left'?'right':'left';
+ if(get(s[alt])?.slot==='two'||s[alt]===id)s[alt]=''
+ }
+ s[k]=id
+}
+function tally(){
+ const ids=[...new Set(Object.values(d.slots).filter(Boolean))],gear=ids.map(get),ammo=gear.map(o=>get(o.pair)).filter(Boolean);
+ const active=d.ammo?[...gear,...ammo]:gear;
+ return {mods:Object.fromEntries(fields.map(f=>[f.key,round(active.reduce((a,o)=>a+o.mods[f.key],0))])),label:active.map(o=>o.name).join('、')||'空装',gear,ammo}
+}
+function wear(){
+ $('strong').checked=d.strong;$('ammo').checked=d.ammo;
+ $('wearSlots').innerHTML=Object.entries(labels).map(([k,l])=>'<label>'+l+'<select id="w'+k+'">'+opt('','— 空 —',d.slots[k])+d.items.filter(o=>['left','right'].includes(k)?hand(o)&&(d.strong||o.slot==='one'):o.slot===k).map(o=>opt(o.id,(o.slot==='two'?'[双手] ':'')+o.name,d.slots[k])).join('')+'</select></label>').join('');
+ for(let k in labels)$('w'+k).onchange=e=>{record();equip(k,e.target.value);render()};
+ const t=tally();
+ $('gearNotes').innerHTML=(d.strong?'双手装备只计一次。':'未点亮「上肢健硕」，双手装备已隐藏。')+(t.ammo.length?'<p>关联弹药　'+esc(t.ammo.map(o=>o.name).join('、'))+(d.ammo?'（已计入）':'（未计入）')+'</p>':'')+t.gear.filter(o=>o.note).map(o=>'<p><b>'+esc(o.name)+'</b>　'+esc(o.note)+'</p>').join('');
+ $('compare').textContent='当前装备增量　/　相对'+(d.pin?'记录配置':'空装')+'的变化';
+ $('totals').innerHTML=fields.map(f=>{let n=t.mods[f.key],diff=round(n-(d.pin?.mods[f.key]||0));return '<div><span>'+f.label+'</span><b>'+show(n)+f.unit+'</b><small class="'+(diff>0?'pos':diff<0?'neg':'muted')+'">'+(diff?show(diff)+f.unit:'—')+'</small></div>'}).join('');
+ $('pinned').textContent='对照　'+(d.pin?.label||'空装')+'。数量不参与试穿。';$('clearPin').disabled=!d.pin
+}
+$('pin').onclick=()=>{record();let {mods,label}=tally();d.pin={mods,label};render();say('已锁定此刻的数值')};
+$('clearPin').onclick=()=>{record();d.pin=null;render()};
+$('empty').onclick=()=>{record();d.slots=empty();render()};
+for(let k of ['strong','ammo'])$(k).onchange=e=>{record();d[k]=e.target.checked;render()};
+$('filter').innerHTML=opt('','全部类别','')+kindOpts();
+$('search').oninput=$('filter').onchange=list;
+$('list').onclick=e=>{let id=e.target.closest('button')?.dataset.id;if(id)openView('single',id)};
+$('menu').onclick=()=>$('side').classList.add('open');$('back').onclick=()=>$('side').classList.remove('open');
+function move(dir){openView('single',d.items[(d.items.indexOf(get(cur))+dir+d.items.length)%d.items.length].id)}
+$('before').onclick=()=>move(-1);$('after').onclick=()=>move(1);
+document.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>openView(el.dataset.view));
+$('group').onchange=$('only').onchange=matrix;
+function unfilter(){$('search').value=$('filter').value='';$('only').checked=false}
+$('undo').onclick=()=>{if(!historyList.length)return;let [v,id]=historyList.pop();d=JSON.parse(v);cur=id;editToken=null;render();say('已撤销')};
+$('resetAll').onclick=()=>{if(!confirm('还原 17 件初始试配，清空新增物品和试穿配置？'))return;record();d=initial();unfilter();openView('single','EQ007')};
+function add(dup){
+ if(d.items.length>=2000)return say('物品已达上限');
+ let id='EQ'+String(Math.max(...d.items.map(o=>+o.id.slice(2)))+1).padStart(3,'0');
+ if(id.length>9)return say('编号已达上限');
+ let o=dup?copy(get(cur)):{slot:'one',mods:Object.fromEntries(fields.map(f=>[f.key,0])),note:'',stock:1,pair:'',icon:'box'};
+ o.id=id;o.name=dup?o.name+' · 副本':'新物品';record();d.items.push(o);unfilter();openView('single',id);$('name').select()
+}
+$('add').onclick=()=>add(false);$('clone').onclick=()=>add(true);
+function download(name,data,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6000)}
+$('export').onclick=()=>download('候场-装备参数.json',JSON.stringify({...seed,slotLabels:kinds,...d},null,2),'application/json');
+$('csv').onclick=()=>{
+ let rows=[['编号','物品名称','类别','数量','关联编号',...fields.map(f=>f.label+f.unit),'说明'],...d.items.map(o=>[o.id,o.name,kinds[o.slot],o.stock,o.pair,...fields.map(f=>o.mods[f.key]),o.note])];
+ let quote=v=>typeof v==='number'?v:'"'+(/^\s*[=+@-]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"';
+ download('候场-装备参数.csv','\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ let f=e.target.files[0];e.target.value='';if(!f)return;
+ try{let input=JSON.parse((await f.text()).replace(/^\ufeff/,''));if(input.format!==seed.format)throw Error('请选择本工具导出的 JSON');let next=validate(input);
+ if(!confirm('载入 '+next.items.length+' 项并替换当前草稿？可撤销。'))return;
+ record();d=next;unfilter();render();say('导入完成')}catch(err){say('导入失败，原数据保留。'+err.message.slice(0,65))}
+};
+let failed=false;
+try{let v=localStorage.getItem(key);if(v){let data=JSON.parse(v);d=validate(data);if(get(data.cur))cur=data.cur}}catch{failed=true}
+render();if(failed)say('本机草稿不可用，请用 JSON 备份');
+</script></body></html>

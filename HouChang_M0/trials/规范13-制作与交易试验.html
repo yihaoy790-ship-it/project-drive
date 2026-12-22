@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>候场　/　规范 13　采集、制作与交易试验</title>
+<style>
+:root{--ink:#080d0f;--panel:#10191a;--edge:#324140;--light:#f2ecda;--muted:#a9b9b6;--mint:#9fd8c7;--gold:#f2d396;--red:#f29a80;--book:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b2829,transparent 66%),var(--ink);min-height:100vh;font:15px/1.54 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--light);font-variant-numeric:tabular-nums}
+main{width:min(1200px,95%);margin:auto;padding:17px 0}
+header,footer,.brand,nav,.bar,.pair,.stamp,.spread,.tools,.focus,.moves,.supply{display:flex;align-items:center;gap:9px}
+header,footer,.bar,.spread,.supply{justify-content:space-between}
+button,select,summary{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{background:#172424;color:var(--light);font-size:14px;line-height:1.4;padding:8px 12px;min-height:40px;border-radius:3px;border:1px solid #435251;transition:background .13s,border-color .13s}
+button:disabled{opacity:.53;cursor:default}
+:is(button,select,summary):focus-visible{outline:3px solid #b38028;outline-offset:2px}
+:where(nav,.roles,.bins) [aria-pressed=true]{color:var(--gold);background:#373228;border-color:#a78a5f}
+button.go{background:var(--gold);color:#222219;font-weight:720;border-color:var(--gold)}
+button.ghost{background:rgba(9,16,21,.77);border-color:#77898a}
+@media(hover:hover){button:enabled:hover,select:hover{border-color:var(--mint);background:#263635}button.go:enabled:hover{background:#ffdfad;color:#191813}summary:hover{color:var(--gold)}}
+header{margin-bottom:14px}
+.brand svg{width:38px;height:38px;color:var(--gold)}
+.brand b{font:700 24px var(--book);letter-spacing:5px}
+.brand span{color:var(--muted);border-left:1px solid var(--edge);padding-left:16px;letter-spacing:1.8px;font-size:14px}
+nav{gap:6px}nav button{background:#0d1718}nav button:last-child{margin-left:6px;color:var(--muted)}
+#banner{border:1px solid #3c514f;position:relative;overflow:hidden;isolation:isolate;background:#07151a}
+#banner>img{position:absolute;z-index:-2;right:0;top:0;width:84%;height:100%;object-fit:cover;object-position:53% 54%;filter:saturate(.61) brightness(.92)}
+#banner:after{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#081315 0%,#081418f5 18%,#08151895 45%,#08151840 64%,#05111abd 84%,#040e16ee),linear-gradient(0deg,#030d17a6,transparent 80%)}
+#hero{padding:20px 26px;min-height:161px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kicker{color:var(--gold);letter-spacing:2px;font-size:13px}.kicker:before{content:"";display:inline-block;width:20px;height:2px;vertical-align:middle;background:currentColor;margin-right:9px}
+h1,h2,h3,p{margin:0}h1{font:650 clamp(26px,3vw,35px)/1.4 var(--book);margin:6px 0;letter-spacing:3px}
+#hero p{color:#d5dfd9;max-width:570px;font-size:14px;text-shadow:1px 1px 3px #000}
+.widgets{display:grid;gap:12px;justify-items:end;min-width:max-content}.counts{display:flex;gap:24px;font-size:13px;color:#d2e1da;align-items:center}
+.counts strong{font:500 25px var(--mono);color:var(--gold);margin-left:8px}.counts small{font:15px var(--mono);color:#c5cdca}
+#feedback{margin:9px 0 12px;display:flex;align-items:center;gap:12px;padding:10px 15px;background:#142625;border-left:3px solid #72ae9e;font-size:14px;color:#d6e8e2;min-height:46px}#feedback b{color:var(--mint);white-space:nowrap;font-weight:550;letter-spacing:2px}#feedback.warn{border-color:var(--red);background:#291d19}#feedback.warn b{color:var(--red)}
+.page{display:grid;grid-template-columns:1fr 1.02fr 1.15fr;gap:12px;align-items:stretch}
+.page>section{min-width:0;position:relative}
+.panel{background:linear-gradient(155deg,#121e20,#0f1617);padding:16px;border:1px solid var(--edge)}
+.bar{margin-bottom:13px}.bar h2{font:650 19px var(--book);letter-spacing:2px}.bar small,.sub,.tiny{font-size:13px;color:var(--muted)}
+.num{font:13px var(--mono);color:var(--gold);letter-spacing:0;margin-right:10px}
+.roles,.slots,.bins,.twins,.nums{display:grid;gap:6px}.roles{grid-template-columns:1fr 1fr}
+.roles button{padding:8px 5px;text-align:left;background:#0d1516}
+.roles button[aria-pressed=true]{border-color:#9e8962;background:#302d23;color:var(--light)}
+.roles b{display:block;font-size:15px}.roles i{font:12px var(--mono);color:var(--gold);margin:0 7px 0 3px}.roles small{font-size:12px;color:#bdcac6;margin-left:4px}
+.skill{margin:10px 0 13px;font-size:13px;color:var(--mint);display:flex;align-items:center;gap:6px;min-height:30px}
+.skill button{min-height:32px;padding:5px 8px;font-size:13px;margin-left:auto}
+.slots{gap:4px}
+.slot{min-width:0;display:grid;grid-template-columns:40px 26px 1fr auto;align-items:center;text-align:left;gap:5px;font-size:14px;padding:8px 9px;min-height:49px;background:#141f20;border-color:#2c3a39}
+.slot span:first-child{color:#b5c1bc;font-size:13px;letter-spacing:2px}
+.slot small{font-size:12px;color:var(--mint)}
+.slot.off{border-color:#65453f;color:var(--red)}.slot.off small{color:var(--red)}.slot.blank{color:#7f9291;border-style:dashed;opacity:1;cursor:default;background:#0e1617}
+.slot svg,.row svg{width:22px;height:22px;color:var(--gold)}.slot.blank svg{color:#566665}
+.slot[aria-pressed=true],.row[aria-pressed=true]{border-color:#a58a61;background:#2c2b22;box-shadow:inset 3px 0 0 #d4b278}
+.armtest{border-top:1px solid var(--edge);margin-top:15px;padding-top:13px;display:flex;gap:5px;align-items:center}.armtest span{font-size:12px;color:var(--muted);margin-right:auto}.armtest button{min-height:36px;padding:5px 8px;font-size:13px}.injury{color:var(--red)}
+.bins{grid-template-columns:1fr 1fr 1fr 1.35fr;gap:0;margin-bottom:12px}
+.bins button{padding:6px 0;background:transparent;color:var(--muted);border-radius:0;border-width:0 0 1px;min-height:38px}
+.bins button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#252720}
+.bag{display:grid;gap:5px}.row{background:#111c1e;display:grid;grid-template-columns:34px 1fr auto;gap:10px;text-align:left;align-items:center;padding:9px 10px;border-color:#2e3a3b;min-height:63px}
+.row b{font-weight:550;display:block}.row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.row svg{width:29px;height:29px}
+.row>em{font:15px var(--mono);color:#d7dece}.row .own{color:var(--mint)}.empty{padding:24px 4px;color:var(--muted);font-size:14px}
+.note{border-top:1px solid var(--edge);margin-top:14px;padding:13px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+.note strong{color:var(--light);font-weight:500}.note b{color:var(--mint);font-weight:500}
+.paper{--muted:#5b645f;--light:#232925;--mint:#116053;--red:#932e1f;--gold:#924636;--edge:#9c9b8b;position:relative;color:var(--light);padding:17px 20px 20px;background:linear-gradient(113deg,#e3dfcd8a,transparent 58%),repeating-linear-gradient(3deg,#524d3a06 0px,transparent 1px,transparent 3px),#e3dfce;border:1px solid #79786c;box-shadow:inset 0 0 30px #8d846e35}
+.paper:before{content:"";position:absolute;inset:5px;border:1px solid #544b3829;pointer-events:none}
+.paper .bar{padding:0 0 11px;border-bottom:2px solid #40463c;margin-bottom:11px}
+.focus{justify-content:space-between;gap:12px;min-height:66px}.focus svg{width:58px;height:58px;flex-shrink:0;color:#31382f;stroke-width:1.2}.focus h3{font:750 21px/1.45 var(--book);letter-spacing:.6px}.stamp{border:2px solid #9c4433;padding:3px 6px;display:inline-block;color:#8e3523;font:700 14px var(--book);transform:rotate(-5deg);letter-spacing:2px}
+.memo{margin:9px 0;font-size:14px;min-height:42px;color:#383d36}
+.nums{grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #767668;border-left:1px solid #979686}
+.nums>div{padding:5px 7px 4px;border-right:1px solid #979686;border-bottom:1px solid #979686;font-size:12px;color:#575a50}
+.nums b{font:600 18px var(--mono);color:#252a24;display:block;line-height:1.5}.nums i{font-style:normal}.nums i.down,.down{color:var(--red)}.nums i.up,.up{color:var(--mint)}
+.sub{line-height:1.65}.cost{margin:10px 0;min-height:22px;font-size:14px}
+.paper button,.paper select{color:#282d26;background:#ffffff30;border-color:#8c8a7b;font-weight:550;min-height:40px;padding:7px}
+.paper button.go{background:#1c4038;color:#faf5df;border-color:#1c4038;font-weight:700;letter-spacing:1.6px}
+.paper button:enabled:hover{color:white;background:#355b50}.paper :disabled{opacity:.5}
+.paper select{color-scheme:light;font-weight:400;min-width:0}
+.tools,.moves{gap:6px;margin:6px 0}.tools button,.moves button{flex:1}.tools select{max-width:65%}
+.twins{grid-template-columns:1fr 1fr}.twins button{width:100%}
+.supply{font-size:14px;padding:8px 5px;border-bottom:1px solid #a6a393}
+.supply strong{font:600 17px var(--mono)}.supply b{font-weight:500}
+hr{border:0;border-top:1px dashed #969482;margin:11px 0}
+.logbook{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+details{border:1px solid var(--edge);background:#101819;font-size:14px;color:#cbd5cd}summary{padding:12px 16px;color:#dcdacb;min-height:43px}#nlog{font:13px var(--mono);color:var(--mint);padding-left:10px}
+.info,ol{padding:0 18px 12px;margin:0}.info p{margin-bottom:10px}ol{list-style:none;max-height:330px;overflow:auto}li{padding:7px 0;border-top:1px solid #253433}li span{font:12px var(--mono);margin-right:10px;color:var(--gold)}
+footer{font-size:12px;color:#92a59e;margin:17px 0;letter-spacing:1px}
+@media(max-width:1050px){.page{grid-template-columns:1fr 1fr}.paper{grid-column:1/3}.brand span{letter-spacing:0}.focus{justify-content:flex-start}.memo{min-height:0}.nums{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:770px){header{flex-wrap:wrap;gap:11px}nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr) .7fr}nav button{padding-inline:3px}nav button:last-child{margin:0}#hero{padding:16px;flex-direction:column;align-items:stretch;gap:12px}#banner>img{width:100%;object-position:50% 50%}#banner:after{background:linear-gradient(90deg,#081315e6,#06151dc4 40%,#030c1445),linear-gradient(0deg,#071217d9,transparent)}.widgets{min-width:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.counts{gap:10px}.counts strong{margin-left:5px;font-size:19px}.counts small{font-size:13px}.widgets button{padding:7px 9px}#hero p{font-size:13px}.brand b{font-size:21px}.brand span{font-size:13px}.panel{padding:13px}.armtest{flex-wrap:wrap}}
+@media(max-width:655px){main{width:95%;padding-top:10px}.page,.logbook{grid-template-columns:1fr;gap:9px}.paper{grid-column:auto;padding:15px;scroll-margin-top:58px}.page>section{scroll-margin-top:62px}.bar{margin-bottom:10px}.bar h2{font-size:17px}#feedback{position:sticky;top:0;z-index:4;margin:8px 0;background:#162b29;line-height:1.45;font-size:13px;padding:8px;gap:9px;box-shadow:0 3px 8px #0003}#feedback.warn{background:#301d17}.nums{grid-template-columns:repeat(3,1fr)}.slots{grid-template-columns:1fr 1fr;gap:5px}.slot{grid-template-columns:29px 1fr;gap:4px;font-size:13px;padding:6px;min-height:45px}.slot svg{display:none}.slot span:first-child{font-size:12px;letter-spacing:0}.slot small{grid-column:2;margin-top:-4px}.slot:last-child{grid-column:1/3}.row{padding:6px 9px;min-height:53px}.skill{margin:6px 0 9px}.armtest{margin-top:10px;padding-top:9px}.note{margin-top:10px;padding-top:10px}.focus h3{font-size:20px}.focus svg{width:53px;height:53px}.memo{margin-top:7px}.tools button,.moves button{font-size:14px;min-height:43px}.tiny{font-size:12px}footer{letter-spacing:0;font-size:11px}h1{font-size:25px;letter-spacing:1px}.brand{gap:7px}.brand span{padding-left:10px}.brand svg{width:33px;height:33px}nav button{font-size:13px}.widgets{gap:6px}.row svg{width:25px;height:25px}.counts{flex-wrap:wrap}}
+@media(max-width:369px){.counts{gap:8px}.counts strong{margin-left:2px}.focus h3{font-size:18px}#hero{padding:13px}.brand span{font-size:12px}.nums b{font-size:16px}.armtest span{width:100%}.bar h2{letter-spacing:1px}.supply{font-size:13px}.twins button{font-size:13px}.paper button{padding-inline:4px}.row{gap:6px}}
+.stamp{flex-shrink:0}.jump{display:none}.bar small{font-size:12px}.tools:empty{display:none}
+@media(max-width:1050px){.jump{display:flex;margin-top:12px;gap:7px;border-top:1px solid #908e80;padding-top:10px}.jump button{flex:1;font-weight:400;font-size:13px;padding:6px}.page>section, #banner{scroll-margin-top:70px}}
+
+button.quick{display:none}
+@media(max-width:1050px){button.quick{display:block;flex-shrink:0;margin-left:auto;color:var(--mint);min-height:34px;padding:5px 9px;font-size:13px;border-color:#577773}.jump button{min-height:40px}}
+@media(max-width:655px){.page>section,#banner{scroll-margin-top:88px}}
+@media(max-width:480px){#feedback b{display:none}#feedback.warn b{display:block;font-size:12px;letter-spacing:0}#feedback{letter-spacing:0}}
+
+#banner>img{width:88%;object-position:50% 52%;filter:saturate(.81) brightness(1.15)}
+#banner:after{background:linear-gradient(90deg,#081315 0%,#081315f5 14%,#09141772 48%,#0914171a 65%,#061219b5 82%,#071315f5),linear-gradient(0deg,#041211ab,transparent 73%)}
+#hero{min-height:159px}#hero p{max-width:510px}.brand span{letter-spacing:1px}
+.page{grid-template-columns:.94fr 1.02fr 1.13fr;gap:12px}
+.panel,.paper{min-width:0}.minor{font-size:13px;color:var(--muted);line-height:1.62}
+.ink{color:var(--mint)}.rest{color:var(--gold)}
+.roles{grid-template-columns:1fr 1fr}.roles button{padding:10px;min-height:72px}
+.roles b span{font:12px var(--mono);margin-right:6px;color:var(--gold)}
+.roles small{display:block;margin:6px 0 0;color:#c6cfcb}
+.slab{display:flex;align-items:center;gap:8px;margin:11px 0}
+.slab button{flex:1;padding-inline:5px}
+table{font-size:14px;border-collapse:collapse;width:100%;text-align:right;color:inherit}
+th,td{padding:8px 4px;border-bottom:1px solid var(--edge);line-height:1.5}
+th{font-size:12px;font-weight:450;color:var(--muted);white-space:nowrap}
+td:not(:first-child){font:15px var(--mono)}tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{text-align:left;padding-left:1px}td:last-child,th:last-child{padding-right:1px}
+td:last-child{color:var(--mint)}.bad,td.bad{color:var(--red)}.line{border-top:1px solid var(--edge);margin:13px 0}
+h4{font:600 16px var(--book);letter-spacing:1px;margin:0 0 6px}
+select#group{width:100%;margin:0 0 10px;padding:7px 6px 7px 10px;font-size:14px}
+select option{font:14px system-ui}
+.list{display:grid;gap:6px;align-content:start}
+.row{grid-template-columns:29px 1fr auto;gap:8px;min-height:63px;padding:8px;background-color:#121d1e;align-items:center;width:100%}
+.row b{font-size:14px;line-height:1.47}.row small{line-height:1.46}.row em{padding:0 3px}
+.row svg,.tinyicon{width:27px;height:27px}.list .row:last-child{margin-bottom:3px}
+.block{margin:0 0 10px;display:grid;gap:6px}
+.stack{display:grid;gap:7px;margin-top:10px}
+.mini{font-size:13px;border:1px dashed #495a55;background:#0d1517;padding:10px}
+.pretty{display:flex;align-items:center;gap:10px;margin:8px 0}
+.pretty svg{color:var(--mint);flex:none}.pretty div{flex:1}.pretty button{padding:5px 9px}
+.padded{padding:9px 0}.band{display:flex;gap:8px;align-items:center;border-top:1px solid var(--edge);margin-top:10px;padding-top:11px;justify-content:space-between}
+.band svg{color:#89ad9b;flex:none}.band span{font-size:13px;line-height:1.5}
+.note .inline{margin-top:10px;display:block;width:100%}
+#inspect .bar small{font-family:var(--mono);font-size:13px}
+#inspect .stamp{white-space:nowrap;flex-shrink:0}
+.focus>div{flex:1;min-width:0}
+.focus h3{font-size:20px;margin-bottom:3px;overflow-wrap:anywhere}
+.focus{min-height:65px;justify-content:initial;gap:10px}
+.focus svg{width:50px;height:50px}
+.memo{line-height:1.6;margin:9px 0 12px;min-height:24px}
+.metal{border:1px solid #9b9989;padding:4px 10px 6px;margin:8px 0 12px;background:#f2f1e334}
+.metal td{font-size:14px}
+.metal th{font-size:12px}
+.paper .line{border-top-style:dashed}
+.amount{display:flex;gap:6px;align-items:center;margin:10px 0}
+.amount label{margin-right:auto;font-size:14px}
+.amount b{min-width:26px;text-align:center;font:600 19px var(--mono)}
+.amount button{min-width:38px;font-size:16px}
+.amount button:last-child{font-size:13px;padding:6px 9px}.padtop{padding-top:8px}
+.summary{font-size:14px;padding:9px 0 3px}
+.summary strong{font:600 16px var(--book)}
+.paper .go,.paper button{min-height:42px}.submit{display:block;width:100%;margin:11px 0 0}
+.paper .warning{border-color:#96442b;color:#83311b}
+.paper .go:disabled{background:#5f655e;color:#fffbeb}
+.metal .bold{font-weight:600}.paper .tt{letter-spacing:1px;margin-top:13px}
+#stash{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border:1px solid var(--edge);margin-top:12px;padding:12px 16px;background:#101819}
+#stash h4{font-size:16px;color:var(--gold);margin:0}#stash span{font-size:13px}#stash .out{border-left:1px solid #445853;padding-left:12px}
+#stash b{color:var(--mint);font-weight:500}
+.flag{color:var(--mint);font-size:13px}
+.folio{width:100%;display:flex;justify-content:space-between;align-items:center;gap:7px;text-align:left}
+.folio svg{width:29px;height:29px;color:var(--gold)}.folio b{font-size:15px;font-weight:550}
+.bookends{text-align:center;letter-spacing:3px;font-size:12px;color:#715b4c;margin:5px}
+dialog{color-scheme:light;margin:auto;padding:22px 26px 20px!important;width:min(430px,94%);max-height:92dvh;overflow:auto;box-shadow:0 24px 80px #000b!important}
+dialog::backdrop{background:#040a0bd9;backdrop-filter:blur(4px)}
+#book h2{font:700 22px var(--book);letter-spacing:2px;margin:16px 0 10px;text-align:center}
+#book .words{font:500 17px/2 var(--book);padding:11px 0;border-bottom:1px solid #7f7b6b;border-top:2px solid #55584d;min-height:180px}
+.words p{text-indent:2em;margin:0 0 10px}
+.result{margin:13px 0;font-size:14px;display:flex;align-items:center;gap:13px}.result .coin{display:grid;place-items:center;border:4px double #916c32;color:#664019;background:radial-gradient(at 27% 24%,#f8e6aa,#cfa159);flex:0 0 57px;height:57px;border-radius:50%;animation:toss .65s ease-out;font:700 20px var(--book)}
+@keyframes toss{from{transform:translateY(-55px) rotateY(960deg)}to{transform:translateY(0) rotateY(0deg)}}
+@media(prefers-reduced-motion:reduce){.result .coin{animation:none}}
+@media(max-width:1115px){main{width:96.5%}.page{gap:8px}.panel{padding:13px}.paper{padding:14px}.row{padding-inline:7px}.row b{font-size:14px}.row small{font-size:12px}.bar h2{font-size:17px}.brand span{letter-spacing:0}.roles button{padding-inline:7px}}
+@media(max-width:1050px){.page{grid-template-columns:1fr 1fr}.paper{grid-column:1/3}.roles button{padding-inline:12px}.row{min-height:57px}.jump{display:flex}#inspect{grid-column:1/3}.stamp{margin-right:8px}#inspect .focus>div{flex:0 1 auto}.memo{min-height:0}.amount{margin-top:6px}.quick{display:block}}
+@media(max-width:770px){.brand span{font-size:13px}nav{grid-template-columns:repeat(3,1fr) .69fr}nav button{padding-inline:1px}#hero{min-height:148px}#banner>img{width:100%}.counts{font-size:13px}.widgets{justify-content:space-between}#banner:after{background:linear-gradient(90deg,#0b1717f5,#10191a85),linear-gradient(0deg,#041211a8,transparent 72%)}}
+@media(max-width:655px){main{width:95%}.page{display:flex;flex-direction:column;gap:9px}.panel{padding:12px 14px}.roles button{min-height:56px;padding:8px}.roles small{margin:3px 0 0}.note{margin-top:10px}.row{min-height:56px}.bar{margin-bottom:9px}.band{margin-top:8px;padding-top:9px}.row b{font-size:15px}.focus h3{font-size:19px}.focus svg{height:41px;width:41px}.paper{padding:15px}.stamp{margin-right:0!important;font-size:13px;padding:3px 4px;letter-spacing:1px}.slab button{font-size:14px}#stash{padding:13px;gap:8px;align-items:center}#stash h4{font-size:15px}#feedback{font-size:13px}#feedback b{display:none}#feedback span{flex:1}.row small{margin-top:1px}.amount button{min-width:41px}#hero p{font-size:14px}.widgets button{font-size:13px}.line{margin:10px 0}td,th{padding:6px 3px}.pack{grid-template-columns:1fr}.metal{padding:3px 8px}#actor .bar small{font-size:12px}.minor{font-size:13px}#book h2{font-size:20px}#hero h1{font-size:24px}#actor h4{font-size:15px}.note .inline{margin-top:6px}.page>section{scroll-margin-top:91px}}
+@media(max-width:365px){.paper{padding:14px}.brand span{font-size:11px;padding-left:7px}.brand b{font-size:18px}.brand{gap:4px}.row{grid-template-columns:25px minmax(0,1fr) auto}.row b{font-size:14px}#book{padding-inline:16px!important}.counts{gap:6px}#hero p{font-size:13px}.focus h3{font-size:17px}.roles small{font-size:11px}.minor{font-size:12px}.amount label{font-size:13px}.widgets{justify-content:flex-start}.bar h2{letter-spacing:1px}nav{gap:4px}.jump button{font-size:12px;padding:4px}}
+#book{position:fixed;inset:0;margin:auto;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;grid-column:auto}
+#book .spread{display:flex;justify-content:space-between;align-items:center}
+body:has(#book[open]){overflow:hidden}
+#book .moves button{flex:1}
+
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="17" stroke-dasharray=".8 3"/><path d="M24 0v11m0 26v11M0 24h8m32 0h8M8 24Q24 7 40 24Q24 41 8 24Z"/><path d="M24 14Q15 24 24 34Q33 24 24 14Z" fill="currentColor"/></g></svg><b>候场</b><span>规范 13　/　采集、制作与交易</span></div>
+<nav aria-label="试验场景">
+<button data-cmd="scene" data-i="0">安置点供餐</button>
+<button data-cmd="scene" data-i="1">郊区采集</button>
+<button data-cmd="scene" data-i="2">两处兑换</button>
+<button data-cmd="reset">重置</button>
+</nav></header>
+<section id="banner"><img alt="" aria-hidden="true" src="../assets/office.png"><div id="hero"></div></section>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="page">
+<section id="actor" class="panel" aria-label="队员与材料"></section>
+<section id="pack" class="panel" aria-label="可选项目"></section>
+<section id="inspect" class="paper" aria-label="结算明细"></section>
+</div>
+<section id="stash" aria-label="所得物品"></section>
+<section class="logbook">
+<details id="history"><summary>本次收支记录<span id="nlog"></span></summary><ol id="lines"></ol></details>
+<details id="guide"><summary>试验方法与范围</summary>
+<div class="info">
+<p><b>供餐</b>　许闻舟读过书，陆言会做饭。默认已有四册试配食谱的知识。先做两份米饭配豆，再转交米。也可以先让许闻舟离队，比较配方和可用材料的变化。</p>
+<p><b>末页</b>　选「重置至读书前」会重置供餐场景，撤去第一册的知识。另写的两页样书仅作试读。末页自动抛一枚硬币，通过率为 50%。同一册换人重读不再判，其他三册不受影响。开局已读样例和重置均为测试入口。</p>
+<p><b>采集</b>　梁秉文先试采，换沈观澜采到旋覆花。清单中可试 13 条药品配方、9 条造物配方。只有实际操作者的技能生效。成品入包，不模拟真实服用和穿戴。</p>
+<p><b>交易</b>　试试把强者头颅交给鲨狗，再看祭坛。重置后，先交三颗头颅、再交四枚碎片。重逢只复用原有余额。切换去处省略实际赶路。</p>
+<p><b>范围</b>　三处独立试验，切换、重置或关闭即清空当前进度。「试验补料」只为试做初始缺料的配方，每次重置后可领一次。十二项通用规则已确认。库存、人物后天技能、食谱、虚构药品与价目均为测试样例。道具仅采用游戏单位。页面不连游戏存档。</p></div></details>
+</section>
+<footer><span>候场　·　规则试验　/　13</span><span>规则已确认 V0.2　 ·　离线运行</span></footer>
+</main>
+<dialog id="book" aria-labelledby="bookname" class="paper"></dialog>
+<script>
+'use strict';
+const D={"names": {"V04": "旋覆花", "V02": "积雪草", "raw": "不明肉块", "fiber": "灵丝", "F02": "毒蘑菇", "F11": "酒", "V01": "朱唇", "F06": "面粉", "F05": "米", "V03": "鸭跖草", "F07": "鸡蛋", "scrap": "零件", "F01": "蘑菇", "F04": "鱼", "F03": "豆", "F10": "肉", "F09": "油", "F08": "牛奶"}, "skills": {"H057": "机械技能Ⅱ", "H053": "药物学Ⅲ", "H052": "药物学Ⅱ", "H064": "植物学", "H056": "机械技能Ⅰ", "H051": "药物学Ⅰ", "H058": "灵匠Ⅰ", "H050": "卫生知识", "H055": "神秘学亲和", "H059": "灵匠Ⅱ", "H049": "厨艺"}, "recipes": {"Rx01": {"title": "小红药", "need": "H051", "mat": {"V01": 1}, "group": "rx1", "desc": "生命+10", "route": false, "paper": false}, "Rx08": {"title": "中红药", "need": "H052", "mat": {"V01": 1, "V04": 1}, "group": "rx2", "desc": "生命+19", "route": false, "paper": false}, "Rx09": {"title": "大红药", "need": "H053", "mat": {"V01": 2, "V02": 1}, "group": "rx3", "desc": "生命+28，解除流血", "route": false, "paper": false}, "Rx02": {"title": "胃传入阻滞剂", "need": "H051", "mat": {"V02": 1}, "group": "rx1", "desc": "胃痛消退。", "route": true, "paper": false}, "Rx03": {"title": "前庭抑制剂", "need": "H051", "mat": {"V03": 1}, "group": "rx1", "desc": "眩晕终止。", "route": true, "paper": false}, "Rx04": {"title": "肌能复原剂", "need": "H051", "mat": {"V04": 1}, "group": "rx1", "desc": "乏力消退。", "route": true, "paper": false}, "Rx07": {"title": "中枢止吐剂", "need": "H052", "mat": {"V02": 1, "V03": 1}, "group": "rx2", "desc": "恶心终止。", "route": true, "paper": false}, "Rx05": {"title": "纤溶抑制剂", "need": "H052", "mat": {"V01": 1, "V02": 1}, "group": "rx2", "desc": "流血停止。", "route": true, "paper": false}, "Rx13": {"title": "肌痉挛拮抗剂", "need": "H052", "mat": {"V02": 1, "V04": 1}, "group": "rx2", "desc": "痉挛终止。", "route": true, "paper": false}, "Rx06": {"title": "视路复通剂", "need": "H052", "mat": {"V03": 1, "V04": 1}, "group": "rx2", "desc": "目盲解除。", "route": true, "paper": false}, "Rx10": {"title": "抗感染制剂", "need": "H053", "mat": {"V02": 2, "V04": 1}, "group": "rx3", "desc": "感染清除。", "route": true, "paper": false}, "Rx14": {"title": "惊恐反应阻断剂", "need": "H053", "mat": {"V01": 1, "V03": 2}, "group": "rx3", "desc": "惊惧消退。", "route": true, "paper": false}, "Rx12": {"title": "脏器修复剂", "need": "H053", "mat": {"V01": 1, "V02": 1, "V03": 1, "V04": 1}, "group": "rx3", "desc": "内脏损伤修复。", "route": true, "paper": false}, "Dish01": {"title": "水煮米", "need": "H049", "mat": {"F05": 1}, "group": "Book01", "desc": "米粒开裂，水多。生命+3。", "route": false, "paper": false}, "Dish02": {"title": "米饭配豆", "need": "H049", "mat": {"F03": 1, "F05": 1}, "group": "Book01", "desc": "米饭压实，豆粒完整。生命+7。", "route": false, "paper": false}, "Dish03": {"title": "油煎过的蛋", "need": "H049", "mat": {"F07": 1, "F09": 1}, "group": "Book01", "desc": "蛋白凝固，边缘发硬。生命+5，乏力减少1回合。", "route": false, "paper": false}, "Dish04": {"title": "干烙过的面饼", "need": "H049", "mat": {"F06": 1}, "group": "Book01", "desc": "薄，干，易折断。生命+3。", "route": false, "paper": false}, "Dish05": {"title": "牛奶煮面糊", "need": "H049", "mat": {"F06": 1, "F08": 1}, "group": "Book02", "desc": "乳白色，有结块。生命+5，胃痛减少1回合。", "route": false, "paper": false}, "Dish06": {"title": "水煮过的鸡蛋面", "need": "H049", "mat": {"F06": 1, "F07": 1}, "group": "Book02", "desc": "面条吸水，粘成一团。生命+8。", "route": false, "paper": false}, "Dish07": {"title": "蘑菇煮豆", "need": "H049", "mat": {"F01": 1, "F03": 1}, "group": "Book02", "desc": "褐色浊液，底部有豆渣。生命+4，恶心减少2回合。", "route": false, "paper": false}, "Dish08": {"title": "米饭配肉末", "need": "H049", "mat": {"F10": 1, "F05": 1}, "group": "Book02", "desc": "碎肉覆在米饭上，油已凝固。生命+9。", "route": false, "paper": false}, "Dish09": {"title": "鱼片煮米", "need": "H049", "mat": {"F04": 1, "F05": 1}, "group": "Book03", "desc": "米粒糊化，夹有鱼肉纤维。生命+6，胃痛减少2回合。", "route": false, "paper": false}, "Dish10": {"title": "蒸过的蘑菇和蛋", "need": "H049", "mat": {"F01": 1, "F07": 1}, "group": "Book03", "desc": "半凝固，切面有孔。生命+5，眩晕减少2回合。", "route": false, "paper": false}, "Dish11": {"title": "油煎鱼配酒", "need": "H049", "mat": {"F04": 1, "F11": 1, "F09": 1}, "group": "Book03", "desc": "鱼皮卷曲，盘底有酒液。生命+12，乏力减少2回合。", "route": false, "paper": false}, "Dish12": {"title": "烙过的肉饼配蘑菇", "need": "H049", "mat": {"F01": 1, "F10": 1, "F06": 1}, "group": "Book03", "desc": "面皮开裂，肉馅外露。生命+14。", "route": false, "paper": false}, "Dish13": {"title": "清晨的牧场的头一桶奶的手煎的蛋饼", "need": "H049", "mat": {"F08": 1, "F06": 1, "F07": 1}, "group": "Book04", "desc": "薄饼一张，对折两次。生命+10，恶心减少2回合。", "route": false, "paper": false}, "Dish14": {"title": "庄园的老夫人的祖传的慢火焖制的豆与肉", "need": "H049", "mat": {"F03": 1, "F10": 1, "F09": 1}, "group": "Book04", "desc": "豆皮破裂，肉块带油。生命+11，乏力减少2回合。", "route": false, "paper": false}, "Dish15": {"title": "领事的夫人的故乡的节庆用的鱼肉蛋炒饭", "need": "H049", "mat": {"F04": 1, "F05": 1, "F07": 1, "F09": 1}, "group": "Book04", "desc": "米饭一碟，混有碎鱼和蛋。生命+18。", "route": false, "paper": false}, "Dish16": {"title": "酒窖的深处的珍藏的陈酒焖制的蘑菇与肉", "need": "H049", "mat": {"F11": 1, "F01": 1, "F10": 1}, "group": "Book04", "desc": "深色块状物，浸在酒汁里。生命+12，眩晕减少2回合。", "route": false, "paper": false}, "craft.p1": {"title": "旧式护手", "need": "H056", "mat": {"scrap": 2}, "group": "mech", "desc": "制成后收入本人背包，须主动装备。", "route": false, "paper": true}, "craft.kit": {"title": "便携补给盒", "need": "H056", "mat": {"scrap": 1}, "group": "mech", "desc": "制成后交公用栏。本次只模拟制作与交付。", "route": false, "paper": false}, "craft.p2": {"title": "双手重装", "need": "H057", "mat": {"scrap": 4}, "group": "mech", "desc": "制成后收入本人背包。装备须另查上肢健硕和双臂。", "route": false, "paper": true}, "craft.case": {"title": "精密补给盒", "need": "H057", "mat": {"scrap": 2}, "group": "mech", "desc": "制成后交公用栏。本次只模拟制作与交付。", "route": false, "paper": false}, "craft.m1": {"title": "灵纹短杖", "need": "H058", "mat": {"fiber": 2}, "group": "magic", "desc": "制成后收入本人背包，须主动装备。", "route": false, "paper": true}, "craft.sigil": {"title": "微光符", "need": "H058", "mat": {"fiber": 1}, "group": "magic", "desc": "制成后交公用栏。本次只模拟制作与交付。", "route": false, "paper": false}, "craft.m2": {"title": "双手灵器", "need": "H059", "mat": {"fiber": 4}, "group": "magic", "desc": "制成后收入本人背包。装备须另查上肢健硕和双臂。", "route": false, "paper": true}, "craft.ward": {"title": "回响符", "need": "H059", "mat": {"fiber": 2}, "group": "magic", "desc": "制成后交公用栏。本次只模拟制作与交付。", "route": false, "paper": false}, "craft.coat": {"title": "加衬外套", "need": "H056", "mat": {"scrap": 3}, "group": "mech", "desc": "制成后收入本人背包，须主动装备。", "route": false, "paper": true}}, "books": {"Book01": "《临时安置点供餐定额表》", "Book02": "《一个人，一口锅》", "Book03": "《河埠人家食单》", "Book04": "《献给懂得生活的您的晚餐》"}};
+
+const $=id=>document.getElementById(id);
+const paths={
+rice:'M2 11h20q-1 8-10 8T2 11Zm2 0q0-4 4-4 1-4 4-3 4-1 5 3 3 0 3 4M8 19v2h8v-2M7 9l1-1m3-1 1 1m3 0 1 1',
+book:'M3 5Q7 3 12 7q5-4 9-2v14q-5-2-9 1-4-3-9-1ZM12 7v13M5 9l4 1m6 0 4-1M5 12l4 1m6 0 4-1',
+leaf:'M4 21Q5 15 12 10M6 17C0 4 14 7 21 2q0 19-15 15ZM9 14l7-2m-5 0 1-3',
+bottle:'M8 3h8v3H8zM10 6v4l-6 8q-1 3 2 3h12q3 0 2-3l-6-8V6M7 14q3-2 5 0t5 0M9 17v.4m5-.4v.4',
+magic:'M12 2 3 10l9 12 9-12ZM3 10h18m-9-8-4 8 4 12 4-12-4-8M3 2v5M1 4h5m13 12v6m-3-3h6',
+wrench:'M21 5a6 6 0 0 1-8 7L5 21a2 2 0 0 1-3-3l9-9a6 6 0 0 1 8-7l-4 4 2 3ZM5 18l1-1',
+mask:'M5 6q7-7 14 0l1 7-3 4v3H7v-3l-3-4ZM8 10q-3 3 1 3 3 0 1-3zm8 0q3 3-1 3-3 0-1-3ZM11 16l1-2 1 2m-3 2v2m4-2v2',
+coin:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-3 0a6 6 0 1 1-12 0 6 6 0 1 1 12 0ZM10 10h4v4h-4z',
+piece:'M7 2 19 7 16 14 10 22 4 14ZM7 2l4 8-1 12M4 14l7-4 8-3m-8 3 5 4',
+stone:'M3 11 8 4h8l5 7-9 11ZM3 11h18M8 4l-1 7 5 11 5-11-1-7M7 11l5-7 5 7',
+ledger:'M5 3h14v18H5ZM3 6h4m-4 4h4m-4 4h4m-4 4h4M9 8h7M9 12h7M9 16h4'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" class="tinyicon" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+const btn=(s,k,i='',c='',dis=false,active=null)=>`<button type="button" data-cmd="${k}" data-i="${i}" class="${c}"${dis?' disabled':''}${active==null?'':` aria-pressed="${active}"`}>${s}</button>`;
+const bar=(idx,t,v='')=>`<div class="bar"><h2><span class="num">${idx}</span>${t}</h2><small>${v}</small></div>`;
+const metric=(k,v)=>`<span>${k}<strong>${v}</strong></span>`;
+const tbl=(hs,rows)=>`<table><thead><tr>${hs.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const groups={rx1:'药物学Ⅰ',rx2:'药物学Ⅱ',rx3:'药物学Ⅲ',mech:'机械技能',magic:'灵匠'};
+const pay={
+ coin:{title:'幸运硬币',site:'鲨狗',cost:'一颗合格头颅',desc:'只收完整含魂的强者或同行者头颅。这里仅剩最后一枚硬币。'},
+ piece:{title:'灵魂石碎片',site:'新神祭坛',cost:'三颗完整头颅',desc:'交出三颗合格头颅，兑换一枚碎片。无强弱要求。'},
+ stone:{title:'完整灵魂石',site:'新神祭坛',cost:'四枚灵魂石碎片',desc:'每四枚碎片兑换一颗整石。不会自动吞服或加点。'}
+};
+const people=[
+ [{name:'许闻舟',title:'食谱读者',gates:[]},{name:'陆言',title:'厨艺',gates:['H049']}],
+ [{name:'沈观澜',title:'植物学 · 药物学',gates:['H064','H050','H051','H052','H053']},{name:'梁秉文',title:'机械技能 · 灵匠',gates:['H055','H056','H057','H058','H059']}]
+];
+const recipeKeys=Object.keys(D.recipes);
+
+const fmtStates=['未触发','末页通过','末页未通过'];
+const headNames=['普通头颅　甲','普通头颅　乙','强者头颅'];
+
+
+let s,preview,serial=0;
+const yours=()=>people[s.scene][s.who],mate=()=>people[s.scene][1-s.who];
+const own=(n,key)=>s.bag[n][key]||0;
+const available=key=>own(s.who,key)+own(2,key);
+const others=key=>s.away?0:own(1-s.who,key);
+const chapterOK=g=>g!=='Book01'||s.read===1;
+function setScene(scene=0,unread=false){
+ preview=null;
+ const pantry=Object.fromEntries(Object.keys(D.names).filter(x=>x.startsWith('F')).map(x=>[x,2]));
+ Object.assign(pantry,{F05:1,F03:3,F01:0,F02:2,F10:0,raw:2});
+ s={scene,who:unread?0:1,log:[],away:false,read:unread?0:1,page:1,bookTrial:unread,rolls:0,
+  bag:scene===0?[{F05:1},{F05:1},pantry]:[{},{},{V01:5,V02:5,V03:0,V04:0,scrap:7,fiber:5}],
+  group:scene===0?'Book01':'rx2',key:scene===0?'Dish02':scene===1?'Rx08':'coin',n:1,route:'口服液',
+  sites:{V03:1,V04:1},heads:[true,true,true],selected:[],coin:1,shards:3,stones:0,paid:0,
+  receipt:0,version:++serial,register:[],extra:false};
+ announce(scene===0?(unread?'第一册还没读过。翻开样书，试试第一次读到末页会怎样。':'陆言能做两碗。第三份米在许闻舟身上，先转交或让他离队试试。'):scene===1?'梁秉文认不出这两种植物。换沈观澜采一份旋覆花，再试做中红药。':'你有三枚碎片。强者头颅既能换最后一枚幸运硬币，也能凑齐第四枚碎片。',false,true);
+ render();
+}
+function announce(t,error=false,log=false){
+ if(log)s.log.unshift(t);
+ $('feedback').classList.toggle('warn',error);
+ $('feedback').innerHTML=`<b>${error?'未执行':'现场'}</b><span>${t}</span>${btn('明细','jump','inspect','quick')}`;
+}
+function changed(t){
+ preview=null;s.n=1;s.version=++serial;
+ announce(t,false,true);render();
+}
+function focusItem(id){
+ s.version=++serial;s.key=id;s.n=1;s.selected=[];s.route='口服液';preview=null;
+}
+function switchActor(idx){
+ if(s.scene===2||s.away&&idx===0)return;
+ s.version=++serial;s.who=idx;s.n=1;preview=null;
+ announce(`当前由${yours().name}操作，材料只取本人及获准公用的部分。`);render();
+}
+function giveRice(){
+ if(s.scene!==0||s.away||!own(0,'F05'))return;
+ s.bag[0].F05--;s.bag[1].F05=(s.bag[1].F05||0)+1;
+ changed('许闻舟把米 ×1 交给陆言。总量没变，陆言能调动的量增加一份。');
+}
+function harvest(k){
+ if(s.scene!==1||!(k in s.sites)||!s.sites[k])return;
+ if(!yours().gates.includes('H064'))return announce('没有植物学，尚不能采。植株完整，换人仍可尝试。',true);
+ s.sites[k]--;s.bag[2][k]=(s.bag[2][k]||0)+1;
+ changed(`${yours().name}采得${D.names[k]} ×1，放入公用栏。这一株已经采完。`);
+}
+function readOpen(){
+ if(s.scene!==0||!s.bookTrial)return;
+ s.page=1;preview=null;render();book(false);$('book').showModal();
+}
+function turn(){
+ if(s.page!==1||!$('book').open)return;
+ s.page=2;
+ const fresh=s.read===0;
+ if(fresh){
+   s.rolls++;
+   s.read=Math.random()<.5?1:2;
+   s.reader=yours().name;
+   changed(`${yours().name}第一次翻到末页。`+(s.read===1?'读懂了。全队记下第一册四道料理。':'无用的文字。这一册不再判定。'));
+ }
+ book(fresh);
+}
+function book(fresh){
+ const last=s.page===2;
+ $('book').scrollTop=0;
+ $('book').innerHTML=`<div class="spread"><span class="bookends">供餐处　·　试写样书</span><span class="stamp">非定稿</span></div>
+ <h2 id="bookname">临时安置点供餐定额表</h2><div class="words">${last?
+ '<p>昨夜共领米三份，豆三份，实发两份。东门值班员已将余下一份送往候车室。</p><p>如送餐人回来要求补领，请在原签字旁核对他的笔迹。昨日的签收人，也是他。</p>':
+ '<p>米饭配豆，每人领米一份、豆一份。另备水煮米、油煎过的蛋和干烙过的面饼。</p><p>领取时请报姓名。代领须有同队人员签字。名字相同的，按队内座位先后分发。</p>'}</div>
+ <div class="bookends">第 ${s.page} 页　/　共 2 页</div>
+ ${last?`<div class="result">${fresh?`<span class="coin">${s.read===1?'正':'反'}</span>`:''}<span>${fresh?'末页判定':'沿用本册结果'}　·　${s.read===1?'读懂四道料理':'无用的文字'}<br><small>本册累计抛币 ${s.rolls} 次</small></span></div>`:
+ `<p class="minor">${s.read?'这册已经判定。重读仅查看文字。':'模拟普通书籍。首次翻入末页自动抛一枚硬币。'}</p>`}
+ <div class="moves">${btn('合书','closeBook')}${last?btn('回上一页','previous'):btn('翻至末页','turn','','go')}</div>`;
+}
+function plan(k=s.key,q=s.n){
+ const r=D.recipes[k],known=chapterOK(r.group),needs=r.need==='H059'?['H055','H058','H059']:[r.need];
+ const missing=needs.filter(h=>!yours().gates.includes(h)),able=!missing.length;
+ const lines=Object.entries(r.mat).map(([id,n])=>{
+   const personal=own(s.who,id),common=own(2,id),take=n*q,priv=Math.min(personal,take),pub=take-priv;
+   return {id,n,personal,common,take,priv,pub,short:Math.max(0,pub-common),peer:others(id)};
+ }).sort((a,b)=>a.id==='F05'?-1:b.id==='F05'?1:0);
+ const cap=Math.min(...lines.map(l=>Math.floor((l.personal+l.common)/l.n)));
+ const max=known&&able?cap:0;
+ const reason=!known?'第一册尚未读懂。':!able?'还需掌握「'+missing.map(h=>D.skills[h]).join('」「')+'」。':q>cap?lines.filter(x=>x.short).map(l=>D.names[l.id]+' 缺 '+l.short).join('，')+'。':'';
+ return {r,known,able,lines,max,reason,cap,ok:!reason&&Number.isInteger(q)&&q>0&&q<=max};
+}
+function put(key,to,q,gear=false){
+ const basis=key+'@'+to;
+ if(!gear){
+   const entry=s.register.find(t=>t.id===basis);
+   if(entry){entry.q+=q;return}
+   s.register.push({id:basis,label:key,to,q});return;
+ }
+ for(let i=0;i<q;i++)s.register.push({id:basis+'-'+(++s.receipt),label:key,to,q:1,unit:s.receipt});
+}
+let order='';
+function orderKey(p){
+ return JSON.stringify([s.key,s.who,s.n,s.version,s.route,p.lines.map(l=>[l.id,l.priv,l.pub,l.personal,l.common])]);
+}
+function make(expected){
+ if(s.scene===2||expected!==s.version)return;
+ const p=plan();
+ if(!p.ok){announce(p.reason||'材料或数量发生变化。',true);render();return}
+ if(order!==orderKey(p)){announce('原清单已变化，本单取消。请按新来源确认。',true);render();return}
+ const count=s.n,r=p.r,n=s.who;
+ const target=r.paper?yours().name:'公用';
+ const prod=r.title+(r.route?' · '+s.route:'');
+ const costs=[];
+ for(const v of p.lines){
+   if(v.priv){s.bag[n][v.id]-=v.priv;costs.push('本人'+D.names[v.id]+' ×'+v.priv)}
+   if(v.pub){s.bag[2][v.id]-=v.pub;costs.push('公用'+D.names[v.id]+' ×'+v.pub)}
+ }
+ put(prod,target,count,r.paper);
+ changed(`${yours().name}用${costs.join('、')}，制成${prod} ×${count}，交${target==='公用'?'公用栏':'本人保管'}。`);
+}
+function exchange(){
+ const k=s.key,need=k==='coin'?1:k==='piece'?3:0;
+ const eligible=i=>s.heads[i]&&(k==='piece'||(k==='coin'&&i===2));
+ const qty=s.heads.filter((_,i)=>eligible(i)).length;
+ let error='';
+ if(k==='stone'&&s.shards<4)error='还缺 '+(4-s.shards)+' 枚碎片。';
+ else if(k==='coin'&&!s.coin)error='最后一枚幸运硬币已经换走。';
+ else if(qty<need)error='还缺 '+(need-qty)+' 颗合格头颅。';
+ else if(s.selected.length!==need||new Set(s.selected).size!==need||s.selected.some(i=>!eligible(i)))error='请在「随身实物」选定 '+need+' 颗合格头颅。';
+ return {need,eligible,error,ok:!error};
+}
+function trade(confirm=false){
+ if(s.scene!==2)return;
+ const t=exchange(),k=s.key;
+ if(!t.ok){preview=null;announce(t.error,true);render();return}
+ if(!confirm){preview={version:s.version,key:k,ids:s.selected.join(',')};render();return}
+ if(!preview||preview.version!==s.version||preview.key!==k||preview.ids!==s.selected.join(',')){
+  preview=null;announce('选择已变化，未扣除任何物品。请重新核对。',true);render();return;
+ }
+ const paid=s.selected.map(i=>headNames[i]).join('、');
+ for(const i of s.selected)s.heads[i]=false;
+ s.selected=[];
+ if(k==='coin'){s.coin--;s.paid++;put('幸运硬币','公用',1)}
+ if(k==='piece')s.shards++;
+ if(k==='stone'){s.shards-=4;s.stones++;put('完整灵魂石','公用',1)}
+ changed((paid?'交出'+paid:'交出灵魂石碎片 ×4')+'，换得'+pay[k].title+' ×1。'+(k==='piece'&&s.shards===4?'四枚碎片已齐，可以继续换整石。':''));
+}
+
+
+function hero(){
+ const a=s.scene;
+ let label,title,copy,nums,actions;
+ if(a===0){
+  label='安置点　/　供餐记录';
+  title='三份米，能做几碗饭？';
+  copy=s.bookTrial?'翻到末页，再换人读同一册。若读懂了，选陆言来做饭。':'许闻舟读书，陆言掌勺。配方全队都记得，私人物品得先交出来。';
+  nums=metric('队内米',available('F05')+others('F05'))+metric('可用米',available('F05'))+metric('已知菜',s.read===1?16:12);
+  actions=s.bookTrial?btn('回到已读样例','reset','','ghost'):btn('重置至读书前','unread','','ghost');
+ }else if(a===1){
+  label='郊区　/　采集与造物';title='河滩和排水沟的两株植物';
+  copy='换一位队员动手，看看谁认得它们，谁能把它们制成药品。';
+  nums=metric('未采',s.sites.V03+s.sites.V04)+metric('制成',s.register.reduce((n,it)=>n+it.q,0));actions=btn('重新进图','return','','ghost');
+ }else{
+  label='旧城区　/　两笔生意';title='一枚硬币，还是一颗灵魂石？';
+  copy='最后一颗强者头颅可以交给鲨狗，也能用来凑齐祭坛要收的三颗。';
+  nums=metric('完整头颅',s.heads.filter(Boolean).length)+metric('碎片',s.shards)+metric('整石',s.stones);
+  actions=btn('重遇鲨狗','return','','ghost');
+ }
+ $('hero').innerHTML=`<div><div class="kicker">${label}</div><h1>${title}</h1><p>${copy}</p></div><div class="widgets"><div class="counts">${nums}</div><div class="pair">${actions}</div></div>`;
+}
+function drawPeople(){
+ let out=bar('01','谁来动手',s.away?'一人在队':'两人在队');
+ out+=`<div class="roles">${people[s.scene].map((a,i)=>btn(`<b><span>0${i+1}</span>${a.name}</b><small>${s.away&&i===0?'已离队':a.title}</small>`,'choose',i,'',s.away&&i===0,i===s.who)).join('')}</div>`;
+ if(s.scene===0){
+  out+=`<div class="slab">${btn('转交一份米','rice','','',s.away||!own(0,'F05'))}${btn(s.away?'许闻舟归队':'许闻舟离队','away')}</div>
+  <div class="minor">${s.away?'离队者的物品不能再取用。':'转交方向　许闻舟 → 陆言'}</div>
+  <div class="line"></div><h4>供餐点的存粮</h4>`+
+  tbl(['食材','许闻舟','陆言','公用','队内'],['F05','F03','F01','F02'].map(k=>[D.names[k],s.away?'—':own(0,k),own(1,k),own(2,k),available(k)+others(k)]))+
+  `<div class="note"><strong>第一册　·　${s.bookTrial?(s.reader?s.reader+' · ':'')+fmtStates[s.read]:'读者  许闻舟'}</strong><p>${s.read===1?'本册四道料理已经共享。即使读者离开，厨师也能照做。':s.read===2?'未读懂，换人重读沿用这次结果。':'样书只有两页。首次进入末页时掷一枚硬币。'}</p>
+  ${s.bookTrial?btn((s.read?'重新翻阅':'翻开样书')+'　·　'+yours().name,'read','','inline'):btn('重置供餐并试读第一册','unread','','inline')}</div>`;
+ }else{
+  const skill=yours().gates.includes('H064');
+  out+=`<div class="line"></div><h4>已接触的采点</h4>
+    ${['V04','V03'].map((k,i)=>`<div class="pretty">${icon('leaf')}<div><b>${!s.sites[k]?D.names[k]+' · 已空':skill?D.names[k]:(i?'蓝色小花':'黄色小花')}</b><div class="minor">${i?'废弃泵站排水沟':'河滩堤坡'}</div></div>${btn(s.sites[k]?'采摘':'采尽','harvest',k,'',!s.sites[k])}</div>`).join('')}
+    <div class="minor">${skill?'已掌握植物学。采摘不再掷币。':'需要懂植物学的队员。试采不会消耗植株。'}</div>
+    <div class="line"></div><h4>公用材料</h4>`+
+    tbl(['材料','存量','材料','存量'],[['V01','V02'],['V03','V04'],['scrap','fiber']].map(([a,b])=>[D.names[a],own(2,a),D.names[b],own(2,b)]))+
+    `<div class="note">本例另设两人已学的手艺，未改角色的正式起始技能。</div>`;
+ }
+ $('actor').innerHTML=out;
+}
+const iconKind=r=>r.group.startsWith('Book')?'rice':r.group.startsWith('rx')?'bottle':r.group==='magic'?'magic':'wrench';
+function drawList(){
+ const dict=s.scene===0?D.books:groups,canSee=chapterOK(s.group),shown=canSee?recipeKeys.filter(k=>D.recipes[k].group===s.group):[];
+ const current=shown.filter(k=>plan(k,1).ok).length;
+ $('pack').innerHTML=bar('02',s.scene===0?'已知食谱':'配方目录',canSee?`能做 ${current} / ${shown.length}`:'未读懂')+
+ `<label><select id="group" aria-label="切换食谱或制作类别">${Object.entries(dict).map(([key,val])=>`<option value="${key}"${key===s.group?' selected':''}>${val}</option>`).join('')}</select></label>`+
+ `<div class="list">${shown.map(k=>{
+ const p=plan(k,1),r=p.r;
+ const small=Object.entries(r.mat).map(([key,n])=>D.names[key]+(n===1?'':' ×'+n)).join('、');
+ return btn(`${icon(iconKind(r))}<span><b>${r.title}</b><small>${small}</small></span><em>${p.able?'×'+p.max:'—'}</em>`,'pick',k,'row',false,k===s.key);
+ }).join('')||`<div class="empty">${s.read===2?'这一册只留下无用的文字。':'先读懂第一册，才会显示其中的配方。'}</div>${btn('翻阅试验样书','read')}`}</div>`+
+ `<div class="note">${canSee?'每行右侧为所选队员当前最多可做的份数。「—」表示缺少手艺。':'换到其他试配食谱，仍能制作已知料理。'}${s.scene===0?'<div class="band">'+icon('book')+'<span>可切换四册食谱。毒蘑菇不能顶替蘑菇，不明肉块不能顶替肉。</span></div>':'<div class="band">'+icon('ledger')+'<span>可切换三级药物学、机械技能与灵匠。蓝药与搜查限定品未列入。</span></div>'}
+ ${btn(s.extra?'已领取试验材料':s.scene===0?'试验补料　蘑菇、肉各 2 份':'试验补料　鸭跖草 1 份','extra','','inline',s.extra)}</div>`;
+}
+function addExtra(){
+ if(s.scene===2||s.extra)return;
+ const extra=s.scene===0?{F01:2,F10:2}:{V03:1};
+ for(const [k,n] of Object.entries(extra))s.bag[2][k]=(s.bag[2][k]||0)+n;
+ s.extra=true;
+ changed('试验补料已入公用栏。'+Object.entries(extra).map(([k,n])=>D.names[k]+' ×'+n).join('、')+'。原有采点和读书结果不变。');
+}
+function ticketTitle(k,title,sub,stamp){
+ return `<div class="focus">${icon(k)}<div><h3>${title}</h3><span class="minor">${sub}</span></div><span class="stamp">${stamp}</span></div>`;
+}
+const jump=()=>`<div class="jump">${btn('回到第一栏','jump','actor')}${btn('回到清单','jump','pack')}${btn('场景操作','jump','banner')}</div>`;
+function drawTicket(){
+ const p=plan(),r=p.r;
+ order=orderKey(p);
+ let ticket=bar('03','制作清单',yours().name);
+ if(!p.known){
+  $('inspect').innerHTML=ticket+ticketTitle('book','试读样书','模拟供餐记录 · 两页','试写')+`<p class="memo">${fmtStates[s.read]}。本册抛币 ${s.rolls} 次。</p>`+btn('翻开样书','read','','go submit')+jump();return;
+ }
+ const chosen=p.lines.map(v=>[D.names[v.id],v.take,v.personal,v.common,v.peer,v.short?`<span class="bad">缺 ${v.short}</span>`:'足']);
+ const bill=p.lines.map(l=>[l.priv?'本人'+D.names[l.id]+' ×'+l.priv:'',l.pub?'公用'+D.names[l.id]+' ×'+l.pub:''].filter(Boolean).join('、')).join('、');
+ const qtyCheck=p.ok;
+ ticket+=ticketTitle(iconKind(r),r.title,'需要'+D.skills[r.need],p.ok?'可制':p.able?'缺料':'缺技能')+
+ `<p class="memo">${r.desc}</p><div class="metal">${tbl(['每单','需用','本人','公用','队友','核对'],chosen)}</div>`+
+ `<p class="minor">只计本人和公用。队友私物需先转交。</p>`;
+ if(r.route)ticket+=`<div class="slab"><label for="route">成品</label><select id="route" aria-label="选择剂型"><option ${s.route==='口服液'?'selected':''}>口服液</option><option ${s.route==='注射液'?'selected':''}>注射液</option></select><span class="minor">仅交付所选一种</span></div>`;
+ ticket+=`<div class="amount"><label>份数　上限 ${p.max}</label>${btn('−','less','','',s.n<=1)}<b>${s.n}</b>${btn('＋','more','','',s.n>=p.max)}${btn('最多','max','','',s.n>=p.max)}</div>
+ <div class="line"></div>
+ <div class="summary"><strong>${p.ok?'本单扣除':'暂不能做'}</strong><p class="${p.ok?'minor':'bad'}">${p.ok?bill:p.reason}</p></div>
+ <div class="summary"><strong>交付　${r.paper?yours().name+'的背包':'公用栏'}</strong><p class="minor">${r.route?s.route+' · ':''}${r.paper?'逐件登记，不自动装备':'直接入包，不自动使用'}</p></div>
+ ${btn(p.ok?'制作 '+s.n+' 份':'未满足制作条件','make',s.version,'go submit',!qtyCheck)}${jump()}`;
+ $('inspect').innerHTML=ticket;
+}
+function drawTrade(){
+ const e=exchange(),k=s.key,r=pay[k];
+ $('actor').innerHTML=bar('01','随身实物','已选 '+s.selected.length+' / '+e.need)+
+  `<div class="minor">逐颗指定要交出的头颅。开局三颗都完整、含魂，每颗只有一份。</div><div class="line"></div><div class="list">`+
+  headNames.map((x,i)=>btn(`${icon('mask')}<span><b>${x}</b><small>${!s.heads[i]?'已交出':i===2?'鲨狗、祭坛均接收':'仅限祭坛'}</small></span><em>${!s.heads[i]?'—':s.selected.includes(i)?'已选':e.eligible(i)?'选取':'—'}</em>`,'head',i,'row',!e.eligible(i),s.selected.includes(i))).join('')+
+  `</div><div class="line"></div><h4>灵魂石碎片</h4><div class="pretty">${icon('piece')}<div>公用　× ${s.shards}</div><span class="minor">集齐四枚可兑换</span></div>
+   <div class="note">选择另一个去处会清空临时勾选。已经交出的物品不能再选。</div>`;
+ $('pack').innerHTML=bar('02','交换清单','两处 · 三项')+`<div class="list">`+
+ Object.entries(pay).map(([id,item])=>btn(`${icon(id)}<span><b>${item.title}</b><small>${item.site}　·　${item.cost}</small></span><em>${id==='coin'?(s.coin?'余 1':'售罄'):'×1'}</em>`,'pick',id,'row',false,id===k)).join('')+
+ `</div><div class="note"><strong>鲨狗的存货</strong>　试验只取最后一枚幸运硬币，价格暂按一颗合格头颅。重逢不补货。</div>
+ <div class="note"><strong>新神祭坛</strong>　原有三枚碎片。再换一枚就能凑出完整灵魂石。未用的碎片也能留给长桌。</div>`;
+ const lines=k==='stone'?[['灵魂石碎片','×4']]:s.selected.map(i=>[headNames[i],'×1']);
+ const after=k==='coin'?'合格的强者头颅用尽，普通头颅还差一颗才够祭坛交换。':k==='piece'?'交出三颗，包括唯一的强者头颅。可继续换整石，将失去当前这次换硬币的机会。':'用去四枚碎片，也就用去四次在长桌上重洗或换段的费用。';
+ $('inspect').innerHTML=bar('03','兑换凭据',r.site)+ticketTitle(k,r.title,'取得一份',preview?'核对':e.ok?'可换':'待核')+
+ `<p class="memo">${r.desc}</p><div class="metal">${tbl(['即将交出','数量'],lines.length?lines:[['尚未选择','—']])}</div>
+ <p class="${e.ok?'minor':'bad'}">${e.error||'核对通过，材料足够。'}</p>
+ <div class="line"></div><div class="summary"><strong>${preview?'请确认本次取舍':'本单影响'}</strong><p class="minor">${e.ok?after:'预览、取消或改选都不消耗实物。'}</p></div>`+
+ (preview?`<div class="moves">${btn('取消','cancel')}${btn('确认交付','pay',s.version,'go')}</div>`:btn('核对交付','check','','go submit',!e.ok))+jump();
+}
+function render(){
+ document.querySelectorAll('nav [data-cmd=scene]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.i)===s.scene)));
+ hero();
+ if(s.scene===2)drawTrade();else{drawPeople();drawList();drawTicket()}
+ $('stash').innerHTML=`<h4>所得物品</h4>`+(s.scene===2?`<span class="out">公用　灵魂石碎片 <b>×${s.shards}</b></span>`:'')+s.register.map(it=>`<span class="out">${it.to}　${it.label}${it.unit?' #'+String(it.unit).padStart(2,'0'):''} <b>×${it.q}</b></span>`).join('')+(!s.register.length&&s.scene!==2?'<span class="minor">尚未制作。成品会按去向列在这里。</span>':'');
+ $('nlog').textContent=s.log.length;
+ $('lines').innerHTML=s.log.map((l,j)=>`<li><span>${String(s.log.length-j).padStart(2,'0')}</span>${l}</li>`).join('');
+}
+const toArea=id=>$(id)?.scrollIntoView({block:'start'});
+function act(k,i){
+ switch(k){
+ case 'scene':case 'reset':case 'unread':
+  $('history').open=false;$('guide').open=false;
+  setScene(k==='scene'?+i:s.scene,k==='unread');return;
+ case 'choose':return switchActor(+i);
+ case 'rice':return giveRice();
+ case 'extra':return addExtra();
+ case 'away':
+  s.away=!s.away;if(s.away)s.who=1;
+  return changed(s.away?'许闻舟带着个人物品离队。全队已经掌握的配方仍保留。':'许闻舟归队，个人物品随他回来。');
+ case 'read':return readOpen();
+ case 'turn':return turn();
+ case 'previous':s.page=1;return book(false);
+ case 'closeBook':$('book').close();return;
+ case 'jump':return toArea(i);
+ case 'return':
+   preview=null;s.selected=[];s.version=++serial;
+   if(s.scene===2)s.key='coin';
+   announce(s.scene===2?'重遇同一位鲨狗。硬币库存仍为 '+s.coin+' 枚。':'再次进入同一张地图，已采完的植物不再长出。',false,true);render();return;
+ case 'harvest':return harvest(i);
+ case 'pick':
+   focusItem(i);
+   if(s.scene===2){announce(i==='stone'?'用公用栏的四枚碎片兑换。':'请指定本次交付的头颅。');render();if(innerWidth<=1050)toArea(i==='stone'?'inspect':'actor');return}
+   announce('已选「'+D.recipes[i].title+'」，尚未扣材料。');render();if(innerWidth<=1050)toArea('inspect');return;
+ case 'less':s.version=++serial;s.n=Math.max(1,s.n-1);return drawTicket();
+ case 'more':s.version=++serial;s.n=Math.max(1,Math.min(plan().max,s.n+1));return drawTicket();
+ case 'max':s.version=++serial;s.n=Math.max(1,plan().max);return drawTicket();
+ case 'make':return make(+i);
+ case 'head': {
+  const x=+i,e=exchange();if(!e.eligible(x))return;
+  s.version=++serial;
+  preview=null;
+  if(s.selected.includes(x))s.selected=s.selected.filter(h=>h!==x);
+  else if(s.selected.length<e.need)s.selected.push(x);
+  else return;
+  announce('已选 '+s.selected.length+' / '+e.need+' 颗。尚未交付。');render();
+  if(exchange().ok&&innerWidth<=1050)toArea('inspect');return;
+ }
+ case 'check':return trade(false);
+ case 'cancel':s.version=++serial;preview=null;announce('已取消交付，实物与库存不变。');render();return;
+ case 'pay':if(+i===s.version)return trade(true);return;
+ }
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-cmd]');
+ if(!b||b.disabled)return;
+ const {cmd,i}=b.dataset;
+ act(cmd,i);
+ if(ev.detail===0&&!$('book').open&&cmd!=='jump'){
+  const next=Array.from(document.querySelectorAll('[data-cmd]')).find(x=>x.dataset.cmd===cmd&&x.dataset.i===i&&!x.disabled);
+  next?.focus({preventScroll:true});
+ }
+});
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.id==='group'){
+  s.group=el.value;focusItem(recipeKeys.find(id=>D.recipes[id].group===s.group));
+  announce('查看'+(D.books[s.group]||groups[s.group])+'。');render();$('group').focus({preventScroll:true});
+ }
+ if(el.id==='route'){s.version=++serial;s.route=el.value;drawTicket();$('route').focus({preventScroll:true})}
+});
+setScene();
+
+
+</script>
+</body></html>

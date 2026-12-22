@@ -1,0 +1,181 @@
+{
+  "version": "K1",
+  "status": "技能修正规则。null 表示作者尚未指定，不能当作 0 或默认允许。",
+  "inspiration": {
+    "concept": "技能持有额度。成长提高可用总额，已掌握的技能持续占用。",
+    "initialHardMax": 15,
+    "growthCap": null,
+    "initialRangeTypical": [
+      2,
+      7
+    ],
+    "specialty": [
+      11,
+      12
+    ],
+    "carryAcrossRuns": null
+  },
+  "newGodSkill": {
+    "costs": [
+      3,
+      4
+    ],
+    "ref": "R17"
+  },
+  "miracle": {
+    "ref": "R18",
+    "bypassesAllAcquisitionAndLearningRestrictions": true,
+    "cannotRequest": "神之书"
+  },
+  "learn": {
+    "scope": "常规技能的常规学习。新神级费用见 R17，祈祷见 R18。",
+    "costs": [
+      1,
+      2
+    ],
+    "repeatCosts": true,
+    "cost2CalendarGate": false,
+    "inRunUnlockDuringSleepOnly": true,
+    "cost2Pacing": "首日通常因起始技能占用和未学前置的总费用而难以点亮。已有前置不重复计费，余额足够时允许首日学习。",
+    "allPrerequisites": true,
+    "oncePerCharacterPerRun": true,
+    "removable": false,
+    "startingSkillsCount": true,
+    "newCostOverridesAllEarlierCosts": true
+  },
+  "soul": {
+    "corpseRequired": true,
+    "minimumMonsterRank": "elite",
+    "spell": "黑魔法·吸附灵魂",
+    "containerRequired": true,
+    "result": "灵性凝结物",
+    "use": [
+      "吞服",
+      "注射"
+    ],
+    "gainByMethod": {
+      "吞服": null,
+      "注射": null
+    },
+    "carrierConsumed": null,
+    "yield": null,
+    "legacyLinkCandidate": "H067",
+    "note": "吸附获得灵性凝结物，使用后才从四灵中选择一项永久提升。每尸用途互斥见 R33。"
+  },
+  "draw": {
+    "skill": "H078",
+    "requiredSkills": [
+      "H055",
+      "H078"
+    ],
+    "knowSameGod": true,
+    "knowledgeSourcesExamples": [
+      "X 神之书",
+      "文献"
+    ],
+    "item": "粉笔",
+    "rareDesignatedSite": true,
+    "eraseOrOverwrite": false,
+    "recipientCount": 1,
+    "permanentLock": true,
+    "onSuccess": [
+      "取悦对应神明",
+      "解锁对应技能系",
+      "单人领受祭坛效果"
+    ],
+    "ref": "R08"
+  },
+  "rite": {
+    "favourCounter": [
+      "runId",
+      "godId"
+    ],
+    "threshold": 3,
+    "differentGodsPool": false,
+    "contributionsByActor": null,
+    "ref": "R09"
+  },
+  "tattoo": {
+    "requiredSkills": [
+      "H055",
+      "H078"
+    ],
+    "knowSameGod": true,
+    "item": "刀器",
+    "permission": "全队可受刺青",
+    "automatic": false,
+    "site": "脸上",
+    "reversible": false,
+    "scopeAcrossGodsAndRuns": null,
+    "effects": "core/altars.jsonl",
+    "ref": "R10"
+  },
+  "board": {
+    "singleCatalogue": true,
+    "separatePlayerVisibility": true,
+    "separateLearnability": true,
+    "reuseById": true,
+    "enemyUseGrantsPlayerSkill": false,
+    "ordinaryCombo": "只存步骤与条件，不复制普通动作。若组合可单独掌握，再建立技能条目。",
+    "monsterUnlockRestrictions": null
+  },
+  "legacyBefore05": {
+    "draw": {
+      "skill": "H078",
+      "readBookOfSameGod": true,
+      "knowSameGod": true,
+      "rareDesignatedSite": true,
+      "eraseOrOverwrite": false,
+      "failedAttemptOccupiesSite": null
+    },
+    "rite": {
+      "onSuccess": "取悦祭坛对应邪神",
+      "inspirationFirstOnly": [
+        "runId",
+        "siteId"
+      ],
+      "gain": null,
+      "favourCounter": [
+        "runId",
+        "actorId",
+        "godId"
+      ],
+      "threshold": 3,
+      "differentGodsPool": false,
+      "repeatSameSiteCountsForFavour": null,
+      "sharedPartyAttribution": null
+    },
+    "tattoo": {
+      "requires": "该邪神眷属",
+      "automaticOnAffiliation": false,
+      "oneTime": true,
+      "scopeAcrossGodsAndRuns": null,
+      "changesPortrait": true,
+      "gain": null
+    },
+    "说明": "保留旧版供比对。个人眷属归属与首次取悦、刺青的额外灵感成长能否叠加到新版，尚未明确。"
+  },
+  "newGodAltar": {
+    "unique": true,
+    "exchange": "R37",
+    "hostility": "R38"
+  },
+  "permanentGrowth": {
+    "rule": "R46",
+    "consumables": [
+      "灵魂石",
+      "灵性凝结物"
+    ],
+    "choices": [
+      "灵感",
+      "灵视",
+      "灵性",
+      "灵力"
+    ],
+    "choose": 1,
+    "draft": "Tune-01",
+    "aliases": {
+      "魔法石": "灵魂石"
+    }
+  }
+}

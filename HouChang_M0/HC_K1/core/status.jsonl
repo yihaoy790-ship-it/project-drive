@@ -1,0 +1,13 @@
+{"id":"D01","name":"眩晕","R1":"攻击伤害降低25%"}
+{"id":"D02","name":"恶心","R1":"药物和治疗型效果降低30%，食物待定"}
+{"id":"D03","name":"流血","R1":"每回合损失3生命"}
+{"id":"D04","name":"目盲","R1":"落空率加20个百分点"}
+{"id":"D05","name":"感染","R1":"承伤增加15%"}
+{"id":"D06","name":"胃痛","R1":"施法多耗1灵性"}
+{"id":"D07","name":"乏力","R1":"实体攻击伤害降低25%"}
+{"id":"D08","name":"痉挛","mechanics":null,"note":"新增异常。持续、数值与其他治疗途径待定。"}
+{"id":"D09","name":"惊惧","mechanics":null,"note":"新增异常。持续、数值与其他治疗途径待定。"}
+{"id":"D10","name":"内脏损伤","mechanics":null,"note":"新增异常。持续、数值与其他治疗途径待定。"}
+{"id":"D11","name":"治疗抑制","mechanics":"受到的治疗量减少90%","source":"谛听","durationDraft":2}
+{"id":"D12","name":"罪恶感","mechanics":null,"source":"谛听","durationDraft":null}
+{"id":"D13","name":"脑损伤","mechanics":null,"source":"谛听","durationDraft":null}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>候场 · 整数格制图室</title>
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<header>
+ <a href="../index.html" class="brand" title="返回首页"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="12" stroke-dasharray="1 2"/><path d="M0 20h12m16 0h12M20 0v8m0 24v8M13 25l7-17 7 17-7-5zM20 8v12m-3 7h6"/></svg>候场</a>
+ <span class="subtitle">整数格制图室</span>
+ <nav>
+  <button type="button" id="load" class="bare"><span data-icon="upload"></span>导入</button>
+  <button type="button" id="save"><span data-icon="save"></span>导出<span class="wide"> JSON</span></button>
+  <button type="button" id="play" class="primary"><span data-icon="play"></span>试玩</button>
+ </nav>
+ <input id="file" type="file" accept=".json,application/json" hidden>
+</header>
+<main>
+ <section class="work">
+  <div class="worktop">
+   <label class="choose"><span data-icon="layers"></span><select id="maps" aria-label="当前整图"></select></label>
+   <button id="add" aria-label="新建整图" title="新建整图"><span data-icon="plus"></span></button>
+   <span class="grow"></span>
+   <button id="undo" aria-label="撤销" title="撤销 Ctrl+Z"><span data-icon="undo"></span></button>
+   <button id="redo" aria-label="重做" title="重做 Ctrl+Y"><span data-icon="redo"></span></button>
+  </div>
+  <div id="view">
+   <div id="sheet"><canvas id="grid" tabindex="0" aria-label="绘图格。可用方向键移动光标，空格作画，Delete 删除对象。"></canvas></div>
+  </div>
+  <div class="workfoot">
+   <output id="xy">X —　Y —</output><span id="size"></span>
+   <span class="grow"></span>
+   <button id="pan" aria-label="拖动画布" title="拖动画布" aria-pressed="false"><span data-icon="pan"></span></button>
+   <button id="minus" aria-label="缩小">−</button><button id="fit" title="适应窗口">适应</button><button id="plus" aria-label="放大">＋</button>
+  </div>
+ </section>
+ <aside class="palette">
+  <h2>绘图工具</h2>
+  <div id="tools"></div>
+  <p id="tip"></p>
+  <button id="help" class="bare"><span data-icon="help"></span>操作说明</button>
+ </aside>
+ <aside class="inspector">
+  <div class="tabs">
+   <button id="props" aria-pressed="true">属性</button>
+   <button id="sonar" aria-pressed="false"><span data-icon="sound"></span>声路</button>
+  </div>
+  <div id="inspect"></div>
+ </aside>
+</main>
+<footer>
+ <button id="check" title="检查整个地图文件"><span data-icon="check"></span><span>校验整包</span></button>
+ <output id="status" role="status">等待地图载入</output>
+ <button id="mobileHelp" aria-label="操作说明"><span data-icon="help"></span></button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="modalhead"><h2 id="dialogTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<noscript>请启用浏览器 JavaScript，再打开编辑器。</noscript>
+<script src="../assets/catalog.js"></script>
+<script src="../game/engine.js"></script>
+<script src="../game/sample.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{"id":"Recipes#1","name":"Items#8 布料碎片","materials":[["Armors#7 高领衬衫",1]],"books":["Items#136 解剖学"]}
+{"id":"Recipes#2","name":"Items#10 浑浊小瓶","materials":[["Items#33 黄色小瓶",1],["Items#12 油",1]],"books":["Items#13 炼金术 卷.2"]}
+{"id":"Recipes#3","name":"Items#14 肉馅饼","materials":[["Items#15 蛋",1],["Items#16 肉干",1],["Items#17 小麦粉",1]],"books":["Items#3 15世纪的食谱 卷.1","Items#362 神明宣言"]}
+{"id":"Recipes#4","name":"Items#19 肮脏的厕纸","materials":[["Armors#7 高领衬衫",1]],"books":[]}
+{"id":"Recipes#5","name":"Items#28 蓝色小瓶","materials":[["Items#95 蓝色药草",2]],"books":["Items#133 炼金术 卷.1"]}
+{"id":"Recipes#6","name":"Items#33 黄色小瓶","materials":[["Items#219 黄金鸡油菌",2]],"books":["Items#13 炼金术 卷.2"]}
+{"id":"Recipes#7","name":"Items#41 蔬菜馅饼","materials":[["Items#43 大头菜",1],["Items#42 胡萝卜",1],["Items#17 小麦粉",1]],"books":["Items#3 15世纪的食谱 卷.1","Items#362 神明宣言"]}
+{"id":"Recipes#8","name":"Items#52 白色小瓶","materials":[["Items#28 蓝色小瓶",1],["Items#218 毒蝇伞",1]],"books":["Items#13 炼金术 卷.2"]}
+{"id":"Recipes#9","name":"Items#53 紫色小瓶","materials":[["Items#28 蓝色小瓶",1],["Items#54 红色小瓶",1]],"books":[]}
+{"id":"Recipes#10","name":"Items#61 绿色小瓶","materials":[["Items#28 蓝色小瓶",1],["Items#33 黄色小瓶",1]],"books":[]}
+{"id":"Recipes#11","name":"Items#62 培根加鸡蛋","materials":[["Items#16 肉干",1],["Items#15 蛋",1]],"books":[]}
+{"id":"Recipes#12","name":"Items#63 炖肉","materials":[["Items#16 肉干",1],["Items#64 番茄",1],["Items#65 红辣椒",1]],"books":["Items#243 15世纪的食谱 卷.2"]}
+{"id":"Recipes#13","name":"Items#67 淡蓝色小瓶","materials":[["Items#28 蓝色小瓶",2]],"books":["Items#89 炼金术 卷.3"]}
+{"id":"Recipes#14","name":"Items#70 蓝莓派","materials":[["Items#69 蓝莓",1],["Items#17 小麦粉",1]],"books":[]}
+{"id":"Recipes#15","name":"Items#76 捕熊陷阱","materials":[["Items#223 螺栓",2],["Items#225 金属零件",3],["Items#246 压力板",1]],"books":["Items#249 陷阱原理图"]}
+{"id":"Recipes#16","name":"Items#79 炸药瓶","materials":[["Items#11 黑色小瓶",1],["Items#71 硝化甘油粉",1]],"books":[]}
+{"id":"Recipes#17","name":"Items#90 棕色小瓶","materials":[["Items#58 兴奋丸",1],["Items#67 淡蓝色小瓶",1]],"books":["Items#89 炼金术 卷.3"]}
+{"id":"Recipes#18","name":"Items#104 诱饵地雷","materials":[["Items#223 螺栓",2],["Items#225 金属零件",1],["Items#246 压力板",1],["Items#247 火药",1]],"books":["Items#249 陷阱原理图"]}
+{"id":"Recipes#19","name":"Items#116 灵魂石","materials":[["Items#118 灵魂石碎片",3]],"books":["Items#118 灵魂石碎片"]}
+{"id":"Recipes#20","name":"Items#134 药草混合物","materials":[["Items#95 蓝色药草",1],["Items#132 红色药草",1]],"books":["Items#133 炼金术 卷.1"]}
+{"id":"Recipes#21","name":"Items#135 药草混合物","materials":[["Items#94 绿色药草",1],["Items#132 红色药草",1]],"books":["Items#133 炼金术 卷.1"]}
+{"id":"Recipes#22","name":"Items#168 蘑菇煲","materials":[["Items#217 香菇",3]],"books":["Items#243 15世纪的食谱 卷.2"]}
+{"id":"Recipes#23","name":"Items#333 浓缩的蓝色药草","materials":[["Items#95 蓝色药草",2],["Items#132 红色药草",1]],"books":["Items#331 植物学原理图"]}
+{"id":"Recipes#24","name":"Items#334 浓缩的绿色草药","materials":[["Items#94 绿色药草",2],["Items#132 红色药草",1]],"books":["Items#331 植物学原理图"]}
+{"id":"Recipes#25","name":"Items#335 浓缩的薰衣草","materials":[["Items#96 薰衣草",2],["Items#132 红色药草",1]],"books":["Items#331 植物学原理图"]}
+{"id":"Recipes#26","name":"Items#338 浓缩的荨麻","materials":[["Items#281 荨麻",2],["Items#132 红色药草",1]],"books":["Items#332 毒理学原理图"]}
+{"id":"Recipes#27","name":"Items#339 浓缩的毒芹","materials":[["Items#280 毒芹",2],["Items#132 红色药草",1]],"books":["Items#332 毒理学原理图"]}
+{"id":"Recipes#28","name":"Items#346 肉馅饼+","materials":[["Items#15 蛋",1],["Items#16 肉干",1],["Items#17 小麦粉",1]],"books":["Items#356 15世纪的食谱 卷.2"]}
+{"id":"Recipes#29","name":"Items#347 蔬菜馅饼+","materials":[["Items#43 大头菜",1],["Items#42 胡萝卜",1],["Items#17 小麦粉",1]],"books":["Items#356 15世纪的食谱 卷.2"]}
+{"id":"Recipes#30","name":"Items#348 蘑菇煲+","materials":[["Items#217 香菇",3]],"books":["Items#357 15世纪的食谱 卷.1"]}
+{"id":"Recipes#31","name":"Items#349 炖肉+","materials":[["Items#16 肉干",1],["Items#64 番茄",1],["Items#65 红辣椒",1]],"books":["Items#357 15世纪的食谱 卷.1"]}
+{"id":"Recipes#32","name":"Items#352 管状炸弹","materials":[["Items#223 螺栓",2],["Items#225 金属零件",2],["Items#247 火药",4]],"books":["Items#250 爆炸物原理图"]}
+{"id":"Recipes#33","name":"Items#370 药草混合物","materials":[["Items#369 深蓝色草根",1],["Items#132 红色药草",1]],"books":["Items#331 植物学原理图"]}
+{"id":"Recipes#34","name":"Items#371 药草混合物","materials":[["Items#369 深蓝色草根",1],["Items#95 蓝色药草",1]],"books":["Items#331 植物学原理图"]}
+{"id":"Recipes#35","name":"Weapons#16 睡魔之吻","materials":[["Items#224 胶带",2],["Items#223 螺栓",1],["Weapons#2 军官指挥佩剑",1],["Items#57 海洛因",1]],"books":["Items#248 武器原理图"]}
+{"id":"Recipes#36","name":"Weapons#17 死神之耙","materials":[["Items#224 胶带",2],["Items#223 螺栓",3],["Weapons#8 镰刀",4],["Items#240 扫帚",1]],"books":["Items#248 武器原理图"]}
+{"id":"Recipes#37","name":"Weapons#18 提式连枷","materials":[["Items#224 胶带",1],["Items#240 扫帚",1],["Items#172 装饰用灯笼",1]],"books":["Items#248 武器原理图"]}
+{"id":"Recipes#38","name":"Weapons#19 绞肉机","materials":[["Items#337 台式磨床",1],["Items#224 胶带",1],["Items#169 锯片",1],["Items#225 金属零件",1]],"books":["Items#248 武器原理图"]}
+{"id":"Recipes#39","name":"Armors#32 ///松果猪","materials":[["Items#26 士兵的日记1",1],["Items#27 棍子",1]],"books":["Items#170 松果猪说明书"]}
+{"id":"Recipes#40","name":"Armors#44 沟纹铠甲","materials":[["Armors#41 沟纹臂甲",1],["Armors#42 沟纹胸甲",1],["Armors#43 沟纹腰甲",1]],"books":["Armors#41 沟纹臂甲","Armors#42 沟纹胸甲","Armors#43 沟纹腰甲"]}
+{"id":"Recipes#41","name":"Armors#93 简易临时用全甲","materials":[["Armors#91 简易临时用铠甲",1],["Items#225 金属零件",2],["Items#224 胶带",1]],"books":["Armors#91 简易临时用铠甲"]}
+{"id":"Recipes#42","name":"Armors#102 蓝夜蛾项链","materials":[["Armors#100 独翼项链",1],["Armors#101 独翼项链",1]],"books":["Armors#100 独翼项链","Armors#101 独翼项链"]}

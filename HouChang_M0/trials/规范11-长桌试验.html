@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>候场 ｜ 规范 11 · 技能学习与梦境成长</title>
+<style>
+:root{--ink:#080d0f;--panel:#101819;--edge:#31403e;--light:#eee9d9;--muted:#aebab6;--mint:#98cec1;--dust:#dcc396;--gold:#efce92;--russet:#de9986;--book:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--light);background:radial-gradient(ellipse at 46% 15%,#18242380,transparent 56%),var(--ink);font:15px/1.62 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+main{width:min(1100px,94%);margin:auto;padding:18px 0}
+header,footer,.brand,nav,.bar,.flex,.pair{display:flex;align-items:center;gap:10px}header,footer,.bar,.pair{justify-content:space-between}header{margin-bottom:16px}nav{gap:7px}button,select,summary{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{border:1px solid #42504e;color:#e3e8e3;background:#12201fe0;border-radius:3px;padding:9px 15px;font-size:14px;line-height:1.5;transition:background .15s,border-color .15s;min-height:42px}
+button:disabled{cursor:default;opacity:.46}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(hover:hover){button:enabled:hover,select:hover{border-color:var(--mint);background-color:#1c302e}.primary:enabled:hover{background-color:#fae3b7;border-color:#fae3b7}}
+.primary{background:#e5c691;color:#261e10;border-color:#d5b780;font-weight:650}
+h1,h2,h3,b{font-family:var(--book);margin:0}h1{font-size:clamp(32px,4vw,46px);letter-spacing:.12em;line-height:1.8;color:#fff4d8}h2{font-size:23px;line-height:1.42;letter-spacing:.045em}h3{font-size:18px}
+p{margin:0}small,.soft{font-size:13px;color:var(--muted)}
+.brand{font-family:var(--book)}.brand svg{width:33px;height:33px;color:var(--gold)}.brand b{font-size:21px;letter-spacing:.2em}.brand span{border-left:1px solid var(--edge);padding-left:15px;color:var(--muted);font-size:14px;letter-spacing:.04em}
+nav>*{font-size:13px;min-height:37px;padding:7px 12px}
+.hero{position:relative;isolation:isolate;height:clamp(200px,22vw,246px);background:linear-gradient(90deg,#11110f,#080908 35% 65%,#11110f);border-block:1px solid #67563d;display:flex;align-items:center;justify-content:space-between;padding:0 4.5%;overflow:hidden}
+.hero img{z-index:-1;position:absolute;top:-3%;left:50%;transform:translateX(-50%);height:111%;width:auto;mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15% 85%,transparent)}
+.title,.meter{text-shadow:0 2px 9px #000,0 1px 4px #000}#period,.kicker{color:var(--gold);font-size:13px;letter-spacing:.12em}#stage{color:#c6c1b3;font-size:14px;letter-spacing:.08em}.meter{color:#d3cabb;min-width:176px;font-size:14px}.num{font:24px var(--mono);color:var(--gold)}.gauge{display:flex;gap:5px;margin:10px 0 15px}.gauge i{background:#352f25;border:1px solid #625441;height:6px;flex:1;transform:skew(-25deg)}.gauge i.on{background:#f0c887;border-color:#fff0cb;box-shadow:0 0 10px #ffc15755}.right{text-align:right}.mint{color:var(--mint)}.gold{color:var(--gold)}.red{color:var(--russet)}
+#desk{background:linear-gradient(120deg,#152221,#10191b 55%,#111a1c);border:1px solid var(--edge);border-top:none}
+.split{display:grid;grid-template-columns:1.95fr 1fr}
+.left,.rightcol,.focus{padding:24px clamp(18px,2.3vw,32px)}.left{display:flex;flex-direction:column;justify-content:space-between;gap:17px}
+.rightcol{border-left:1px solid var(--edge);background:#070e104d;display:flex;flex-direction:column;gap:11px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(7px,1vw,12px);align-items:stretch;padding-top:5px}
+.card,.hole{min-width:0;position:relative;aspect-ratio:.65;border:1px dashed #3c4c49;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.card{color:var(--tone);position:relative;flex-direction:column;gap:5%;padding:0;border:2px solid #cac6b8;background:radial-gradient(ellipse at 50% 50%,#1a2221,#090c0e 75%);box-shadow:0 9px 12px #02050655;min-height:141px}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid #ded6ba60;pointer-events:none}
+.card[aria-pressed=true]{border-color:#ffefbc;background:radial-gradient(ellipse at 50% 50%,#343024,#0e0f0d 80%);box-shadow:0 0 0 2px #a47c41,0 0 24px #ffd87e24;transform:translateY(-5px)}
+.card[aria-pressed=true]::before{border-color:#eacf8fbb}.card svg{width:69%;flex-shrink:1;margin-top:9%}.card b{font-size:clamp(13px,1.41vw,16px);letter-spacing:.02em;font-weight:600;line-height:1.45;color:#faf2df;z-index:1}
+.cost{position:absolute;top:5.4%;left:11%;display:flex;gap:5px;align-items:center;font:16px var(--mono);color:#ebdfbd}.cost::before{content:'';width:6px;height:6px;transform:rotate(45deg);border:1px solid currentColor}
+.hole{background:#060a0c48;color:#627270;font-size:13px;writing-mode:vertical-rl;letter-spacing:.3em;width:100%}.side-note{font-size:13px;color:#c4c7be}.side-note strong{color:var(--gold);font-weight:500}
+.actions{display:flex;gap:8px;border-top:1px solid var(--edge);padding-top:16px}.actions button{flex:1;padding:9px 5px}.actions .stop{color:#eacc9a;margin-left:auto;border-color:#6c6048}
+.stat{line-height:1.55;color:#e2e2da;font-size:14px}.pre{color:var(--muted);font-size:13px}.label{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mint)}.label:after{content:'';flex:1;height:1px;background:var(--edge)}
+.choosers{display:grid;gap:6px}.choose{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 12px;min-height:46px}.choose span:first-child{font-weight:600;white-space:nowrap}.choose span:last-child{font-size:13px;text-align:right}.choose:disabled{opacity:.72;background:#0e1416;color:#b1bbb8;border-color:#2c3836}.choose[aria-pressed=true]{background:#1b3230;border-color:#79b1a5;color:#c2e8d9}.choose[aria-pressed=true] span:first-child:before{content:'✓ ';font-family:system-ui}
+#take{margin-top:auto;width:100%;min-height:46px;font-size:15px}
+#report{font-size:14px;line-height:1.65;padding:13px 18px;border-left:2px solid #9d875d;background:#26221999;color:#f0d8ad}#report:empty{display:none}
+#ledger{margin:20px 0}.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin-top:10px}.who{border-block:1px solid var(--edge);padding:13px 4px;min-width:0}.who p{font-size:14px;color:#b8c7c2;line-height:1.85;margin-top:6px}.who .mint{display:inline-block}.who b{font-size:17px}
+.focus{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;min-height:230px}.prose p{max-width:38em;margin:10px 0;color:#ccd3cc;line-height:1.85}.prose h2{font-size:25px;color:#f3deb3;margin:8px 0}.focus .flex{flex-wrap:wrap;margin-top:16px}.answers,.list{display:grid;gap:9px}.answer{text-align:left;display:flex;align-items:center;gap:13px;padding:10px 14px}.answer svg{width:38px;height:38px;color:var(--gold)}.answer b{font-size:17px;margin-right:auto;white-space:nowrap}.answer small{text-align:right}.list>div{border-bottom:1px solid var(--edge);padding:10px 0}.list p{color:var(--mint);font-size:15px;margin-top:4px}
+.notes{font-size:14px;color:var(--muted);margin:15px 0}.notes summary{padding:8px 0}.notes p{line-height:1.9;font-size:14px;margin:10px 0;max-width:70em}footer{padding:15px 0 6px;border-top:1px solid var(--edge);color:#91a09e;font-size:12px}
+dialog{width:min(90vw,400px);background:#152022;border:1px solid #7c7259;box-shadow:0 25px 70px #0008;color:var(--light);padding:24px}dialog::backdrop{background:#030604be}dialog p{margin:14px 0 22px;color:#d3ddd7;line-height:1.8}dialog button{flex:1}
+@media(max-width:925px){.brand span{font-size:12px}.split{grid-template-columns:1.72fr 1fr}.left,.rightcol,.focus{padding:18px 15px}.rightcol{gap:9px}.choose{padding:8px;font-size:13px}.card b{font-size:13px}.card{min-height:136px;aspect-ratio:auto}.cards{gap:8px}.hole{aspect-ratio:auto;min-height:136px}.hero{padding:0 3%}.meter{min-width:150px}.answer{padding:10px}.flex{gap:7px}}
+@media(max-width:780px){
+main{padding:9px 0}header{flex-wrap:wrap;margin-bottom:9px;gap:7px}.brand svg{width:25px;height:25px}.brand b{font-size:18px}.brand span{padding-left:10px}.brand{gap:8px}nav{width:100%;gap:6px}nav>*{padding:7px 10px;min-height:38px}nav select{flex:1;min-width:0}
+.split,.focus{display:block}.focus .prose{margin-bottom:21px}.rightcol{border-left:none;border-top:1px solid var(--edge);padding:15px}.hero{height:160px}.hero img{height:102%;top:0}.title h1{font-size:26px}#period,#stage,.meter{font-size:12px;letter-spacing:.02em}.meter{min-width:124px}.gauge{margin:7px 0}.num{font-size:19px}.left{gap:11px;padding:14px}.card{aspect-ratio:.76;min-height:138px}.card b{font-size:14px}.hole{min-height:138px}.actions{padding-top:10px}.actions button{font-size:13px}.choosers{grid-template-columns:repeat(auto-fit,minmax(123px,1fr))}.choose{display:grid;align-content:start;justify-content:stretch;gap:3px;text-align:center;padding:7px 4px}.choose span:last-child{text-align:center;font-size:12px}.choose span:first-child{font-size:14px}h2{font-size:20px}.label,.pre,.side-note,small,.soft{font-size:12px}.people{gap:6px}.who{padding:10px 1px}.who+.who{border-top:none}#ledger{margin:12px 0}.rightcol .bar small{font-size:14px}.focus .prose h2{font-size:21px}.prose p{font-size:14px}.answer b{font-size:15px}footer{font-size:11px;flex-wrap:wrap;gap:3px}
+}
+@media(max-width:520px){
+main{width:95%}.hero{height:144px;padding:0 11px;background:#0b0d0c}.hero img{height:98%;top:1%;mask-image:linear-gradient(90deg,transparent 4%,#000 30% 70%,transparent 96%);-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 30% 70%,transparent 96%)}.meter{min-width:95px}.title h1{font-size:21px}.title,.meter{text-shadow:0 1px 4px #000,0 0 12px #000}#period,#stage,.meter{font-size:11px}.num{font-size:17px}.gauge i{height:5px}.left{padding:11px;gap:8px}.rightcol{gap:7px;padding:12px}.cards{gap:6px;padding:4px 0 0}.card,.hole{aspect-ratio:auto;min-height:0;height:clamp(123px,34vw,152px)}.card{padding:0;gap:2px;border-width:1.5px;justify-content:flex-start;padding-top:20px}.card:before{inset:3px}.card svg{width:58%;height:auto;margin-top:0}.cost{font-size:12px;gap:4px;top:5%;left:14%}.cost:before{width:4px;height:4px}.card b{writing-mode:vertical-rl;line-height:1;white-space:nowrap;letter-spacing:.03em;font-size:clamp(12px,3.22vw,15px)}.card[aria-pressed=true]{transform:translateY(-3px)}
+.actions{gap:6px;padding-top:9px}.actions button{font-size:13px;min-height:39px;padding:7px 3px}.stat{font-size:14px}.bar{gap:4px}.answer small{font-size:11px}#report{padding:11px;font-size:13px}.answer{gap:8px}.kicker{font-size:12px}.who p{font-size:13px}
+}
+@media(max-width:355px){.brand span{font-size:11px}.brand{gap:6px}nav>*{font-size:12px;padding:7px}.meter{min-width:83px}#stage,#period,.meter{font-size:10px}.title h1{font-size:18px}.left,.rightcol{padding:9px}.hero{height:131px;padding:0 7px}.cards{gap:5px}.card svg{width:58%}.choosers{grid-template-columns:repeat(auto-fit,minmax(117px,1fr))}.side-note{font-size:11px}.answer{padding:7px}.answer svg{width:28px}.actions button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{width:100%}
+@media(min-width:521px) and (max-width:640px){.card,.hole{aspect-ratio:auto;height:142px}.card b{font-size:13px}.card svg{width:62%}}
+@media(min-width:781px) and (max-width:900px){.card b{font-size:12px}.card svg{width:62%}}
+.split{display:block}.rightcol{display:grid;grid-template-columns:1.22fr minmax(240px,.97fr) minmax(200px,.78fr);align-items:center;gap:24px;padding:18px 26px;border:0;border-top:1px solid var(--edge)}
+.rightcol.noCards{display:flex;align-items:start}.left{padding:15px 26px 14px;gap:13px}
+.description{display:grid;gap:6px}
+.recipients,.paybox{display:grid;gap:7px}
+.paybox .soft{text-align:center;color:var(--dust)}
+.choose{min-height:40px;padding:7px 10px}.cards{grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.actions{padding:0;border:0;min-width:345px}.actions button{min-height:38px;padding:6px 5px}
+.hole,.card{height:clamp(156px,15.4vw,177px);min-height:0;aspect-ratio:auto}
+.card svg{width:66%}.card b{font-size:clamp(12px,1.34vw,15px);letter-spacing:0}.cost{font-size:14px}
+.gauge{gap:3px}
+.grant{text-align:left;display:grid;gap:4px}.grant b{font-size:17px}.grant small{line-height:1.75}.grant.granted{background:#162c29;border-color:#548677}.giftStats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:19px 0}
+.giftStats div{display:grid;padding:10px 4px;text-align:center;background:#0d1618;border-block:1px solid var(--edge)}
+.giftStats strong{font:22px var(--mono);color:var(--gold);margin-top:3px}.giftStats div:nth-child(3) strong{color:var(--mint)}
+@media(max-width:1024px){
+ .left,.rightcol{padding:16px}.cards{gap:7px}.card b{font-size:12px}.card,.hole{height:141px}.rightcol{gap:16px}
+}
+@media(min-width:781px) and (max-width:925px){
+ .card b{writing-mode:vertical-rl;white-space:nowrap;line-height:1;letter-spacing:.03em;font-size:13px}.card{padding-top:21px;justify-content:start;gap:6px}.card,.hole{height:151px}.card svg{width:61%;margin-top:0}.rightcol{grid-template-columns:1fr 1fr}.paybox{grid-column:1/-1;display:flex;justify-content:end;gap:20px;align-items:center;margin-top:-5px}#take{width:48%}
+}
+@media(max-width:780px){
+ .left{gap:10px;padding:11px}.rightcol{display:flex;align-items:stretch;gap:8px;padding:12px}
+ .cards{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:10px}
+ .card b{font-size:14px}.card,.hole{height:136px}.card svg{width:55%;max-width:64px;margin-top:7%}
+ .actions{padding:0;min-width:270px}.controls{flex-wrap:wrap;gap:7px}.actions{flex:1}
+ .paybox{display:block}.paybox .soft{display:none}.description,.recipients{gap:4px}
+}
+@media(max-width:520px){
+ .left{padding:9px 10px;gap:7px}.cards{gap:8px 6px}
+ .card b{font-size:clamp(11px,3.13vw,15px);letter-spacing:0}.card,.hole{height:clamp(114px,31.5vw,142px)}
+ .card{gap:2px;padding-top:18px}.card svg{width:53%;margin:0}.cost{font-size:12px}
+ .choose{padding:6px 3px}.rightcol{gap:6px;padding:10px 12px}.hero{height:131px}
+ .label{display:none}.gauge{gap:2px}
+ .controls{gap:6px}.actions button{min-height:38px}.side-note{font-size:12px}.giftStats small{font-size:11px}
+ .giftStats{margin:12px 0}.grant{padding:10px}.grant b{font-size:16px}
+}
+@media(max-width:355px){
+ .card b{font-size:11px}.side-note{font-size:11px}.hero{height:118px}.card,.hole{height:111px}.left{padding:9px}.rightcol{padding:9px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="17" stroke-dasharray=".8 3"/><path d="M24 0v11m0 26v11M0 24h8m32 0h8M8 24Q24 7 40 24Q24 41 8 24Z"/><path d="M24 14Q15 24 24 34Q33 24 24 14Z" fill="currentColor"/></g></svg><b>候场</b><span>规范 11　/　技能学习与梦境成长</span></div>
+<nav aria-label="试验工具">
+<select id="story" aria-label="选择试验场景">
+<option value="guided">第一晚 · 纸人连学</option><option value="draw">第一晚 · 自由发牌</option><option value="gift">清醒 · 授技与灵感</option><option value="item">首学 · 一枚凝结物</option><option value="empty">满额 · 无牌可拿</option><option value="enemy">用床 · 同图有怪</option><option value="last">第三晚 · 最后一梦</option>
+</select>
+<button id="reset" title="重置当前场景">重来</button><button id="lobby">试验大厅</button>
+</nav>
+</header>
+<section class="hero" aria-label="长桌之梦">
+<img aria-hidden="true" src="../assets/moon.png" alt="">
+<div class="title"><span id="period"></span><h1 id="title">长桌之梦</h1><span id="stage"></span></div>
+<div class="meter" id="meter"></div>
+</section>
+<section id="desk"></section>
+<div id="report" role="status" aria-live="polite"></div>
+<section id="ledger"></section>
+<details class="notes"><summary>试验说明与规则范围</summary>
+<p>此页单独演示一张长桌。预设和重来是试验工具。问话时可模拟保存，在「试验大厅」载入。仅保留本页内最近一次主动保存的问话，刷新或关闭即清空，不读写正式存档。</p>
+<p>「纸人连学」「一枚凝结物」直接从预排的首排开始。选择「自由发牌」可回答神仆并随机抽取。每次从全部合格技能按权重不放回抽至多十张，相关技能权重为四，其余为一。试验取公共生存、街区生存、神秘学绘刻和轻黑魔法共 42 项，回答归类仅作试配，无神系解锁效果。</p>
+<p>梦中体力等于参加者的灵感余额之和，不可跨人凑点。原位后继只从这位领受者刚点亮的下一层中选一项，其他旧牌不会随之重抽。重洗或换段每次消耗一枚灵魂石碎片，次数不限。重洗可重复，换段只排除当下眼前的牌。试验给主角配了 3 枚碎片。拿牌、换牌不可撤销，直至收桌都可以继续查看结果。</p>
+<p>「授技与灵感」可试算读书、奇迹和晋升成功时的新原件。试验按同一技能不重复加点处理，成功后可用床试学。默认此处满足保存条件，参与者正常存活。二重身复制说明只供规则验算。未运行整城事件、完整接战、书籍和祭坛。此页所有牌序、队伍、材料与试值均不指定正式配队和剧情。</p>
+</details>
+<footer><span>《候场》　长桌试验　/　V0.2 十二项已确认</span><span>离线单幕　·　不写入正式存档</span></footer>
+</main>
+<dialog id="prompt"><form method="dialog"><h2 id="what"></h2><p id="explain"></p><div class="flex"><button value="no" autofocus>取消</button><button class="primary" id="yes" value="yes">确认</button></div></form></dialog>
+<noscript>请用支持 JavaScript 的浏览器打开试验页。</noscript>
+<script>
+'use strict';
+const [skills,actors,keys]=[{"H000":{"name":"肩撞","pre":[],"effect":"实体攻击，纯灵体免疫。","cost":1,"branch":"身法"},"H001":{"name":"踏火十叠","pre":["H000"],"effect":"实体攻击，纯灵体免疫。 R1 对免投目标威力乘 0.72。","cost":1,"branch":"身法"},"H003":{"name":"疏导与急救","pre":[],"effect":"恢复生命。","cost":1,"branch":"应急"},"H004":{"name":"带队撤离","pre":["H003"],"effect":"恢复生命后直接撤退。","cost":1,"branch":"应急"},"H006":{"name":"无意识庇护","pre":[],"effect":"点亮后获得防御。R1 试配 +4。","cost":1,"branch":"庇护"},"H009":{"name":"致礼","pre":[],"effect":"实体攻击，纯灵体免疫。","cost":1,"branch":"白庭"},"H010":{"name":"银线连刺","pre":["H009","H055"],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"白庭"},"H011":{"name":"白庭终礼","pre":["H010"],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"白庭"},"H012":{"name":"玄甲鸣哨","pre":["H055"],"effect":"灵异攻击，命中附加基础强度 40% 的护盾。","cost":1,"branch":"玄甲"},"H015":{"name":"幸运纸符","pre":["H055"],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"符纸"},"H016":{"name":"纸人巡游","pre":["H015"],"effect":"灵异攻击，命中附加基础强度 40% 的护盾。","cost":1,"branch":"符纸"},"H018":{"name":"引符化火","pre":["H055"],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"洞华"},"H019":{"name":"五行道士·拨火诀","pre":["H018"],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"洞华"},"H020":{"name":"买路钱","pre":["H019"],"effect":"获得护盾，取较高值，离战清空。","cost":1,"branch":"洞华"},"H021":{"name":"水火变装","pre":["H055"],"effect":"灵异攻击，命中附加基础强度 40% 的护盾。","cost":1,"branch":"变装"},"H024":{"name":"落笔引雷","pre":["H055"],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"雷相"},"H027":{"name":"鬼胎护体","pre":[],"effect":"获得护盾，取较高值，离战清空。","cost":1,"branch":"鬼胎"},"H030":{"name":"鬼眼窥视","pre":[],"effect":"灵异攻击，可命中纯灵体。","cost":1,"branch":"鬼眼"},"H031":{"name":"七眼鬼域","pre":["H030"],"effect":"灵异攻击，命中附加基础强度 40% 的护盾。","cost":1,"branch":"鬼眼"},"H042":{"name":"偷窃","pre":["H043","H044"],"effect":"战斗中花一回合尝试从敌人身上随机取走一件物品。偷到的物品从该敌人的随身物品中移除。","cost":1,"icon":"mark","branch":"公共生存"},"H043":{"name":"犯罪心态","pre":[],"effect":"盗窃、器官摘取的前置。持刀具可执行割头行动。","cost":1,"icon":"glass","branch":"公共生存"},"H044":{"name":"手脚麻利","pre":["H048"],"effect":"偷窃、医疗术Ⅰ的共同前置。","cost":1,"icon":"craft","branch":"公共生存"},"H045":{"name":"步伐稳健","pre":[],"effect":"步速升至 2 米/秒，跑速为 4 米/秒。","cost":1,"icon":"boot","branch":"公共生存"},"H046":{"name":"拳击手","pre":["H045","H048"],"effect":"空手时仅普通攻击首击威力翻倍，不影响技能、持械或摇摆拳追击。","cost":1,"ban":[5,8,9],"icon":"gong","branch":"公共生存"},"H047":{"name":"专注休息","pre":[],"effect":"占用一个战斗回合，使已有的身体异常各经过 3 回合。普通休息为 2，其他行动为 1。","cost":1,"icon":"moonlit","branch":"公共生存"},"H048":{"name":"上肢健硕","pre":["H045"],"effect":"可装备双手武器。仍受本人体质限制。","cost":1,"ban":[5,8,9],"icon":"craft","branch":"公共生存"},"H049":{"name":"厨艺","pre":[],"effect":"可以制作食物。制作时仍须学会对应食谱。","cost":1,"icon":"cook","branch":"公共生存"},"H050":{"name":"卫生知识","pre":[],"effect":"允许使用携带的药品，包括急救包。","cost":1,"icon":"aid","branch":"公共生存"},"H051":{"name":"药物学Ⅰ","pre":["H050"],"effect":"开放初级药物制造。","cost":1,"icon":"bloom","branch":"公共生存"},"H052":{"name":"药物学Ⅱ","pre":["H051"],"effect":"开放中级药物制造。","cost":2,"icon":"bloom","branch":"公共生存"},"H053":{"name":"药物学Ⅲ","pre":["H052"],"effect":"开放高级药物制造。","cost":2,"icon":"bloom","branch":"公共生存"},"H054":{"name":"医疗术Ⅰ","pre":["H050","H044"],"effect":"包扎时不耗绷带。每次可解除一种指定身体异常。","cost":2,"icon":"aid","branch":"公共生存"},"H055":{"name":"神秘学亲和","pre":[],"effect":"魔法与道术的基础。首次常规学习须另交一枚灵性凝结物。","cost":1,"icon":"star","branch":"公共生存"},"H056":{"name":"机械技能Ⅰ","pre":[],"effect":"消耗材料，制造初级物理装备与道具。","cost":1,"icon":"gear","branch":"公共生存"},"H057":{"name":"机械技能Ⅱ","pre":["H056"],"effect":"消耗材料，制造中高级物理装备与道具。","cost":2,"icon":"gear","branch":"公共生存"},"H058":{"name":"灵匠Ⅰ","pre":["H055"],"effect":"消耗材料，制造初级神秘装备与道具。","cost":1,"icon":"globe","branch":"公共生存"},"H059":{"name":"灵匠Ⅱ","pre":["H055","H058"],"effect":"需亲和与灵匠Ⅰ，消耗材料制造中高级神秘装备与道具。","cost":2,"icon":"globe","branch":"公共生存"},"H060":{"name":"鬼魅脚步","pre":["H045"],"effect":"步行速度提升至 2.5 米/秒，奔跑速度提升至 5 米/秒，闪避率增加 10 个百分点。","cost":1,"icon":"boot","branch":"公共生存"},"H061":{"name":"killer","pre":["H043"],"effect":"可在街区选择其他角色并主动进入战斗。","cost":1,"icon":"shade","branch":"街区生存"},"H062":{"name":"街头手艺","pre":["H044","H056"],"effect":"撬锁和机关点火无需消耗物品，成功率不变。","cost":2,"icon":"gear","branch":"街区生存"},"H063":{"name":"摇摆拳","pre":["H046","H060"],"effect":"普攻追加一次普通攻击，独立计算命中和暴击。追击不享受拳击手。自身闪避率再加 10 个百分点。","cost":2,"ban":[5,8,9],"icon":"gong","branch":"街区生存"},"H064":{"name":"植物学","pre":[],"effect":"仅郊区可采摘植物。植物学扩大可采种类，旧试配为额外两类。","cost":1,"icon":"bloom","branch":"街区生存"},"H065":{"name":"动物学","pre":[],"effect":"对动物可选择安抚，低概率令其本回合无法行动。","cost":1,"icon":"heart","branch":"街区生存"},"H066":{"name":"动物语言","pre":["H055","H065"],"effect":"可与动物对话、交易。战斗中正确回应令对方本回合不行动。额外提高驯养成功率。","cost":2,"icon":"wing","branch":"街区生存"},"H067":{"name":"灵性提取","pre":["H055"],"effect":"旧公共26。暂作黑魔法「吸附灵魂」入口。仅精英及以上怪物的尸体，须有灵性承载道具。合并关系待定。","cost":1,"icon":"globe","branch":"街区生存"},"H068":{"name":"剥皮碎尸","pre":["H043","H044"],"effect":"消耗一具尸体，获得不明肉块与皮块。","cost":1,"icon":"glass","branch":"街区生存"},"H069":{"name":"高级手艺","pre":["H068","H054"],"effect":"处理尸体时可指定一个器官，并有机会额外获得随机器官。","cost":2,"icon":"craft","branch":"街区生存"},"H070":{"name":"可怖肠胃Ⅰ","pre":["H043"],"effect":"允许直接食用生肉，包括人肉，不触发异常。","cost":1,"icon":"heart","branch":"街区生存"},"H071":{"name":"可怖肠胃Ⅱ","pre":["H070"],"effect":"允许直接食用腐败食物，不触发异常。","cost":2,"icon":"heart","branch":"街区生存"},"H072":{"name":"枪术精准Ⅰ","pre":[],"effect":"枪械类普攻恢复到通常落空率。","cost":1,"icon":"mark","branch":"街区生存"},"H073":{"name":"枪术精准Ⅱ","pre":["H072"],"effect":"枪械类普攻落空率再减半。","cost":2,"icon":"mark","branch":"街区生存"},"H074":{"name":"驯养","pre":["H065"],"effect":"尝试让可驯动物加入队伍。动物语言为成功率加成，不是前置。","cost":2,"icon":"heart","branch":"街区生存"},"H075":{"name":"火球术","pre":["H055"],"effect":"单发火球。","cost":1,"icon":"fire","branch":"街区生存"},"H076":{"name":"焚烧","pre":["H055"],"effect":"点燃敌方场地，连续 3 回合结束前结算火焰伤害，重复施放刷新持续时间。","cost":2,"icon":"fire","branch":"街区生存"},"H077":{"name":"死灵法术","pre":["H055"],"effect":"消耗一具尸体。成功使其成为同行者，失败立刻与愤怒的死尸交战。","cost":2,"icon":"shade","branch":"街区生存"},"H078":{"name":"神秘学绘刻","pre":[],"effect":"绘刻空白祭坛和脸上刺青的所需技能之一。两种操作条件分别见 R08 和 R10。","cost":1,"icon":"star","branch":"公共技能"},"H079":{"name":"玻璃刀","pre":["H055"],"effect":"凝结近战魔攻武器，用于切入魔抗薄弱环节或应对灵体。","cost":1,"icon":"glass","branch":"轻黑魔法"},"H080":{"name":"影仆","pre":["H055"],"effect":"驱使暗影缠缚，封锁敌方单一部位的行动。","cost":1,"icon":"shade","branch":"轻黑魔法"},"H081":{"name":"滚地黑炎","pre":["H055"],"effect":"黑色火焰贴地蔓延，对敌我全体施加范围灼烧。","cost":1,"icon":"fire","branch":"轻黑魔法"},"H082":{"name":"转运纸人","pre":["H055"],"effect":"召出一具诱饵，替使用者挡下一次敌方致命单点伤害段。","cost":1,"icon":"paper","branch":"轻黑魔法"},"H083":{"name":"大纸人","pre":["H082"],"effect":"召唤可协同或自爆的纸人。施放时须有空队位，战后若幸存可随队。","cost":2,"icon":"paper","branch":"轻黑魔法"}},{"1":{"name":"灵异警察","cap":6,"known":["H045","H055","H012"]},"2":{"name":"许闻舟","cap":5,"known":["H055","H018"]},"3":{"name":"陆言","cap":4,"known":["H045","H003","H004"]},"4":{"name":"白庭女王","cap":9,"known":["H045","H060","H055","H009","H010","H011"]},"5":{"name":"梁秉文","cap":12,"known":["H027"]},"6":{"name":"沈观澜","cap":11,"known":["H006"]},"7":{"name":"程砚","cap":4,"known":["H045","H060","H000","H001"]},"8":{"name":"姜晚晴","cap":6,"known":["H045","H060","H055","H021"]},"9":{"name":"贺大川","cap":3,"known":["H003"]},"10":{"name":"赵知常","cap":9,"known":["H045","H060","H055","H018","H019","H020"]},"11":{"name":"周恪","cap":8,"known":["H045","H030","H031"]},"12":{"name":"顾明仪","cap":6,"known":["H045","H055","H015","H016"]},"13":{"name":"严序","cap":8,"known":["H045","H055","H024"]}},["H042","H043","H044","H045","H046","H047","H048","H049","H050","H051","H052","H053","H054","H055","H056","H057","H058","H059","H060","H061","H062","H063","H064","H065","H066","H067","H068","H069","H070","H071","H072","H073","H074","H075","H076","H077","H078","H079","H080","H081","H082","H083"]];
+const path=d=>'<path d="'+d+'"/>',circ=(cx,cy,r)=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+function rays(n,d){return Array.from({length:n},(_,i)=>'<path transform="rotate('+i*(360/n)+' 50 50)" d="'+d+'"/>').join('')}
+const star='M50 22Q53 48 72 50Q53 52 50 78Q47 52 28 50Q47 48 50 22Z';
+const eye='M18 50Q50 17 82 50Q50 83 18 50ZM18 50Q50 33 82 50';
+const sketches={
+sun:circ(50,50,12)+circ(50,50,16)+rays(12,'M50 31L50 16M54 30L56 26')+path('M50 7V93 M34 42H66'),
+eclipse:circ(50,43,21)+circ(50,43,16)+path('M37 29Q69 48 40 57M23 42H11M77 42H89M38 65L38 74M62 65V74M50 64V78L47 83 50 86 53 83 50 78 M45 68V72M55 68V72')+rays(8,'M50 15V10'),
+craft:path('M27 25L42 30L47 42L73 68L68 73L42 47L30 42ZM31 33L40 42M54 41L65 30L75 29L72 40L61 49M41 54L23 72L28 77L46 59M57 43L69 34M47 46L70 70')+circ(50,50,34),
+moon:path('M54 20A30 30 0 1 0 80 56A26 26 0 0 1 54 20ZM44 32Q38 62 66 66M69 24L71 33L80 35L71 37L69 46L67 37L58 35L67 33Z')+circ(57,53,1)+circ(38,64,1.7),
+wing:path('M50 71C30 48 19 57 17 26Q52 36 50 71C68 42 77 60 83 26Q50 37 50 71M24 35L44 57M28 48L40 57M76 35L56 57M72 48L60 57M50 20L53 28L50 37L47 28Z')+circ(50,50,33),
+safe:path('M50 19Q61 30 75 30V50Q75 65 50 83Q25 65 25 50V30Q39 30 50 19ZM50 27Q56 33 68 36V50Q68 63 50 74Q32 63 32 50V36Q44 33 50 27Z M50 37V63M40 46H60'),
+heart:path('M50 75C40 64 13 44 27 31Q38 22 50 36Q62 22 73 31C87 44 60 64 50 75ZM26 41H74M21 50H79M24 59H76M50 18V82')+rays(12,'M50 14V11'),
+still:circ(50,50,27)+circ(50,50,32)+path('M46 29H39V71H46ZM54 29H61V71H54ZM50 11V23M50 77V89M11 50H23M77 50H89'),
+glass:path('M51 18L62 40L54 59H46L38 40ZM51 18L49 42L54 59M38 40L49 42L62 40M33 60Q50 65 67 60M47 63V76H53V63M46 78L50 83L54 78Z')+rays(8,'M50 15V12'),
+shade:path(eye+' M50 37L44 50L50 63L56 50Z M32 65L28 75L38 71L43 82L50 70L57 82L62 71L72 75L68 65M31 33L25 24M69 33L75 24M50 28V14')+circ(50,50,13),
+fire:path('M49 82Q12 71 31 42Q33 56 39 55Q32 34 58 13Q51 39 70 41Q88 67 49 82ZM49 76Q31 66 47 48Q48 58 54 52L58 42Q78 68 49 76ZM26 75Q12 57 21 43M73 33L67 24')+circ(49,65,4),
+paper:path('M31 31L43 37L42 26L49 21L57 26L56 37L69 31L83 40L70 52L63 47L70 72L55 78L50 67L45 78L30 72L37 47L30 52L17 40ZM36 43L65 68M64 43L35 68M50 42V61M44 53H56'),
+cook:path('M19 45H81Q80 65 57 71V75H43V71Q20 64 19 45ZM22 51H78M34 38C21 26 46 29 35 17M50 38C37 26 62 29 51 17M66 38C53 26 78 29 67 17M26 80H74'),
+aid:path('M42 21H58V42H79V58H58V79H42V58H21V42H42Z M50 29V71M29 50H71')+circ(50,50,34),
+gear:circ(50,50,22)+circ(50,50,16)+circ(50,50,5)+rays(12,'M45 28V19H55V28 M50 34V45'),
+globe:circ(50,50,27)+path('M23 50H77 M50 23V77 M19 40Q46 28 81 40M19 60Q46 72 81 60M50 23Q18 45 50 77Q82 45 50 23 M50 11V18M50 82V89')+rays(8,'M50 12V16'),
+boot:path('M33 18L53 21L48 44L48 57L75 68L79 75L64 79L39 72L22 75L20 60L27 49ZM29 30L51 33M26 41L48 44M21 66L37 63L65 73L78 71M35 22L29 54 M57 62L51 67 M66 66L59 71M61 29H76M56 38H83M60 47H72'),
+mark:circ(50,50,26)+circ(50,50,19)+path('M50 14V43M50 57V86M14 50H43M57 50H86 M50 45L55 50L50 55L45 50Z'),
+gong:circ(50,50,31)+circ(50,50,26)+circ(50,50,18)+circ(50,50,7)+path('M59 59L77 77L72 82L55 63Z')+circ(52,55,8),
+bloom:path('M50 84V53Q23 37 50 14Q77 37 50 53ZM50 68Q18 71 17 39Q46 39 50 68Q82 71 83 39Q54 39 50 68M26 50L50 68L74 50M50 29V49M30 78Q50 68 70 78'),
+moonlit:path('M17 46Q49 66 83 46M24 50L20 60M36 54L34 65M50 56V68M64 54L66 65M76 50L80 60M22 37Q50 24 78 37M39 25L50 15L61 25M33 73L50 82L67 73'),
+star:path(star)+circ(50,50,18)+rays(8,'M50 16V12')
+};
+function emblem(key){
+ return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g opacity=".49" stroke-width=".76">'+circ(50,50,39)+circ(50,50,42)+rays(32,'M50 13L50 7')+rays(4,'M50 2L47 9L50 16L53 9Z')+'</g>'+(sketches[key]||sketches.star)+'</svg>';
+}
+
+
+const $=s=>document.getElementById(s);
+const clone=v=>JSON.parse(JSON.stringify(v));
+const costs=ks=>ks.reduce((n,k)=>n+skills[k].cost,0);
+const names=ks=>ks.map(k=>skills[k].name).join('、');
+const cash=a=>Math.max(0,a.cap-costs(a.known));
+const tags=k=>{
+  const n=+k.slice(1);
+  return [n>=79||[75,76,77].includes(n),n<75,n===47||n===82||n===50||n===54||n===60||n===65||n===70||n===71];
+};
+const answers=[
+  ['黑神','轻黑魔法与术法','eclipse','原来，你倾慕黑神。'],
+  ['人类的技艺','手艺与求生','craft','手艺，能救几个人呢？'],
+  ['我只想睡觉','休息与自保','moon','你有一颗怠惰的灵魂。'],
+  ['沉默','等权抽取','still','你倒是很会守口如瓶。']
+];
+let s,checkpoint=null,pending=null,hall=false;
+const makeActor=(id,material=0)=>({...clone(actors[id]),id,material,got:[]});
+const SLOTS=10;
+const learnSteps=[
+ {src:'阅读魔法书',k:'H083',note:'跳过「转运纸人」等前置，直接掌握「大纸人」。'},
+ {src:'奇迹授技',k:'H076',note:'模拟成功祈求「焚烧」，无须已学「神秘学亲和」。'},
+ {src:'晋升新神',k:'Trial4',note:'模拟晋升时授予一项占 4 点的专属技能。'}
+];
+skills.Trial4={name:'新神专属技能（试算）',cost:4,pre:[]};
+const energy=()=>s.party.reduce((sum,a)=>sum+cash(a),0);
+const available=kind=>pool().filter(k=>kind==='wash'||!s.row.includes(k));
+const canChange=kind=>s.shard>0&&energy()>0&&available(kind).length>0;
+const pad=cards=>Array.from({length:SLOTS},(_,i)=>cards[i]||null);
+function start(mode){
+  hall=false;$('story').value=mode;
+  const item=mode==='item',empty=mode==='empty',fixed=mode==='guided'||item;
+  s={mode,old:mode==='last'?9:3,phase:mode==='enemy'?'battle':mode==='gift'?'gift':fixed?'table':'question',
+    party:item?[makeActor(5,1),makeActor(3)]:empty?[makeActor(7)]:mode==='gift'?[makeActor(7),makeActor(2)]:[makeActor(2),makeActor(1)],
+    shard:3,spent:0,answer:fixed?(item?1:0):-1,fixed,
+    row:pad([]),sel:0,seat:0,takes:[],gifts:[],info:'',paid:'',finished:false};
+  s.startEnergy=energy();
+  if(fixed){
+    s.row=(item?[55,47,50,43,45,49,56,64,65,72]:[82,48,50,80,76,49,78,47,56,65]).map(n=>'H0'+n);
+    s.info=item?'梁秉文有一枚灵性凝结物。陆言也有灵感余额，但没有凝结物。':'把「转运纸人」交给许闻舟，看看原位会露出什么。切到「自由发牌」可从神仆问话开始。';
+    if(s.row.some(k=>!pool().includes(k)))throw Error('预排含不合格技能');
+  }
+  render();
+}
+function grant(i){
+  if(s.phase!=='gift'||hall||!learnSteps[i])return;
+  const a=s.party[0],{k,src}=learnSteps[i],c=skills[k];
+  if(a.known.includes(k)){s.info=`${a.name}已掌握「${c.name}」，不会重复提升灵感。`;return render()}
+  const cap=a.cap;
+  a.cap+=c.cost;a.known.push(k);s.gifts.push(k);
+  s.info=`${src}成功，${a.name}的灵感总值 ${cap} → ${a.cap}，技能占用同步增加 ${c.cost} 点。可学余额仍为 ${cash(a)}。`;
+  render();
+}
+function gift(){
+  const a=s.party[0],before=actors[a.id];
+  return `<div class="focus"><div class="prose">
+   <span class="kicker">第 10 条　/　清醒时的授技试算</span><h2>已占满，也能学。</h2>
+   <p>${a.name}起始灵感 ${before.cap}，已经全部占用。选择任一来源，观察总值和占用怎样变化。</p>
+   <div class="giftStats">${[['灵感总值',a.cap],['技能已占',costs(a.known)],['可学余额',cash(a)],['握牌上限',a.cap]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
+   <div class="flex">${button('sleep','用床进入长桌','primary')}${button('again','从头试算')}</div>
+  </div><div class="answers">${learnSteps.map(({src,k,note},i)=>{
+    const c=skills[k],got=a.known.includes(k);
+    return `<button data-gift="${i}" class="grant ${got?'granted':''}"><span class="pair"><b>${src}</b><span class="${got?'mint':'gold'}">${got?'已掌握 · 试重复授予':'灵感 +'+c.cost}</span></span><small>${note}</small></button>`;
+  }).join('')}<small>只演示成功授技的数值。可连续试算，不指定实际书目、晋升路径或剧情。</small></div></div>`;
+}
+function block(a,k){
+  const c=skills[k];
+  if(a.known.includes(k))return '已掌握';
+  if(c.ban?.includes(a.id))return '体质限制';
+  if(c.branch==='轻黑魔法'&&!a.known.includes('H055'))return '缺神秘学亲和';
+  let unmet=c.pre.filter(p=>!a.known.includes(p));
+  if(unmet.length)return '缺'+names(unmet);
+  if(cash(a)<c.cost)return '灵感余 '+cash(a)+'，不足';
+  if(k==='H055'&&!a.material)return '缺灵性凝结物';
+  return '';
+}
+function pool(){return keys.filter(k=>s.party.some(p=>!block(p,k)))}
+function roll(from,count,rnd=Math.random){
+  const pool=from.slice(),result=[];
+  while(result.length<count&&pool.length){
+    const w=pool.map(k=>tags(k)[s.answer]?4:1);
+    let r=rnd()*w.reduce((a,b)=>a+b,0),i=0;
+    while(i+1<w.length&&r>=w[i])r-=w[i++];
+    result.push(pool.splice(i,1)[0]);
+  }
+  return result;
+}
+const button=(id,label,cls='',on=true)=>`<button id="${id}" class="${cls}" ${on?'':'disabled'}>${label}</button>`;
+
+function answer(i){
+  if(s.phase!=='question'||hall||!answers[i])return;
+  s.answer=i;s.phase='table';s.row=pad(roll(pool(),SLOTS));
+  s.info='「'+answers[i][3]+'」　'+(i===3?'本梦所有候选等权。':'本梦偏好的牌权重为 4，其他为 1。');
+  browse();
+}
+function browse(prefer=0){
+  if(!s.row.some(Boolean)&&!canChange('wash'))return finish('已无可领受的牌');
+  s.sel=s.row[prefer]?prefer:s.row.findIndex(Boolean);
+  choose(s.sel);
+}
+function choose(index){
+  if(s.phase!=='table'||hall)return;
+  s.sel=index;
+  const k=s.row[index];
+  if(k&&block(s.party[s.seat],k))s.seat=s.party.findIndex(a=>!block(a,k));
+  render();
+}
+function take(){
+  if(s.phase!=='table'||hall)return;
+  const j=s.sel,k=s.row[j],a=s.party[s.seat];
+  if(!k||!a||block(a,k))return;
+  const c=skills[k];
+  a.known.push(k);a.got.push(k);
+  if(k==='H055')a.material--;
+  s.takes.push({member:s.seat,k});
+  const gained=`${a.name}学会「${c.name}」，占 ${c.cost} 点灵感`+(k==='H055'?'，交出一枚凝结物':'')+'。';
+  if(energy()===0)return finish('梦中体力耗尽',gained);
+  const now=pool();
+  s.row=s.row.map((v,i)=>i!==j&&now.includes(v)?v:null);
+  const next=now.filter(v=>skills[v].pre.includes(k)&&!block(a,v)&&!s.row.includes(v));
+  const child=roll(next,1)[0];
+  s.row[j]=child||null;
+  s.info=gained+(child?`原位露出「${skills[child].name}」。`:'原位留空。')+(k==='H082'&&child==='H083'?'只有掌握转运纸人的人能拿。':'');
+  browse(j);
+}
+function change(kind){
+  if(s.phase!=='table'||hall||!canChange(kind))return;
+  const hand=roll(available(kind),SLOTS);
+  if(!hand.length)return;
+  s.row=pad(hand);s.shard--;s.spent++;s.fixed=false;
+  s.paid=kind==='wash'?'重洗':'换段';
+  s.info=`第 ${s.spent} 次换牌消耗 1 枚碎片，剩 ${s.shard} 枚。`+(kind==='wash'?'重洗可能抽回原牌。':'已排除换段前面前的牌。')+'已学技能和梦中余力保留。';
+  browse();
+}
+function finish(why,last=''){
+  if(!['question','table'].includes(s.phase)||s.finished||hall)return;
+  s.finished=true;s.phase='done';s.period=s.old+1;s.reason=why;
+  s.info=(last?last+' ':'')+(s.mode==='last'?'本次按未提前结束处理。第四天早晨仅作最终结算。':'本例在队角色均正常存活。时段 04 生成的二重身会复制真身刚学到的技能。此后双方各自成长。');
+  render();
+}
+function meter(){
+  if(hall||s.phase==='battle')return `<span class="soft">${hall?'模拟节点　'+(checkpoint?'1 / 1':'0 / 1'):'整图怪物　1'}</span>`;
+  if(s.phase==='gift')return `<div class="right">授技增长　<span class="num">+${s.party[0].cap-actors[s.party[0].id].cap}</span><br><small>灵感与占用同步</small></div>`;
+  if(s.phase==='done')return `<div class="right">本梦掌握　<span class="num">${s.takes.length}</span> 项<br><small>碎片支出　${s.spent} 枚</small></div>`;
+  return `<div class="pair">梦中体力 <span><span class="num">${energy()}</span> / ${s.startEnergy}</span></div><div class="gauge" aria-hidden="true">${Array.from({length:Math.max(1,s.startEnergy)},(_,n)=>'<i class="'+(n<energy()?'on':'')+'"></i>').join('')}</div><div class="pair">灵魂石碎片 <span class="gold">× ${s.shard}</span></div>`;
+}
+function face(k,i){
+  if(!k)return `<div class="hole">空位</div>`;
+  const c=skills[k],tone=tags(k)[0]?'#ccb5d9':tags(k)[2]?'#a4d5c4':'#efd0a0';
+  return `<button class="card" data-index="${i}" aria-pressed="${s.sel===i}" style="--tone:${tone}" aria-label="${c.name}，占 ${c.cost} 点灵感"><span aria-hidden="true" class="cost">${c.cost}</span>${emblem(c.icon)}<b>${c.name}</b></button>`;
+}
+function detail(k){
+  if(!k)return `<div class="rightcol noCards"><h2>牌位已空</h2><p class="soft">可以花碎片再看一排，也可以就此收手。</p></div>`;
+  const c=skills[k],a=s.party[s.seat];
+  return `<div class="rightcol">
+    <div class="description"><div class="bar"><h2>${c.name}</h2><small class="gold">灵感 ${c.cost}</small></div>
+    <p class="stat">${c.effect}</p><p class="pre">${c.branch}　/　${c.pre.length?'前置 · '+names(c.pre):'无技能前置'}</p></div>
+    <div class="recipients"><div class="label">交给谁</div>
+    <div class="choosers">${s.party.map((person,i)=>{
+       const deny=block(person,k),left=cash(person),active=i===s.seat;
+       return `<button class="choose" data-person="${i}" aria-pressed="${active}" ${deny?'disabled':''}><span>${person.name}</span><span>${deny||('灵感余 '+left+' → '+(left-c.cost))}</span></button>`;
+    }).join('')}</div></div>
+    <div class="paybox"><span class="soft">梦中体力　${energy()} → ${energy()-c.cost}</span>
+    ${button('take','确认给'+a.name+'　·　体力 −'+c.cost,'primary',!block(a,k))}
+    </div></div>`;
+}
+function table(){
+  const wash=canChange('wash'),shift=canChange('shift');
+  const note=!s.shard?'碎片耗尽，仍可领牌。':!shift?'桌外无其他可学牌，可重洗。':'换牌不限次数，每次 1 枚碎片。';
+  return `<div class="split"><div class="left">
+    <div class="bar"><h3>面前的牌</h3><small>${s.fixed?'试演预排':s.paid||'随机发牌'}　·　${answers[s.answer][0]}　·　${s.row.filter(Boolean).length} / ${SLOTS}</small></div>
+    <div class="cards">${s.row.map(face).join('')}</div>
+    <div class="controls"><p class="side-note"><strong>◇ 灵感占用</strong>　${note}</p>
+    <div class="actions">${button('wash','重洗', '',wash)}${button('shift','换段','',shift)}${button('stop',s.takes.length?'收桌醒来':'一张不拿','stop')}</div></div>
+    </div>${detail(s.row[s.sel])}</div>`;
+}
+function question(){
+  return `<div class="focus"><div class="prose"><span class="kicker">神仆隔着长桌俯下身来</span><h2>「你倾慕哪一位神明？」</h2>
+  <p>回答只影响相关牌出现的机会。本桌共有 ${energy()} 点体力，来自队员各自的灵感余额。每拿一张牌，消耗与牌面相同的体力。</p>
+  <div class="flex">${button('save','在神仆处存档')}${button('stop','一张不拿')}</div></div>
+  <div class="answers">${answers.map(([name,tag,icon],i)=>`<button class="answer" data-answer="${i}">${emblem(icon)}<b>${name}</b><small>${tag}</small></button>`).join('')}</div></div>`;
+}
+function result(){
+  const last=s.period===10,who=s.party.map(a=>`<div><div class="pair"><b>${a.name}</b><span class="soft">已占 ${costs(a.known)} / ${a.cap}　握牌上限 ${a.cap}</span></div><p>${a.got.length?'新学　'+names(a.got):'没有新学技能'}</p></div>`).join('');
+  return `<div class="focus"><div class="prose"><span class="kicker">${s.reason}</span>
+  <h2>${last?'天亮了。该结算了。':'你在床边醒来。'}</h2>
+  <p>${last?'第三天晚间 → 第四天早晨':'第一天晚间 → 第二天早晨'}　·　推进一段</p>
+  <p class="soft">${s.takes.length?'本梦依次取走了「'+names(s.takes.map(q=>q.k)).split('、').join('」「')+'」。':'没有拿走任何牌。城里的时间照常前进。'}</p>
+  <div class="flex">${button('ask','再试随机发牌','primary')}${button('again','重来本场')}</div></div><div class="list">${who}</div></div>`;
+}
+function lobby(){
+  return `<div class="focus"><div class="prose"><span class="kicker">试验工具　/　单一存档节点</span><h2>${checkpoint?'神仆正在等你。':'没有已保存的进度'}</h2>
+  <p>${checkpoint?period(checkpoint.old)+'　·　'+checkpoint.party.map(p=>p.name).join('、')+'　·　作答前':'在自由发牌的问话处选择存档，才能回到该节点。'}</p><p class="soft">本页关闭或刷新时清空。载入会放弃当前试演的后续选择。</p></div>
+  <div class="answers">${button('load','从大厅载入','primary',!!checkpoint)}${button('back','返回本场')}</div></div>`;
+}
+function battle(){
+  return `<div class="focus"><div class="prose"><span class="kicker">同一张地图　·　整图检查</span><h2>隔壁的怪物还在。</h2><p>它对你友善。睡眠仍然中断，立即接战。时段未变，没有存档机会，也没有拿牌消耗。</p></div><div class="answers">${button('retry','模拟移除怪物，再次用床','primary')}<p class="soft">本页不演算战斗。战后由玩家再次使用床。</p></div></div>`;
+}
+function ledger(){
+  if(hall||s.phase==='battle')return '';
+  return `<div class="bar"><h3>已掌握的原件</h3><small>${s.phase==='done'?'结算完毕':'新学技能以青色标记'}</small></div>
+    <div class="people">${s.party.map(a=>`<div class="who"><div class="pair"><b>${a.name}</b><small>${s.mode==='item'?'凝结物 '+a.material+'　':''}灵感已占 ${costs(a.known)} / ${a.cap}</small></div>
+    <p>${a.known.map(k=>(a.got.includes(k)||(s.gifts.includes(k)&&a===s.party[0]))?'<span class="mint">＋'+skills[k].name+'</span>':skills[k].name).join('　')}</p></div>`).join('')}</div>`;
+}
+function period(i){return ({3:'第一天　晚间',4:'第二天　早晨',9:'第三天　晚间',10:'第四天　早晨'})[i]}
+function render(){
+  const phase=s.phase;
+  $('title').textContent=hall?'试验大厅':({gift:'授技与灵感',battle:'睡眠中断',question:'长桌之梦',table:'长桌之梦',done:'梦醒之后'})[phase];
+  $('period').textContent=hall?'候场　/　模拟存档':period(s.period||s.old);
+  $('stage').textContent=hall?'仅在本页保留':({gift:'清醒　·　试算',battle:'用床　·　接战',question:'神仆　·　问话',table:'已取　'+s.takes.length+' 张',done:s.period===10?'最终结算':'时段　04'})[phase];
+  $('meter').innerHTML=meter();
+  $('story').disabled=hall;$('reset').disabled=hall;$('lobby').textContent=hall?'返回本场':'试验大厅';
+  $('desk').innerHTML=hall?lobby():({gift,battle,question,table,done:result})[phase]();
+  $('report').textContent=hall?'':s.info;
+  $('ledger').innerHTML=ledger();
+}
+function promptDo(title,desc,confirm,action){
+  if($('prompt').open)return;
+  $('what').textContent=title;$('explain').textContent=desc;$('yes').textContent=confirm;
+  pending=action;
+  $('prompt').returnValue='';$('prompt').showModal();
+}
+$('prompt').addEventListener('close',()=>{const f=pending;pending=null;if($('prompt').returnValue==='yes'&&f)f()});
+function save(){
+  if(s.phase!=='question'||hall)return;
+  checkpoint=clone(s);s.info='问话已保存。可从试验大厅载入这个节点，重新回答。';render();
+}
+function changeHall(){hall=!hall;render()}
+$('reset').onclick=()=>start(s.mode);
+$('lobby').onclick=changeHall;
+$('story').onchange=e=>start(e.target.value);
+$('desk').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.hasAttribute('data-gift')){grant(+b.dataset.gift);return}
+ if(b.hasAttribute('data-index')){choose(+b.dataset.index);return}
+ if(b.hasAttribute('data-person')){s.seat=+b.dataset.person;render();return}
+ if(b.hasAttribute('data-answer')){answer(+b.dataset.answer);return}
+ const id=b.id;
+ if(id==='back')return changeHall();
+ if(id==='load'&&hall&&checkpoint){hall=false;s=clone(checkpoint);$('story').value=s.mode;s.info='已回到神仆发问时。无需再次检查床，作答后重新抽取。';return render()}
+ if(hall)return;
+ if(id==='sleep'&&s.phase==='gift'){s.phase='question';s.startEnergy=energy();s.info='梦中体力为 '+s.party.map(a=>a.name+'余 '+cash(a)+' 点').join('、')+' 的合计。';return render()}
+ if(id==='again')return start(s.mode);
+ if(id==='ask')return start(s.mode==='last'?'last':'draw');
+ if(id==='retry'){s.phase='question';s.info='整图内已无怪物，重新用床成功。时段仍是第一晚。';return render()}
+ if(id==='save')return checkpoint?promptDo('覆盖已保存的问话？','本次保存会替换唯一的模拟存档。','覆盖',save):save();
+ if(id==='take')return take();
+ if(id==='wash'||id==='shift')return promptDo(id==='wash'?'重洗这一排？':'换看另一段？',
+  s.party[0].name+'将交出 1 枚灵魂石碎片。'+(id==='wash'?'从全部可学项重抽，原牌可能再现。':'排除桌上仍在的牌，旧段不能返回。')+(s.shard>1?'换后还剩 '+(s.shard-1)+' 枚碎片。':'本次将用掉最后一枚碎片。'),id==='wash'?'确认重洗':'确认换段',()=>change(id));
+ if(id==='stop')return promptDo('就拿这些？',s.takes.length?'保留已确认的技能，结束睡眠并推进一段。':'不拿任何牌，仍将完成睡眠、推进一段。','收桌',()=>finish(s.takes.length?'主动结束拿牌':'主动空手离开'));
+});
+start('guided');
+
+
+
+</script>
+</body></html>

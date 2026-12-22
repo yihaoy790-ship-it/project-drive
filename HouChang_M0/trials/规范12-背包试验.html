@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>候场　/　规范 12　背包与装备试验</title>
+<style>
+:root{--ink:#080d0f;--panel:#10191a;--edge:#324140;--light:#f2ecda;--muted:#a9b9b6;--mint:#9fd8c7;--gold:#f2d396;--red:#f29a80;--book:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",serif;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#1b2829,transparent 66%),var(--ink);min-height:100vh;font:15px/1.54 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--light);font-variant-numeric:tabular-nums}
+main{width:min(1190px,95%);margin:auto;padding:17px 0}
+header,footer,.brand,nav,.bar,.pair,.stamp,.spread,.tools,.focus,.moves,.supply{display:flex;align-items:center;gap:9px}
+header,footer,.bar,.spread,.supply{justify-content:space-between}
+button,select,summary{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,select{background:#172424;color:var(--light);font-size:14px;line-height:1.4;padding:8px 12px;min-height:40px;border-radius:3px;border:1px solid #435251;transition:background .13s,border-color .13s}
+button:disabled{opacity:.53;cursor:default}
+:is(button,select,summary):focus-visible{outline:3px solid #b38028;outline-offset:2px}
+:where(nav,.roles,.bins) [aria-pressed=true]{color:var(--gold);background:#373228;border-color:#a78a5f}
+button.go{background:var(--gold);color:#222219;font-weight:720;border-color:var(--gold)}
+button.ghost{background:rgba(9,16,21,.77);border-color:#77898a}
+@media(hover:hover){button:enabled:hover,select:hover{border-color:var(--mint);background:#263635}button.go:enabled:hover{background:#ffdfad;color:#191813}summary:hover{color:var(--gold)}}
+header{margin-bottom:14px}
+.brand svg{width:38px;height:38px;color:var(--gold)}
+.brand b{font:700 24px var(--book);letter-spacing:5px}
+.brand span{color:var(--muted);border-left:1px solid var(--edge);padding-left:16px;letter-spacing:1.8px;font-size:14px}
+nav{gap:6px}nav button{background:#0d1718}nav button:last-child{margin-left:6px;color:var(--muted)}
+#banner{border:1px solid #3c514f;position:relative;overflow:hidden;isolation:isolate;background:#07151a}
+#banner>img{position:absolute;z-index:-2;right:0;top:0;width:84%;height:100%;object-fit:cover;object-position:53% 54%;filter:saturate(.61) brightness(.92)}
+#banner:after{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(90deg,#081315 0%,#081418f5 18%,#08151895 45%,#08151840 64%,#05111abd 84%,#040e16ee),linear-gradient(0deg,#030d17a6,transparent 80%)}
+#hero{padding:20px 26px;min-height:161px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.kicker{color:var(--gold);letter-spacing:2px;font-size:13px}.kicker:before{content:"";display:inline-block;width:20px;height:2px;vertical-align:middle;background:currentColor;margin-right:9px}
+h1,h2,h3,p{margin:0}h1{font:650 clamp(26px,3vw,35px)/1.4 var(--book);margin:6px 0;letter-spacing:3px}
+#hero p{color:#d5dfd9;max-width:570px;font-size:14px;text-shadow:1px 1px 3px #000}
+.widgets{display:grid;gap:12px;justify-items:end;min-width:max-content}.counts{display:flex;gap:24px;font-size:13px;color:#d2e1da;align-items:center}
+.counts strong{font:500 25px var(--mono);color:var(--gold);margin-left:8px}.counts small{font:15px var(--mono);color:#c5cdca}
+#feedback{margin:9px 0 12px;display:flex;align-items:center;gap:12px;padding:10px 15px;background:#142625;border-left:3px solid #72ae9e;font-size:14px;color:#d6e8e2;min-height:46px}#feedback b{color:var(--mint);white-space:nowrap;font-weight:550;letter-spacing:2px}#feedback.warn{border-color:var(--red);background:#291d19}#feedback.warn b{color:var(--red)}
+.page{display:grid;grid-template-columns:1fr 1.02fr 1.15fr;gap:12px;align-items:stretch}
+.page>section{min-width:0;position:relative}
+.panel{background:linear-gradient(155deg,#121e20,#0f1617);padding:16px;border:1px solid var(--edge)}
+.bar{margin-bottom:13px}.bar h2{font:650 19px var(--book);letter-spacing:2px}.bar small,.sub,.tiny{font-size:13px;color:var(--muted)}
+.num{font:13px var(--mono);color:var(--gold);letter-spacing:0;margin-right:10px}
+.roles,.slots,.bins,.twins,.nums{display:grid;gap:6px}.roles{grid-template-columns:1fr 1fr}
+.roles button{padding:8px 5px;text-align:left;background:#0d1516}
+.roles button[aria-pressed=true]{border-color:#9e8962;background:#302d23;color:var(--light)}
+.roles b{display:block;font-size:15px}.roles i{font:12px var(--mono);color:var(--gold);margin:0 7px 0 3px}.roles small{font-size:12px;color:#bdcac6;margin-left:4px}
+.skill{margin:10px 0 13px;font-size:13px;color:var(--mint);display:flex;align-items:center;gap:6px;min-height:30px}
+.skill button{min-height:32px;padding:5px 8px;font-size:13px;margin-left:auto}
+.slots{gap:4px}
+.slot{min-width:0;display:grid;grid-template-columns:40px 26px 1fr auto;align-items:center;text-align:left;gap:5px;font-size:14px;padding:8px 9px;min-height:49px;background:#141f20;border-color:#2c3a39}
+.slot span:first-child{color:#b5c1bc;font-size:13px;letter-spacing:2px}
+.slot small{font-size:12px;color:var(--mint)}
+.slot.off{border-color:#65453f;color:var(--red)}.slot.off small{color:var(--red)}.slot.blank{color:#7f9291;border-style:dashed;opacity:1;cursor:default;background:#0e1617}
+.slot svg,.row svg{width:22px;height:22px;color:var(--gold)}.slot.blank svg{color:#566665}
+.slot[aria-pressed=true],.row[aria-pressed=true]{border-color:#a58a61;background:#2c2b22;box-shadow:inset 3px 0 0 #d4b278}
+.armtest{border-top:1px solid var(--edge);margin-top:15px;padding-top:13px;display:flex;gap:5px;align-items:center}.armtest span{font-size:12px;color:var(--muted);margin-right:auto}.armtest button{min-height:36px;padding:5px 8px;font-size:13px}.injury{color:var(--red)}
+.bins{grid-template-columns:1fr 1fr 1fr 1.35fr;gap:0;margin-bottom:12px}
+.bins button{padding:6px 0;background:transparent;color:var(--muted);border-radius:0;border-width:0 0 1px;min-height:38px}
+.bins button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#252720}
+.bag{display:grid;gap:5px}.row{background:#111c1e;display:grid;grid-template-columns:34px 1fr auto;gap:10px;text-align:left;align-items:center;padding:9px 10px;border-color:#2e3a3b;min-height:63px}
+.row b{font-weight:550;display:block}.row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.row svg{width:29px;height:29px}
+.row>em{font:15px var(--mono);color:#d7dece}.row .own{color:var(--mint)}.empty{padding:24px 4px;color:var(--muted);font-size:14px}
+.note{border-top:1px solid var(--edge);margin-top:14px;padding:13px 0 0;color:var(--muted);font-size:13px;line-height:1.65}
+.note strong{color:var(--light);font-weight:500}.note b{color:var(--mint);font-weight:500}
+.paper{--muted:#5b645f;--light:#232925;--mint:#116053;--red:#932e1f;--gold:#924636;--edge:#9c9b8b;position:relative;color:var(--light);padding:17px 20px 20px;background:linear-gradient(113deg,#e3dfcd8a,transparent 58%),repeating-linear-gradient(3deg,#524d3a06 0px,transparent 1px,transparent 3px),#e3dfce;border:1px solid #79786c;box-shadow:inset 0 0 30px #8d846e35}
+.paper:before{content:"";position:absolute;inset:5px;border:1px solid #544b3829;pointer-events:none}
+.paper .bar{padding:0 0 11px;border-bottom:2px solid #40463c;margin-bottom:11px}
+.focus{justify-content:space-between;gap:12px;min-height:66px}.focus svg{width:58px;height:58px;flex-shrink:0;color:#31382f;stroke-width:1.2}.focus h3{font:750 21px/1.45 var(--book);letter-spacing:.6px}.stamp{border:2px solid #9c4433;padding:3px 6px;display:inline-block;color:#8e3523;font:700 14px var(--book);transform:rotate(-5deg);letter-spacing:2px}
+.memo{margin:9px 0;font-size:14px;min-height:42px;color:#383d36}
+.nums{grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #767668;border-left:1px solid #979686}
+.nums>div{padding:5px 7px 4px;border-right:1px solid #979686;border-bottom:1px solid #979686;font-size:12px;color:#575a50}
+.nums b{font:600 18px var(--mono);color:#252a24;display:block;line-height:1.5}.nums i{font-style:normal}.nums i.down,.down{color:var(--red)}.nums i.up,.up{color:var(--mint)}
+.sub{line-height:1.65}.cost{margin:10px 0;min-height:22px;font-size:14px}
+.paper button,.paper select{color:#282d26;background:#ffffff30;border-color:#8c8a7b;font-weight:550;min-height:40px;padding:7px}
+.paper button.go{background:#1c4038;color:#faf5df;border-color:#1c4038;font-weight:700;letter-spacing:1.6px}
+.paper button:enabled:hover{color:white;background:#355b50}.paper :disabled{opacity:.5}
+.paper select{color-scheme:light;font-weight:400;min-width:0}
+.tools,.moves{gap:6px;margin:6px 0}.tools button,.moves button{flex:1}.tools select{max-width:65%}
+.twins{grid-template-columns:1fr 1fr}.twins button{width:100%}
+.supply{font-size:14px;padding:8px 5px;border-bottom:1px solid #a6a393}
+.supply strong{font:600 17px var(--mono)}.supply b{font-weight:500}
+hr{border:0;border-top:1px dashed #969482;margin:11px 0}
+.logbook{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+details{border:1px solid var(--edge);background:#101819;font-size:14px;color:#cbd5cd}summary{padding:12px 16px;color:#dcdacb;min-height:43px}#nlog{font:13px var(--mono);color:var(--mint);padding-left:10px}
+.info,ol{padding:0 18px 12px;margin:0}.info p{margin-bottom:10px}ol{list-style:none;max-height:330px;overflow:auto}li{padding:7px 0;border-top:1px solid #253433}li span{font:12px var(--mono);margin-right:10px;color:var(--gold)}
+footer{font-size:12px;color:#92a59e;margin:17px 0;letter-spacing:1px}
+@media(max-width:1050px){.page{grid-template-columns:1fr 1fr}.paper{grid-column:1/3}.brand span{letter-spacing:0}.focus{justify-content:flex-start}.memo{min-height:0}.nums{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:770px){header{flex-wrap:wrap;gap:11px}nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr) .7fr}nav button{padding-inline:3px}nav button:last-child{margin:0}#hero{padding:16px;flex-direction:column;align-items:stretch;gap:12px}#banner>img{width:100%;object-position:50% 50%}#banner:after{background:linear-gradient(90deg,#081315e6,#06151dc4 40%,#030c1445),linear-gradient(0deg,#071217d9,transparent)}.widgets{min-width:0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.counts{gap:10px}.counts strong{margin-left:5px;font-size:19px}.counts small{font-size:13px}.widgets button{padding:7px 9px}#hero p{font-size:13px}.brand b{font-size:21px}.brand span{font-size:13px}.panel{padding:13px}.armtest{flex-wrap:wrap}}
+@media(max-width:655px){main{width:95%;padding-top:10px}.page,.logbook{grid-template-columns:1fr;gap:9px}.paper{grid-column:auto;padding:15px;scroll-margin-top:58px}.page>section{scroll-margin-top:62px}.bar{margin-bottom:10px}.bar h2{font-size:17px}#feedback{position:sticky;top:0;z-index:4;margin:8px 0;background:#162b29;line-height:1.45;font-size:13px;padding:8px;gap:9px;box-shadow:0 3px 8px #0003}#feedback.warn{background:#301d17}.nums{grid-template-columns:repeat(3,1fr)}.slots{grid-template-columns:1fr 1fr;gap:5px}.slot{grid-template-columns:29px 1fr;gap:4px;font-size:13px;padding:6px;min-height:45px}.slot svg{display:none}.slot span:first-child{font-size:12px;letter-spacing:0}.slot small{grid-column:2;margin-top:-4px}.slot:last-child{grid-column:1/3}.row{padding:6px 9px;min-height:53px}.skill{margin:6px 0 9px}.armtest{margin-top:10px;padding-top:9px}.note{margin-top:10px;padding-top:10px}.focus h3{font-size:20px}.focus svg{width:53px;height:53px}.memo{margin-top:7px}.tools button,.moves button{font-size:14px;min-height:43px}.tiny{font-size:12px}footer{letter-spacing:0;font-size:11px}h1{font-size:25px;letter-spacing:1px}.brand{gap:7px}.brand span{padding-left:10px}.brand svg{width:33px;height:33px}nav button{font-size:13px}.widgets{gap:6px}.row svg{width:25px;height:25px}.counts{flex-wrap:wrap}}
+@media(max-width:369px){.counts{gap:8px}.counts strong{margin-left:2px}.focus h3{font-size:18px}#hero{padding:13px}.brand span{font-size:12px}.nums b{font-size:16px}.armtest span{width:100%}.bar h2{letter-spacing:1px}.supply{font-size:13px}.twins button{font-size:13px}.paper button{padding-inline:4px}.row{gap:6px}}
+.stamp{flex-shrink:0}.jump{display:none}.bar small{font-size:12px}.tools:empty{display:none}
+@media(max-width:1050px){.jump{display:flex;margin-top:12px;gap:7px;border-top:1px solid #908e80;padding-top:10px}.jump button{flex:1;font-weight:400;font-size:13px;padding:6px}.page>section, #banner{scroll-margin-top:70px}}
+
+button.quick{display:none}
+@media(max-width:1050px){button.quick{display:block;flex-shrink:0;margin-left:auto;color:var(--mint);min-height:34px;padding:5px 9px;font-size:13px;border-color:#577773}.jump button{min-height:40px}}
+@media(max-width:655px){.page>section,#banner{scroll-margin-top:88px}}
+@media(max-width:480px){#feedback b{display:none}#feedback.warn b{display:block;font-size:12px;letter-spacing:0}#feedback{letter-spacing:0}}
+
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="17" stroke-dasharray=".8 3"/><path d="M24 0v11m0 26v11M0 24h8m32 0h8M8 24Q24 7 40 24Q24 41 8 24Z"/><path d="M24 14Q15 24 24 34Q33 24 24 14Z" fill="currentColor"/></g></svg><b>候场</b><span>规范 12　/　背包与装备</span></div>
+<nav aria-label="试验场景">
+<button data-do="scene" data-v="0">维护隧道</button><button data-do="scene" data-v="1">枪与弹药</button><button data-do="scene" data-v="2">同名同行</button>
+<button data-do="reset">重置</button>
+</nav></header>
+<section id="banner"><img alt="" aria-hidden="true" src="../assets/trials/inventory.png"><div id="hero"></div></section>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="page">
+<section id="actor" class="panel" aria-label="当前执行者与装备"></section>
+<section id="pack" class="panel" aria-label="库存与持有人"></section>
+<section id="inspect" class="paper" aria-label="物件详情与操作"></section>
+</div>
+<section class="logbook"><details id="history"><summary>变更记录<span id="nlog"></span></summary><ol id="lines"></ol></details>
+<details id="guide"><summary>试验说明与口径</summary>
+<div class="info">
+<p><b>维护隧道</b>　默认从击败精英后开始，灵异警察已学「上肢健硕」。先给他换断轨钳，再试整流棒。把空下的武器交给程砚，换到二席，选择「试设已学」。两人分持可让四件一起生效。</p>
+<p><b>从跳井前试起</b>　独立抽一件，试试把它放在脚下，再结算精英。只发原先未发的三件、完整灵魂石一颗并留下精英尸体一具。试验略去路线和战斗。地上的物品须主动选「查脚下」。</p>
+<p><b>枪与弹药</b>　点左手看枪，点右手看刀。人物物攻均为 7 + 22 + 5 = 34。用一席入战，连续三轮射击。二席私有甲型不能借用，下一轮仍可用物攻 34 挥刀。模拟断左臂，枪失效，物攻降到 12。只修复手臂可恢复面板，不补弹药。</p>
+<p><b>同名同行</b>　先试用后座的急救包。离战，把药交给会用的人或放进公用栏，重新试用。点选具体一份不会自动改扣别人的。</p>
+<p><b>试验边界</b>　各样例独立。仅测试所选队员的用物与出手，跳过敌方和队友回合。重置、切换场景和关闭页面都会清掉试验进度。模拟断臂、修复和补足资格仅用于测试。动作演示不触发实际剧情、伤害、存档或正式学习。</p>
+<p><b>样例数据</b>　灵异警察基础物攻 7、魔攻 6、敏捷 11 来自面板试配。为隔离装备影响，其他人的双攻与敏捷也暂用这三项基线，灵视与生命上限各自读取。装备与药效数值均为样例，灵力百分比未换算。</p>
+</div></details></section>
+<footer><span>候场　·　规则试验　/　12</span><span>已确认 V0.2　 ·　离线运行</span></footer>
+</main>
+<script>
+'use strict';
+const art={
+moon:'M18 18A9 9 0 0 1 7 3a9 9 0 1 0 11 15ZM17 3v7m-3.5-3.5h7',mountain:'M2 19l6-11 3 4 4-8 7 15H2Zm6-1 3-6m2-3 2 2 2-2',
+box:'M3 7l9-4 9 4v10l-9 4-9-4ZM3 7l9 4 9-4m-9 4v10M8 5l9 4v5',
+hat:'M5 13 7 6Q12 3 17 6l2 7q-7 3-14 0Zm0 0Q-5 19 12 19t7-6M6 10q6 2 12 0',
+shirt:'M8 3 2 7l2 5 3-2v11h10V10l3 2 2-5-6-4q-4 7-8 0ZM12 7v14m2-11v.3m0 4v.3',
+coat:'M8 3 4 6 2 18l4 1 1-8-1 10h12l-1-10 1 8 4-1-2-12-4-3ZM8 3l4 7 4-7M7 15h3m4 0h3m-5-5v11',
+umbrella:'M2 12Q3 4 12 4t10 8Q19 10 16 12q-4-2-8 0-3-2-6 0Zm10-10v2m0 7v8q0 4-4 1M8 12q0-6 4-8 4 2 4 8',
+book:'M5 3h14v18H5Q2 21 4 18V5Q4 3 5 3ZM4 18h15M7 3v15m6-12 3 4-3 4-3-4Z',
+wood:'M12 2 5 10h3l-5 6h7v5h4v-5h7l-5-6h3Z',
+apple:'M12 8Q3 3 4 13t8 7q7 3 8-7T12 8Zm0 0q0-6 6-6-1 5-6 6Zm0 0-3-5',
+cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z',
+soul:'M6 21Q1 12 8 8l1 4q5-4 3-10 13 12 6 18l-3-1-3 3-3-3ZM9 15h.1m5.9 0h.1',
+ball:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18ZM5 7q8 5 0 10M19 7q-8 5 0 10',
+helm:'M4 12q0-9 8-9t8 9l-3 9H7Zm0 0h16M8 12l1 6m3-6v6m4-6-1 6M12 3V1',
+face:'M5 5Q12 0 19 5l-1 10-6 7-6-7ZM7 9l3 1m4 0 3-1m-7 7 2-2 2 2-2 2Z',
+flame:'M12 22Q1 21 5 9l3 4Q12 9 11 2q6 3 5 11l3-4q4 12-7 13ZM9 21l3-6 3 6'};
+
+const db={"pliers": {"name": "工务段液压断轨钳", "slot": "two", "ico": "pliers", "note": "钳口能咬住钢轨。先看下一轮还剩几动。", "mod": {"atk": 27, "agi": -2}}, "coat": {"name": "旧灾区铅衬防爆重甲", "slot": "body", "ico": "coat", "note": "重甲承受的冲击，按物理与魔法分别减免。", "mod": {"def": 16, "res": 10}}, "meter": {"name": "破损的隧道测距仪", "slot": "charm", "ico": "meter", "note": "刻度已经磨花。它能把敏捷从 11 推到 15。", "mod": {"agi": 4, "sight": 10}}, "rod": {"name": "带电的第三轨整流棒", "slot": "two", "ico": "rod", "note": "另有灵力 +40%。换算未定，本页不折成点数。", "mod": {"mag": 25}}, "gun": {"name": "纸月手枪", "slot": "one", "ico": "pistol", "note": "射击扣一份甲型，落空照扣。弹药耗尽后，枪仍提供装备加成。", "mod": {"atk": 22, "agi": -1}}, "a": {"name": "纸月弹药 · 甲型", "slot": "", "ico": "round", "note": "纸月手枪专用。先用本人携带的甲型，再用公用甲型。", "mod": {}}, "b": {"name": "长汀弹药 · 乙型", "slot": "", "ico": "round", "note": "只适配长汀步枪，不能装进纸月手枪。", "mod": {}}, "knife": {"name": "水果刀", "slot": "one", "ico": "knife", "note": "刀柄上还贴着价签。挥刀读取人物物攻，枪在另一手生效时也提供加成。", "mod": {"atk": 5, "agi": 1}}, "hat": {"name": "遮阳帽", "slot": "head", "ico": "hat", "note": "戴在头部，物防对全身生效。", "mod": {"def": 1}}, "aid": {"name": "急救包", "slot": "", "ico": "case", "note": "使用者须有「卫生知识」。试配回复 17 点生命，可为同伴使用。", "heal": 17}, "stone": {"name": "完整灵魂石", "slot": "", "ico": "stone", "note": "击败隧道固定精英所得。可择一提升四灵。本页只核对归属，不结算加点。"}, "band": {"name": "绷带", "slot": "", "ico": "band", "note": "包扎材料。「医疗术Ⅰ」可免除这笔消耗。本页只试分配。"}};
+
+Object.assign(art,{
+pliers:'M4 22 8 12 4 8 6 2l3 5 3 2 3-2 3-5 2 6-4 4 4 10h-3l-4-8h-2l-4 8ZM8 12l4-3 4 3M11 11h2M7 16h3m4 0h3',
+meter:'M4 6h16l2 3v10H2V9ZM6 6V4h3v2m6 0V4h3v2M4 15h16m-11 2h5M7 10a3 3 0 1 0 .01 0M16 10a3 3 0 1 1-.01 0M9 6l1 3h4l1-3',
+rod:'M2 20 13 9l2 2L4 22Zm10-12 4 4m-1-6 3-3 3 3-3 3Zm2-2L15 2m4 5 3 2M9 2 6 6l3 1-4 4m11 3-3 4 3 1-2 3',
+pistol:'M2 6h20v4h-8l-2 4H8l-1 5H2l2-8H2ZM5 8h4m-1 6 1-4h5m-3 0v2M19 6V4M4 16h2',
+round:'M4 18V8Q4 4 7 2q3 2 3 6v10M4 9h6m-7 9h8v3H3Zm11 0V8q0-4 3-6 3 2 3 6v10m-6-9h6m-7 9h8v3h-8Z',
+knife:'M2 20 9 13l2 2-7 7Zm7-7L22 2q0 8-11 13ZM7 11l6 6',
+case:'M3 7h18v13H3Zm5 0V4h8v3M6 9v9M18 9v9m-6-8v7m-3.5-3.5h7',
+stone:'M12 2 19 7 21 16 13 22 4 17 3 9ZM3 9l7 4 9-6m-9 6 3 9m-3-9 2-11m2 0 2 3M4 17l6-4 11 3',
+band:'M3 9Q3 5 11 5h4q6 0 6 5v5q0 5-7 5H9q-6 0-6-5ZM3 9q0 4 9 4t9-4M8 9q0-2 4-2t4 2-4 2-4-2M8 13v6M17 13v6',
+empty:'M12 4v16M4 12h16'
+});
+const $=id=>document.getElementById(id);
+const icon=i=>`<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${art[i]||art.box}"/></svg>`;
+const B=(t,job,v='',style='',no=false,pressed=null)=>`<button type="button" data-do="${job}" data-v="${v}" class="${style}"${no?' disabled':''}${pressed==null?'':` aria-pressed="${pressed}"`}>${t}</button>`;
+const std=(x)=>x>0?'+'+x:String(x);
+const slotNames={head:'头部',body:'躯干',L:'左手',R:'右手',charm:'装饰'};
+const slotKinds={two:'双手',one:'单手',body:'躯干',head:'头部',charm:'装饰'};
+const gear=['pliers','coat','meter','rod'];
+const tags=['一席','二席'];
+let st;
+const actor=i=>st.actors[i], me=()=>actor(st.who), get=n=>st.items.find(it=>it.id===n), cur=()=>get(st.pick);
+const own=i=>i==='p'?'队伍公用':i==='g'?'脚下':tags[i]+' · '+actor(i).name;
+const gearAt=(n,s=st.items)=>s.filter(it=>it.owner===n&&it.at);
+const count=(key,o)=>st.items.filter(it=>it.key===key&&it.owner===o).reduce((n,it)=>n+it.q,0);
+const qty=key=>count(key,st.who)+count(key,'p');
+const healthy=x=>!x.L&&!x.R;
+const stateOK=(it,person)=>it.at==='two'?healthy(person)&&person.strong:!person[it.at]||!['L','R'].includes(it.at);
+const covers=(a,b)=>a===b||(a==='two'&&['L','R'].includes(b))||(b==='two'&&['L','R'].includes(a));
+function add(key,owner,q=1,at=''){
+ const d=db[key];
+ if(!d.slot&&key!=='stone'){
+  const same=st.items.find(x=>x.owner===owner&&x.key===key);
+  if(same){same.q+=q;return same.id}
+ }
+ const it={id:++st.serial,key,owner,at,q};st.items.push(it);return it.id;
+}
+function take(id,q=1){
+ const it=get(id);
+ if(!Number.isInteger(q)||!it||it.q<q||q<1)throw Error('数量不合法');
+ it.q-=q;if(!it.q)st.items=st.items.filter(i=>i.id!==id);
+}
+function move(id,o,q){
+ const it=get(id);
+ if(!it||it.at||!Number.isInteger(q)||q<1||q>it.q||it.owner===o)return false;
+ if(db[it.key].slot&&o==='p')return false;
+ if(it.key==='stone'||db[it.key].slot){it.owner=o;return id}
+ const k=it.key;take(id,q);return add(k,o,q);
+}
+// 有效装备统一进入人物属性。预览、攻击与换装计算共用此处。
+function stats(n,items=st.items){
+ const p=actor(n),base={atk:7,mag:6,agi:11,sight:p.sight,def:0,res:0};
+ const s={...base},parts=[String(base.atk)],seen=new Set();
+ for(const it of gearAt(n,items)){
+   if(seen.has(it.id)||!stateOK(it,p))continue;
+   seen.add(it.id);
+   const mods=db[it.key].mod;
+   for(const [k,v] of Object.entries(mods))s[k]+=v;
+   if(mods.atk)parts.push((mods.atk>0?'+ ':'− ')+Math.abs(mods.atk));
+ }
+ s.actions=1+[15,20,25].filter(m=>s.agi>=m).length;
+ s.atkText=parts.length>1?parts.join(' ')+' = '+s.atk:String(s.atk);
+ return s;
+}
+function init(scene=0,early=false){
+ let pool=scene===2?[['许闻舟',39,80,7],['许闻舟',48,80,7]]:[['灵异警察',120,120,6],['程砚',120,120,4]];
+ st={scene,serial:0,who:0,battle:false,filter:'all',pick:0,want:'',round:0,spent:0,budget:0,items:[],journal:[],phase:early?0:2,first:early?'':'meter',actors:pool.map(([name,hp,max,sight],i)=>({name,hp,max,sight,strong:scene===0&&i===0,aid:scene===2&&i===0,L:false,R:false}))};
+ if(scene===0){
+  if(early)return finish('井前随机领一件，再看击败精英后发哪三件。重新开始只用于试验。');
+  add('meter',0,1,'charm');add('coat',0,1,'body');st.pick=add('pliers',0);add('rod',0);add('stone','p');
+  return finish('井前已领测距仪，精英已倒下。试着装上断轨钳，看看下一轮还剩几动。');
+ }
+ if(scene===1){
+  st.pick=add('gun',0,1,'L');add('knife',0,1,'R');add('a',0);add('a','p',2);add('a',1,4);add('b','p',2);add('hat',0);
+  return finish('点左手看枪，点右手看刀。两种动作都取人物物攻 34，只有射击耗弹。');
+ }
+ st.pick=add('aid',1);add('band','p',3);add('band',1);
+ finish('一席会用药，二席拿着唯一的急救包。试试以一席入战，或先把药转给他。');
+}
+function msg(text,warn=false){
+ st.feedback=text;st.warn=warn;
+ $('feedback').classList.toggle('warn',warn);
+ $('feedback').innerHTML=`<b>${warn?'未执行':'现场'}</b><span>${text}</span>${B('详情','jump','inspect','quick')}`;
+}
+function finish(text){
+ st.journal.unshift(text);st.want='';msg(text);render();
+}
+const fail=s=>msg(s,true);
+function proposal(it){
+ const d=db[it.key],p=me(),n=st.who;
+ let at=it.at||d.slot;
+ if(at==='one')at=st.want||['R','L'].find(x=>!p[x]&&!gearAt(n).some(y=>covers(y.at,x)))||(!p.R?'R':'L');
+ let err='';
+ if(it.owner!==n)err='先交给当前队员，才能装备。';
+ else if(st.battle)err='战中不能自由换装或卸下。';
+ else if(!it.at){
+  if(at==='two'&&!p.strong)err='缺少「上肢健硕」，不能装备双手武器。';
+  else if(at==='two'&&!healthy(p))err='双手武器需要两只可用的手臂。';
+  else if(['L','R'].includes(at)&&p[at])err=slotNames[at]+'不可用。';
+ }
+ const back=it.at?[it]:gearAt(n).filter(g=>covers(g.at,at));
+ const next=st.items.map(a=>a.id===it.id?{...a,at:it.at?'':at}:back.includes(a)?{...a,at:''}:a);
+ return {next,back,err,at};
+}
+function wear(){
+ const it=cur();
+ if(!it||!db[it.key].slot)return;
+ const {next,back,err}=proposal(it);if(err)return fail(err);
+ st.items=next;st.filter='all';
+ finish(own(st.who)+(it.at?' 卸下':' 装上')+'「'+db[it.key].name+'」。'+(!it.at&&back.length?'退回'+back.map(a=>db[a.key].name).join('、')+'。':'')+'下轮 '+stats(st.who).actions+' 动。'+(st.scene===0?'全队生效 '+activeGear().length+' / 4。':''));
+}
+function transfer(to){
+ if(st.battle)return fail('战中禁止转移物品。');
+ const it=cur();if(!it||it.at)return;
+ if(it.owner==='g'&&st.filter!=='g')return;
+ const q=Number($('amt')?.value||1);
+ if(!Number.isInteger(q)||q<1||q>it.q)return fail('请重新选择数量。');
+ const was=it.owner,n=move(it.id,to,q);
+ if(!n)return fail('不能这样转交。');
+ st.filter=to==='g'?'g':'all';st.pick=n;
+ finish(`${db[it.key].name} ×${q}　${own(was)} → ${own(to)}。${to==='g'?'可在「查脚下」中取回。':''}`);
+}
+function openRound(){
+ st.round++;st.spent=0;st.budget=stats(st.who).actions;
+}
+function actionError(it){
+ if(!it)return '请先选中要使用的物品。';
+ if(st.battle&&st.spent>=st.budget)return '本轮行动已用完。请进入下一轮。';
+ if(it.owner!==st.who&&it.owner!=='p')return own(it.owner)+'持有此物，当前角色不能直接取用。';
+ if(it.key==='aid'&&!me().aid)return '缺少「卫生知识」，不能使用急救包。';
+ if(it.key==='gun'||it.key==='knife'){
+   if(!it.at||!stateOK(it,me()))return '该武器当前未生效。';
+   if(it.key==='gun'&&!qty('a'))return '甲型已用尽，无法射击。枪的加成仍生效。';
+ }
+ return '';
+}
+function shoot(hit){
+ const it=cur();if(!st.battle||!it||!['knife','gun'].includes(it.key))return;
+ const e=actionError(it);if(e)return fail(e);
+ const atk=stats(st.who).atk;
+ let note='';
+ if(it.key==='gun'){
+  const owner=count('a',st.who)?st.who:'p',ammo=st.items.find(a=>a.key==='a'&&a.owner===owner);
+  take(ammo.id);note=`${owner==='p'?'公用':'本人'}甲型 −1，尚可用 ${qty('a')} 份。`;
+ }
+ st.spent++;
+ finish(`第 ${st.round} 轮 · ${db[it.key].name}${hit?'命中':'落空'}。人物物攻 ${atk}，已用 1 动。${note}`);
+}
+function use(){
+ const it=cur();if(it?.key!=='aid')return;
+ const e=actionError(it);if(e)return fail(e);
+ const i=Number($('target')?.value),t=actor(i);
+ if(!t||t.hp>=t.max)return fail('目标无须恢复，保留原物。');
+ const old=t.hp,from=own(it.owner);take(it.id);if(st.battle)st.spent++;
+ t.hp=Math.min(t.max,t.hp+db.aid.heal);
+ if(!get(it.id))st.pick=0;
+ finish(`${own(st.who)} 使用急救包，${tags[i]}生命 ${old} → ${t.hp}。${from}扣 1 份${st.battle?'，用 1 动':''}。`);
+}
+function batch(){
+ if(st.scene!==0)return;
+ if(st.phase===0){
+   st.phase=1;st.first=gear[Math.floor(Math.random()*gear.length)];st.pick=add(st.first,st.who);st.filter='all';
+   finish('井前领取「'+db[st.first].name+'」。交给队友或放在地上，再结算精英。');return;
+ }
+ if(st.phase===1){
+   const rest=gear.filter(k=>k!==st.first);st.phase=2;
+   st.pick=rest.map(k=>add(k,st.who))[0];add('stone','p');st.filter='all';
+   finish(`只发其余三件、灵魂石一颗，留下精英尸体一具。井前的${db[st.first].name}未补发。`);
+ }
+}
+function routes(k,v){
+ switch(k){
+ case 'scene':return init(+v);
+ case 'reset':return init(st.scene);
+ case 'early':return init(0,true);
+ case 'batch':return batch();
+ case 'actor':
+  if(st.battle)return fail('试战中锁定入战者。');
+  st.who=+v;st.want='';
+  if(st.filter!=='g'){
+    st.filter='all';
+    if(cur()?.at||!cur())st.pick=st.items.find(x=>x.owner===st.who&&!x.at)?.id||gearAt(st.who)[0]?.id||0;
+  }
+  msg('当前执行者为'+own(st.who)+'。');return render();
+ case 'strong':
+  if(st.scene||st.battle||me().strong)return;
+  me().strong=true;return finish(own(st.who)+' 试设已满足前置并学会「上肢健硕」。');
+ case 'injure':
+  if(!['L','R'].includes(v))return;
+  me()[v]=!me()[v];
+  return finish(own(st.who)+' '+slotNames[v]+(me()[v]?'失能。依赖该臂的装备留槽，停止生效。':'修复。只恢复仍在槽中且有效的装备。'));
+ case 'filter':
+  if(v==='g'&&st.battle)return fail('战中不探查地面。');
+  st.filter=v;st.want='';
+  if(!shown().some(t=>t.id===st.pick))st.pick=shown()[0]?.id||0;
+  msg(v==='g'?'已主动探查脚下，只列出这里放下的物品。':'已切换查看范围，物品归属没有改变。');
+  return render();
+ case 'pick': {
+  const it=get(+v);if(!it)return;
+  st.pick=it.id;st.want='';
+  if(it.at)st.filter='all';
+  msg(`已选择${db[it.key].name}　·　${own(it.owner)}${it.at?'　·　已装备':''}`);
+  render();if(window.innerWidth<=1050)$('inspect').scrollIntoView({block:'start'});return;
+ }
+ case 'hand':
+  if(['L','R'].includes(v)){st.want=v;render()}return;
+ case 'wear':return wear();
+ case 'give':return transfer(v==='p'||v==='g'?v:+v);
+ case 'battle':
+  if(!st.scene)return;
+  st.battle=!st.battle;st.round=0;st.spent=0;st.filter='all';
+  if(st.battle){
+    if(st.scene===1)st.pick=gearAt(st.who).find(t=>t.key==='gun')?.id||gearAt(st.who).find(t=>t.key==='knife')?.id||0;
+    if(st.scene===2)st.pick=st.items.find(t=>t.key==='aid'&&t.owner!=='g')?.id||0;
+    openRound();
+  }
+  finish(st.battle?`仅演示${own(st.who)}的行动，暂时锁定转交与换装。`:'试战结束。已扣物品和生命变化全部保留。');
+  if(st.battle&&window.innerWidth<=1050)$('inspect').scrollIntoView({block:'start'});
+  return;
+ case 'next':
+   if(!st.battle||st.spent<st.budget)return;
+   openRound();return finish(`第 ${st.round} 轮。行动重新计算，消耗品不补充。`);
+ case 'shoot':return shoot(v==='yes');
+ case 'use':return use();
+ case 'jump':return $(v)?.scrollIntoView({block:'start'});
+ }
+}
+
+
+const bar=(n,t,r)=>`<div class="bar"><h2><span class="num">${n}</span>${t}</h2><small>${r}</small></div>`;
+const shown=()=>st.items.filter(it=>!it.at&&(st.filter==='g'?it.owner==='g':it.owner!=='g'&&(st.filter==='all'||it.owner===(st.filter==='self'?st.who:'p'))));
+const metric=(text,k,max='')=>`<span>${text}<strong>${k}</strong>${max?`<small> / ${max}</small>`:''}</span>`;
+const arms=()=>['L','R'].map(k=>B((me()[k]?'修复':'断')+(k==='L'?'左臂':'右臂'),'injure',k,me()[k]?'injury':'')).join('');
+const helpNames={atk:'物攻',mag:'魔攻',def:'物防',res:'魔防',agi:'敏捷',sight:'灵视'};
+function carried(){return st.items.filter(t=>gear.includes(t.key)&&t.owner!=='g')}
+function activeGear(){return carried().filter(t=>t.at&&stateOK(t,actor(t.owner)))}
+function hero(){
+ const looted=carried(),alive=activeGear();
+ const [k,h,s]=st.scene===0?['地铁维护隧道　/　'+['跳井之前','隧道深处','精英战后'][st.phase],
+ st.phase===2?(alive.length===4?'四件一起生效':'四件装备，两只手'):st.phase?'精英还在隧道深处':'井口的第一件装备',
+ [ '在单向入口领一件超额装备。这一次的领取决定精英身上的另外三件。',
+ '把第一件交给同伴，或留在地上。击败精英后，核对掉落。',
+ '断轨钳与整流棒都占双手。试试让队友分持。'][st.phase]]:
+ st.scene===1?['战斗试验　/　双持与弹药','双持时的攻击力','两件武器的加成同时生效。试试打空弹药，再换用刀攻击。']:
+ ['战斗试验　/　药品归属','两个许闻舟','会用药的人和带着药的人，可能隔着一个座位。'];
+ let nums=st.scene===0?metric('在队',looted.length,4)+metric('生效',alive.length,4):st.scene===1?metric('可用甲型',qty('a'))+metric('队友私有',count('a',1-st.who)):metric('队内急救包',qty('aid')+count('aid',1-st.who));
+ let controls=st.scene===0?(st.phase===2?B('从跳井前试起','early','','ghost'):B(st.phase?'模拟击败精英':'随机领一件','batch','','go')):st.battle?
+ B('下一轮','next','','go',st.spent<st.budget)+B('离战','battle','','ghost'):B('以'+tags[st.who]+'入战','battle','','go');
+ if(st.battle)nums+=metric('余动',st.budget-st.spent,st.budget);
+ $('hero').innerHTML=`<div><div class="kicker">${k}</div><h1>${h}</h1><p>${s}</p></div><div class="widgets"><div class="counts">${nums}</div><div class="pair">${controls}</div></div>`;
+}
+function drawActor(){
+ const a=me(),u=stats(st.who),set=gearAt(st.who);
+ const roles=st.actors.map((p,i)=>B(`<b><i>0${i+1}</i>${p.name}</b><small>生命　${p.hp} / ${p.max}</small>`,'actor',i,'',st.battle,i===st.who)).join('');
+ const skill=st.scene===0?(a.strong?'已学「上肢健硕」':'缺「上肢健硕」'+B('试设已学','strong')):st.scene===1?`人物物攻 ${u.atkText}　·　可用甲型 ${qty('a')}`:a.aid?'已学「卫生知识」':'缺「卫生知识」';
+ const slotHTML=Object.entries(slotNames).map(([k,label])=>{
+   const g=set.find(x=>covers(k,x.at)),w=g?db[g.key]:null,off=g&&!stateOK(g,a);
+   const status=off?'失效':a[k]?'缺臂':g?.at==='two'?(k==='R'?'同件':'双手'):g?.key==='gun'&&!qty('a')?'无弹':'';
+   return B(`<span>${label}</span>${icon(w?.ico||'empty')}<span>${g?g.at==='two'&&k==='R'?'与左手共用':w.name:'空'}</span>${status?`<small>${status}</small>`:''}`,'pick',g?.id||'',`slot${g?'':' blank'}${off?' off':''}`,!g,!!g&&g.id===st.pick);
+ }).join('');
+ $('actor').innerHTML=bar('01','随身装备',st.battle?`第 ${st.round} 轮　余 ${st.budget-st.spent} 动`:`敏捷 ${u.agi}　·　${u.actions} 动`)+
+ `<div class="roles">${roles}</div><div class="skill">${skill}</div><div class="slots">${slotHTML}</div>
+ <div class="armtest"><span>模拟伤势</span>${arms()}</div>`;
+}
+function drawBag(){
+ const rows=shown();
+ const filter=[['全部','all'],['本人','self'],['公用','p'],['查脚下','g']].map(([t,val])=>B(t,'filter',val,'',st.battle&&val==='g',st.filter===val)).join('');
+ const items=rows.map(it=>{
+  const d=db[it.key];
+  return B(`${icon(d.ico)}<span><b>${d.name}</b><small class="${it.owner===st.who?'own':''}">${own(it.owner)}${d.slot?'　/　'+slotKinds[d.slot]:''}</small></span><em>×${it.q}</em>`,'pick',it.id,'row',false,it.id===st.pick);
+ }).join('');
+ const text=st.filter==='g'?'只显示试验中主动放下的物品。拾回不重新抽取。':st.scene===0?st.phase===2?'<strong>精英掉落</strong>　余下三件装备、完整灵魂石 ×1。现场另留精英尸体 ×1。':st.phase===1?'井前发过<b> '+db[st.first].name+' </b>。之后按这次领取记录补齐。':'井前尚未领取。首次领取只随机给一件。':st.scene===1?'<strong>甲型弹药</strong>　本人 '+count('a',st.who)+'　公用 '+count('a','p')+'　队友 '+count('a',1-st.who)+'。<br>点本人的手位，可选定这一动使用的武器。':'<strong>急救包</strong>　本人 '+count('aid',st.who)+'　公用 '+count('aid','p')+'　队友 '+count('aid',1-st.who)+'。<br>按座次、随身物与当前技能选择使用者。';
+ $('pack').innerHTML=bar('02',st.filter==='g'?'探查脚下':'随身物品',rows.length+' 条　·　未装备')+`<div class="bins">${filter}</div><div class="bag">${items||`<div class="empty">${st.filter==='g'?'脚下没有放下的物品。':'这里没有未装备的物品。'}</div>`}</div><div class="note">${text}</div>`;
+}
+function numberGrid(a,b){
+ return `<div class="nums">${[['物攻','atk'],['魔攻','mag'],['每轮动数','actions'],['物防','def'],['魔防','res'],['敏捷','agi']].map(([t,k])=>`<div>${t}<b>${a[k]}${a[k]!==b[k]?`<i class="${a[k]>b[k]?'down':'up'}"> → ${b[k]}</i>`:''}</b></div>`).join('')}</div>`;
+}
+function giveTools(it){
+ if(st.battle||it.at)return '';
+ const options=it.q>1?`<label class="spread sub">操作数量<select id="amt">${Array.from({length:it.q},(_,i)=>`<option value="${i+1}">${i+1} 份</option>`).join('')}</select></label>`:'';
+ const destinations=it.owner==='g'?[st.who,...(db[it.key].slot?[]:['p'])]:[0,1,...(db[it.key].slot?[]:['p']),'g'].filter(n=>n!==it.owner);
+ const buttons=destinations.map(n=>B(n==='g'?'放下':n==='p'?'放入公用':(it.owner==='g'?'拾给':'交给')+tags[n],'give',n,n===st.who&&it.owner!==st.who?'go':'')).join('');
+ return `<hr>${options}<div class="moves">${buttons}</div>`;
+}
+function itemPaper(it){
+ const d=db[it.key];
+ const battle=st.battle;
+ let txt='',prev='',ops='',next='';
+ if(d.slot){
+  const {back,at,err,next:after}=proposal(it),wearing=!!it.at,other=it.owner!==st.who;
+  const actual=stats(st.who),potential=err?actual:stats(st.who,after);
+  const mods=Object.entries(d.mod).map(([k,v])=>helpNames[k]+' '+std(v)).join('　');
+  prev=`<div class="sub"><b>装备加成　${mods}</b></div><p class="memo">${d.note}</p>`;
+  if(!other){
+   prev+=`<div class="sub">${err?'当前面板':wearing?'现在 → 卸下后':'现在 → 装备后'}${st.scene===1?'　·　当前物攻 '+actual.atkText:''}</div>`+numberGrid(actual,potential);
+   if(it.key==='meter'||actual.sight!==potential.sight)prev+=`<div class="sub">灵视 ${actual.sight}${actual.sight===potential.sight?'':' → '+potential.sight}</div>`;
+  }
+  if(!battle){
+   if(!wearing&&d.slot==='one'&&!other)ops+=`<div class="tools"><select id="hand" aria-label="选择手位"><option value="L" ${at==='L'?'selected':''}>左手</option><option value="R" ${at==='R'?'selected':''}>右手</option></select>`;
+   else ops+='<div class="tools">';
+   if(!other)ops+=B(wearing?'卸下并收回':at==='two'?'双手装备':'装到'+slotNames[at],'wear','','go',!!err);
+   ops+='</div>';
+   txt=err|| (wearing?'卸下后回到'+tags[st.who]+'的背包。':back.length?'将收回'+back.map(a=>db[a.key].name).join('、')+'。':'无需卸下其他装备。');
+   if(other)txt=it.owner==='g'?'拾回后才能装备。':'物品在同伴手里，先交给'+tags[st.who]+'。';
+   else if(err)txt=`<span class="down">${txt}</span>`;
+  }else if(['gun','knife'].includes(it.key)&&wearing&&!other){
+    const err=actionError(it);
+    txt=err?`<span class="down">${err}</span>`:it.key==='gun'?`将消耗${count('a',st.who)?'本人':'公用'}甲型 ×1，使用 1 动。`:'挥刀使用 1 动，不耗弹药。';
+    ops='<div class="tools">'+B(it.key==='gun'?'射击 · 命中':'挥刀 · 命中','shoot','yes','go',!!err)+B('模拟落空','shoot','no','',!!err)+'</div>';
+  }else txt='战中不能自由换装或转交。选手位查看可用动作。';
+ }else{
+  prev=`<p class="memo">${d.note}</p>`+
+   [[tags[st.who]+' · 本人',count(it.key,st.who)],['队伍公用',count(it.key,'p')],[tags[1-st.who]+' · 队友私有',count(it.key,1-st.who)]].map(([s,v])=>`<div class="supply"><b>${s}</b><strong>${v}</strong></div>`).join('');
+  if(it.key==='aid'&&it.owner!=='g'){
+    let err=actionError(it);
+    const all=st.actors.every(p=>p.hp===p.max);
+    txt=err?`<span class="down">${err}</span>`:all?'所有人生命已满。':'选择接受急救的人。'+(battle?'消耗 1 动。':'');
+    const labels=st.actors.map((p,i)=>`<option value="${i}" ${p.hp>=p.max?'disabled':''}>${tags[i]} ${p.hp} → ${Math.min(p.max,p.hp+d.heal)}</option>`).join('');
+    ops=`<div class="tools"><select id="target" aria-label="受药人" ${err||all?'disabled':''}>${labels}</select>`+B('使用急救包','use','','go',!!err||all)+'</div>';
+  }else if(it.owner==='g')txt='脚下有 '+it.q+' 份，可拾回。';
+  else if(['a','b'].includes(it.key))txt=`本席可调 ${qty(it.key)} 份。点装备栏里的枪查看配对。`;
+  else txt=battle?'战中仅查看，不能转移。':it.key==='stone'?'按取得来源只发一颗。':'选择数量再转交。';
+ }
+ if(battle)next=`<div class="tools">${B('下一轮','next','','',st.spent<st.budget)}${B('离战','battle')}</div>`;
+ return prev+`<div class="cost">${txt}</div>`+ops+giveTools(it)+next;
+}
+function inspect(){
+ const it=cur();
+ if(!it){
+  $('inspect').innerHTML=bar('03','当前面板',own(st.who))+numberGrid(stats(st.who),stats(st.who))+`<p class="memo">${st.phase===0?'可先在井前领取一件装备。':'点手位或清单中的物品，查看具体操作。'}</p>`+(st.battle?B('离战','battle'):'')+jump();
+  return;
+ }
+ const d=db[it.key];
+ $('inspect').innerHTML=bar('03',d.slot?it.at?'已装备':'装备预览':'物品详情',own(it.owner))+`<div class="focus">${icon(d.ico)}<div><h3>${d.name}</h3><span class="sub">${it.at?'占用'+(it.at==='two'?'左、右手':slotNames[it.at]):'数量　× '+it.q}</span></div><span class="stamp">${slotKinds[d.slot]||({aid:'药品',a:'甲型',b:'乙型',stone:'成长',band:'材料'})[it.key]}</span></div>`+itemPaper(it)+jump();
+}
+const jump=()=>`<div class="jump">${B('回到角色','jump','actor')}${B('回到物品','jump','pack')}${B('场景操作','jump','banner')}</div>`;
+function render(){
+ document.querySelectorAll('nav [data-do=scene]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.scene)));
+ hero();drawActor();drawBag();inspect();
+ $('nlog').textContent=st.journal.length;
+ $('lines').innerHTML=st.journal.map((s,i)=>`<li><span>${String(st.journal.length-i).padStart(2,'0')}</span>${s}</li>`).join('');
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-do]');
+ if(!button||button.disabled)return;
+ const {do:job,v}=button.dataset;
+ routes(job,v);
+ if(['scene','reset','early'].includes(job)){
+   $('history').open=false;$('guide').open=false;
+ }
+ if(event.detail===0){
+   const now=Array.from(document.querySelectorAll('button[data-do]')).find(t=>t.dataset.do===job&&t.dataset.v===v&&!t.disabled);
+   if(now)now.focus({preventScroll:true});
+ }
+});
+document.addEventListener('change',e=>{if(e.target.id==='hand')routes('hand',e.target.value)});
+init();
+
+
+</script></body></html>

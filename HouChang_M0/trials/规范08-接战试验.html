@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候场 · 接战与脱战试验</title>
+<style>
+:root{--ink:#252e2b;--paper:#f6f3e9;--t:#165b4e;--w:#fffcf4;--line:#c9c4b4;--muted:#686157;--r:#973d28;--s:"Songti SC","Noto Serif CJK SC",serif;--m:ui-monospace,"SFMono-Regular",Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d6ce;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif}
+main{width:min(1090px,100%);margin:clamp(0px,2vw,26px) auto;padding:clamp(16px,3.5vw,42px);background:var(--paper);box-shadow:0 10px 32px #18332822}
+header,.title,.bar,.sub,.basis,footer,.op{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{font-size:13px;letter-spacing:.11em;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+header b+ b{color:var(--r);letter-spacing:.04em}
+h1,h2,h3,p,dl,dt,dd,fieldset,legend,ol{margin:0}
+h1{font:700 clamp(25px,3.5vw,37px)/1.45 var(--s);letter-spacing:.08em}
+.title{padding:16px 0 18px}.bar{gap:6px}
+button{appearance:none;background:transparent;font:inherit;color:inherit;cursor:pointer;min-height:42px;border-radius:2px;border:1px solid var(--line);touch-action:manipulation;padding:7px 12px;font-weight:500}
+button:focus-visible{outline:3px solid #ba4a26;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}}
+nav{display:grid;gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{display:flex;align-items:center;justify-content:center;gap:10px;padding:9px 4px;font-size:16px;letter-spacing:.04em}
+nav b{font:14px var(--m);opacity:.75}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--w);border-color:var(--ink)}
+#brief{padding:15px 0 18px}
+article{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(302px,1fr);align-items:start;gap:clamp(18px,2.7vw,32px)}
+article>*{min-width:0}
+#board{color:#faf5e6;background:#192f2d;padding:19px 23px 20px;border-radius:2px}
+.sub{font-size:13px;letter-spacing:.06em;color:#d0dcd5}
+#phase{color:#ffd28f;font:700 24px/1.32 var(--s);letter-spacing:.05em}
+#seal{font:13px var(--m);color:#b8d3c8}
+#message{font-size:16px;min-height:62px;margin-top:10px;line-height:1.7}
+#diag{margin:12px 0 19px;display:flex;align-items:stretch;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#diag span{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:2px;line-height:1.4;min-height:60px;border:1px dashed #65827a;color:#c4d6d0;padding:6px 2px}
+#diag span i{font-size:12px;font-style:normal;text-align:center}
+#diag span b{font-size:16px;text-align:center;font-weight:600}
+#diag .hot{color:#ffd2bd;background:#623c31;border:1px solid #bd765a}
+#diag .done{color:#a9eed9;background:#254e42;border:1px solid #699e8a}
+#diag .gold{color:#ffdc9c;background:#493f2b;border:1px solid #b3975d}
+#diag .life{justify-content:flex-end;position:relative;isolation:isolate}
+#diag .life::before{content:"";position:absolute;inset:0 auto 0 0;background:#795043;width:var(--hp);z-index:-1}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid #608078;padding-top:12px}
+dl div{padding-left:12px;border-left:1px solid #45615a;overflow-wrap:anywhere}
+dl div:first-child{border:0;padding:0}
+dt{color:#b4c9c1;font-size:13px}dd{font-size:17px;margin-top:3px;letter-spacing:.01em;font-weight:550;font-variant-numeric:tabular-nums}
+h2{font:700 18px/1.5 var(--s);letter-spacing:.08em}
+.basis{border-top:2px solid var(--ink);padding:10px 0}
+.op{padding:14px 0 10px}
+small{color:var(--muted);font-size:13px}
+#acts,.options{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#acts button{font-size:15px;min-height:46px;padding:8px 5px;background:#fffcf666;border-color:#938c7c}
+#acts button:first-child,.options button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
+#acts button:only-child{grid-column:1/-1}
+fieldset{border:0;padding:0;min-width:0;margin-bottom:15px}
+legend{font-size:14px;color:var(--muted);padding:0 0 6px}
+.options{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.options button{font-size:14px;min-height:42px;padding:6px 4px;line-height:1.4}
+#hint{background:#ece7db;border-left:3px solid var(--r);padding:12px 15px;font-size:14px}
+#hint b{color:var(--r);margin-right:8px}
+section{margin-top:26px}
+ol{list-style:none;padding:0}
+li{display:grid;align-items:baseline;grid-template-columns:38px 1fr;gap:10px;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px}
+li:first-child{background:#e0e8df}
+li em{font:600 13px var(--m);color:var(--t);text-align:center}
+footer{margin-top:19px;border-top:1px solid var(--ink);padding-top:13px;color:var(--muted);font-size:13px;align-items:start}
+footer b{color:var(--r);font:700 15px var(--m)}
+@media(max-width:815px){main{margin:0 auto;max-width:680px}article{grid-template-columns:1fr}.options button{font-size:14px}#opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#opts fieldset:only-child,#opts fieldset[data-name=route]{grid-column:1/-1}#message{min-height:0}nav button{gap:5px;font-size:15px}nav b{font-size:12px}}
+@media(max-width:560px){body{font-size:14px}.title{padding:11px 0}.title button{font-size:13px;min-height:37px;padding:6px 9px}header{font-size:12px}nav{gap:4px}nav button{font-size:14px}nav b{display:none}#brief{font-size:14px;padding:12px 0}#board{padding:14px}#phase{font-size:21px}#message{font-size:14px;line-height:1.55;margin-top:8px}#diag{gap:4px;margin:12px 0 14px}#diag span{min-height:48px}#diag span b{font-size:14px}#diag span i{font-size:11px}dl{column-gap:3px;padding-top:10px}dl div{padding-left:6px}dt{font-size:11px}dd{font-size:14px}h2{font-size:16px}#acts button{font-size:14px}#acts{gap:5px}.op{padding:12px 0 8px}small{font-size:12px}#opts{gap:0 8px}.options button{font-size:13px}fieldset{margin-bottom:12px}#hint{font-size:13px}section{margin-top:18px}li{grid-template-columns:27px 1fr;padding:9px 4px;gap:7px;font-size:13px}}
+@media(max-width:365px){main{padding:12px}.title button{font-size:12px;padding:6px}.bar{gap:4px}h1{font-size:23px}#board{padding:12px}#opts{grid-template-columns:1fr}dd{font-size:13px}#diag span i{font-size:10px}#diag span b{font-size:13px}#seal{font-size:11px}.options button{font-size:14px}#acts button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>候场　/　战斗试验　08</b><b>V0.2　已确认</b></header>
+<div class="title"><h1>接战与脱战</h1><div class="bar"><button id="undo">上一步</button><button id="reset">重新试验</button></div></div>
+<nav aria-label="选择遭遇"></nav>
+<p id="brief"></p>
+<article>
+<div>
+<div id="board">
+<div class="sub"><h2 id="phase"></h2><span id="seal"></span></div>
+<p id="message" role="status"></p>
+<div id="diag"></div>
+<dl></dl>
+</div>
+<div class="op"><h2 id="prompt">选择动作</h2><small id="badge"></small></div>
+<div id="acts"></div>
+</div>
+<aside>
+<div class="basis"><h2>试验条件</h2><small>改动后从头演示</small></div>
+<div id="opts"></div><div id="hint"></div>
+</aside>
+</article>
+<section><div class="basis"><h2>过程记录</h2><small>最新在前，保留最近 40 条</small></div><ol></ol></section>
+<footer><p>本页只验证接战、撤退和战后分支。按钮可直接指定一次攻击或战果，未模拟抽牌、实际伤害与寻路。上一步仅用于试验对照，不会写入游戏存档。</p><b>08</b></footer>
+</main>
+<script>
+// 只重放玩家选定的规则分支。伤害、生死与完整回合由演示按钮明确给出。
+function simulate(scene, options = {}, history = []) {
+  const log = [];
+  let state, note;
+  const enter = (key, text) => {
+    state = key;
+    note = text;
+    log.push(text);
+    if (log.length > 40) log.shift();
+  };
+  const repeat = text => enter(state, text);
+  let view;
+  if (scene === 'escape') {
+    const total = 1 + Number(options.others || 0);
+    const names = '甲乙丙丁戊'.slice(0, Math.min(total, 4));
+    let active = names, off = total - names.length, left = 36, gap = 0, old = '参战中';
+    const reopen = (ids, why) => {
+      active = ids;
+      off = 0;
+      enter('again', why + '新遭遇已成立。');
+    };
+    const returnMap = won => {
+      old = won ? '已击败' : '仍贴身';
+      gap = won ? 0 : 1;
+      active = '';
+      enter(won ? 'win' : 'gap', won
+        ? '本组已击败，队伍回到站台原位。'
+        : '撑到轮末，全队原位续跑。原追兵仍能移动和挡路，1 秒内不能靠贴身再次接战。');
+      if (off) reopen('戊', '回图重查，未参战的戊仍贴身。');
+    };
+    enter('fight', (total===1?'甲贴住队尾，只有它进入本战。':'甲贴住队尾，同时贴身的敌人一同参战。') +
+      (off ? '戊超过四席，留在原位。' : '远处敌人留在场外。'));
+    view = () => {
+      const pack = (phase, actions = []) => [phase, [
+        ['站台剩余', left + ' 秒'], ['当前敌席', active || '空'],
+        ['原参战者', old], ['再接战间隔', gap ? gap + ' 秒' : '无']
+      ], actions];
+      switch (state) {
+        case 'fight': return pack('接战', [
+          ['retreat', '主角发起撤退', () => enter('end', '主角用掉 1 动，全队放弃本轮余下行动。敌方还有 1 动。')],
+          ['win', '击败本组', () => returnMap(true)]
+        ]);
+        case 'end': return pack('等待轮末', [['settle', '结算至轮末', () => {
+          if (Number(options.fall)) enter('dead', '敌方最后一动后主角确认死亡。撤退未完成，停止当前行动。');
+          else returnMap(false);
+        }]]);
+        case 'gap': return pack('原位续跑', [
+          ['run', '沿侧路跑 1 秒', () => {
+            gap = 0; left--; old = '已拉开';
+            enter('clear', '沿畅通的侧路跑开，间隔届满时已脱离接触。站台扣 1 秒，追逐仍可继续。');
+          }],
+          ['wait', '原地等 0.5 秒', () => {
+            gap -= .5;
+            if (gap === 0) reopen(names, '间隔届满，原追兵仍贴身。');
+            else repeat('原地等了 0.5 秒，再接战间隔剩 0.5 秒。站台没有扣时。');
+          }],
+          ['open', '打开完整选面', () => enter('menu', '选面接管操作，站台与再接战间隔都暂停。')],
+          ['other', '另一只敌人贴近', () => {
+            gap -= .25;
+            reopen('己', '原地过了 0.25 秒，场外的己贴近队伍。它没有参加上一战，不受间隔限制。');
+          }]
+        ]);
+        case 'menu': return pack('选面暂停', [['close', '关闭选面', () => enter('gap', '恢复探索，原有间隔接续，不重置。')]]);
+        case 'again': return pack('再次接战');
+        case 'dead': return pack('主角死亡');
+        case 'clear': return pack('拉开距离');
+        case 'win': return pack('战后回图');
+      }
+    };
+  } else if (scene === 'sleep') {
+    let near = !!Number(options.friend ?? 1), far = !!Number(options.far ?? 1), target = '';
+    enter('bed', '近处隔着锁门，远处在楼下。只检查本图仍存在的怪物，未变异的二重身不计。');
+    view = () => {
+      const pack = (phase, actions = []) => [phase, [
+        ['隔门友善怪', near ? '在原处' : '不在场'], ['楼下敌怪', far ? '在原处' : '不在场'],
+        ['本战对象', target || '无'], ['推进时段', state === 'slept' ? '1 段' : '0 段']
+      ], actions];
+      if (state === 'bed') return pack('床边', [
+        ['sleep', '确认睡眠', () => {
+          if (!near && !far) return enter('slept', '整图没有怪物，正常入睡。完成睡眠后推进一个时段。');
+          target = near ? '友善怪' : '楼下敌怪';
+          enter('fight', '睡眠中断，选最近的' + target + '接战。双方原地图位置保留，不入梦。');
+        }],
+        ['leave', '离开床边', () => enter('left', '结束尝试，未推进时段。')]
+      ]);
+      if (state === 'fight') return pack('睡眠中断', [
+        ['win', '击败本次对象', () => {
+          if (near) near = false; else far = false;
+          enter('bed', target + '已被击败，队伍回到床边。不会自动补睡。');
+          target = '';
+        }],
+        ['retreat', '撤退并撑到轮末', () => {
+          enter('bed', target + '仍在原处，敌友关系不因中断睡眠而改变。再睡仍要复查。');
+          target = '';
+        }]
+      ]);
+      return pack(state === 'slept' ? '正常入睡' : '离开床边');
+    };
+  } else if (scene === 'double') {
+    const route = options.route || 'meet';
+    let talks = 0, transfers = route === 'duel' ? 3 : route === 'gate' ? 2 : 0;
+    let grouped = route !== 'meet', full = !!Number(options.full);
+    const duel = () => enter('duel', '第三次转场已成功，主角直接单挑。队友不参战，不能撤退或再次劝说。');
+    if (route === 'duel') duel();
+    else if (route === 'gate') enter('outside', '两人已同队，成功转场两次。下一道入口通向已开放的安全屋。');
+    else enter('meet', '固定对话已经触发。选择和平时，队外一方离开这张整图。');
+    view = () => {
+      const pack = (phase, actions = []) => [phase, [
+        ['相关对话', route==='meet' ? talks + ' / 4' : '不适用'], ['成功转场', transfers + ' 次'],
+        ['双方关系', grouped ? (state === 'duel' ? '斗殴中' : '同队') : '未同队'],
+        ['普通撤退', ['fight','duel','gate'].includes(state) ? '禁止' : '—']
+      ], actions];
+      switch (state) {
+        case 'meet': return pack('初次相遇', [
+          ['fight', '接战', () => enter('fight', '开战前的对话不占次数。每次执行相关对话占 1 动。')],
+          ['peace', '和平', () => enter('peace', '队外一方离开本图，不提供入队选项，不启动同队转场计数。')]
+        ]);
+        case 'fight': return pack('相遇战', [
+          ['talk', '相关对话 · 1 动', () => {
+            talks++;
+            if (talks === 4) enter('invite', '第四次相关对话已执行，战斗立即结束。' + (full ? '队伍已满，无法接纳。' : '可以选择是否接纳。'));
+            else repeat('已执行第 ' + talks + ' 次相关对话，占用 1 动。');
+          }],
+          ['act', '穿插普通行动', () => repeat('普通行动已执行，相关对话次数不变。')],
+          ['defeat', '击败队外者', () => enter('win','队外个体死亡，不能继续执行招募对话。未建立同队关系。')],
+          ['die', '主角死亡', () => enter('dead','主角确认死亡，停止当前行动。')]
+        ]);
+        case 'invite': return pack('招募选择', [
+          ...full ? [] : [['accept', '接纳入队', () => {
+            grouped = true;
+            enter('together', '成功同队，从 0 次开始。离开战斗画面不算转场。');
+          }]],
+          ['decline', '拒绝入队', () => enter('decline', '队外个体离开本图，未同队，不启动转场计数。')]
+        ]);
+        case 'together': return pack('同队探索', [
+          ['travel', '成功转场一次', () => {
+            if (++transfers === 3) duel();
+            else repeat('成功转场 ' + transfers + ' 次，双方继续同行。');
+          }],
+          ['blocked', '尝试转场失败', () => repeat('落点被占，队伍留在原位，次数不变。')],
+          ['door', '通过同图普通门', () => repeat('仍在原整图，次数不变。')]
+        ]);
+        case 'outside': return pack('安全屋外', [['enter', '尝试进入安全屋', () => {
+          grouped = false;
+          enter('gate', '二重身先在门外变异退队并接战。没有进入安全屋，第三次转场未成立。');
+        }]]);
+        case 'duel':
+        case 'gate': return pack(state === 'duel' ? '主角斗殴' : '变异接战', [
+          ['win', '主角获胜', () => {
+            grouped = false;
+            enter('win', transfers === 3 ? '对手死亡，主角存活。保留这次战果，不再随机决定生死。' : '变异个体被击败，队伍仍在门外。需要重新操作入口。');
+          }],
+          ['die', '主角死亡', () => {
+            grouped = false;
+            enter('dead', '主角确认死亡，停止本次行动。其他人不能接管主角。');
+          }]
+        ]);
+        default: return pack(({dead:'主角死亡',win:'战斗结束',peace:'和平离开',decline:'各自离开'})[state]);
+      }
+    };
+  } else if (scene === 'pursuit') {
+    const kush = options.who !== 'shadow', limit = Number(options.rounds || 3);
+    let count = 0, rounds = 0, acted = false, battle = 1;
+    enter('fight', (kush ? '发现残颅后第一次被追上。' : '车厢黑影第一次追上队伍。') + '本次试设每战撑过 ' + limit + ' 个完整回合。');
+    view = () => {
+      const pack = (phase, actions = []) => [phase, [
+        ['当前遭遇', '第 ' + battle + ' 战'], ['完整回合', rounds + ' / ' + limit],
+        ['指定自动脱战', count + ' 次'], ['追逐者', kush ? '库什纳' : '车厢黑影']
+      ], actions];
+      if (state === 'fight') return pack('追逐战', [
+        ...acted ? [] : [['act', '只执行一动', () => {
+          acted = true;
+          repeat('一动已执行，本回合尚未结束。完整回合数不变。');
+        }]],
+        ['round', '撑到本轮结束', () => {
+          rounds++; acted = false;
+          if (rounds < limit) return repeat('第 ' + rounds + ' 回合结束，本战继续。');
+          count++;
+          if (kush && count === 3) enter('accepted', '第三次指定自动脱战，获得认可并开启「重塑身体」。尚未自动入队。');
+          else enter('chase', '第 ' + count + ' 次指定自动脱战，回图续跑。同一追兵 1 秒内不能因贴身再接战。');
+        }],
+        ...rounds === limit - 1 ? [['die', '达标回合中死亡', () => enter('dead', '本轮结算中主角确认死亡，没有撑过这一轮。不增加指定脱战次数，不续跑。')]] : []
+      ]);
+      if (state === 'chase') return pack('续跑', [
+        ['catch', '间隔后再次追上', () => {
+          battle++; rounds = 0;
+          enter('fight', '再次被追上，新一战从 0 个完整回合开始。');
+        }],
+        ['lose', '失去视线', () => repeat('断视没有结束剧情追逐，也没有产生新的脱战次数。')],
+        ...kush ? [] : [['arrive', '列车到站', () => enter('arrived', '到站结束车厢追逐，地面出站区无怪。')]]
+      ]);
+      return pack(({accepted:'获得认可',dead:'主角死亡',arrived:'抵达新城区'})[state]);
+    };
+  } else if (scene === 'lock') {
+    const lock = options.target !== 'door', name = lock ? '锁' : '门扇';
+    let hp = 100, round = 1, used = 0;
+    const strike = value => {
+      hp = Math.max(0,hp-value); used++;
+      if (hp === 0) return enter('broken', lock ? '锁已破坏，门仍关着。队伍没有移动。' : '门扇已破坏，队伍仍在入口原位。通过和转场另行判断。');
+      repeat('对' + name + '造成最大生命的 ' + value + '% 有效伤害，本轮内保留。');
+    };
+    enter('fight', '本例每回合可合力出手两次。目标没有行动，每个新回合开始前自动回满。');
+    view = () => {
+      const pack = (phase, actions = []) => [phase, [
+        ['本次目标', name],['当前回合', '第 ' + round + ' 轮'],
+        ['目标生命', hp + '%'],['本轮已出手', used + ' / 2']
+      ], actions];
+      if (state === 'fight') return pack('合力攻击', [
+        ...used < 2 ? [['hit40','打掉 40%',()=>strike(40)],['hit60','打掉 60%',()=>strike(60)]] : [],
+        ['next', '进入下一回合', () => {
+          round++; hp = 100; used = 0;
+          repeat('目标尚未破坏，新一轮开始前回满生命。');
+        }],
+        ['stop', '停止攻击', () => enter('stopped', '停止攻击，门和锁没有被破坏。下次从满生命开始。')]
+      ]);
+      if (state === 'stopped') return pack('已停手', [['retry','重新挑战',()=>{
+        hp = 100; round = 1; used = 0;
+        enter('fight','重新攻击同一目标，生命已回满。');
+      }]]);
+      return pack('目标破坏');
+    };
+  } else throw new Error('未知试验场景');
+  for (const id of history) {
+    const option = view()[2].find(row => row[0] === id);
+    if (option) option[2]();
+  }
+  const [phase,stats,choices] = view();
+  return {phase, message: note, stats, actions: choices.map(([id,label])=>[id,label]),log,state};
+}
+const $=id=>document.getElementById(id),el=(name,txt='')=>{const n=document.createElement(name);n.textContent=txt;return n};
+const modes={
+ escape:['撤退','站台还剩 36 秒，甲贴住队尾。试着下令撤退，再比较等在原地和沿侧路跑开的后果。','先试单只追兵，再改为五只。第五只没有参加首战，回图重查时仍可拦人。',{others:0,fall:0}],
+ sleep:['睡眠','一只友善怪物隔着近处的锁门，另一只敌怪在楼下。试着撤退一次，再用同一张床。','友善与否不影响睡眠检查。试着逐只清除，或把两只都移出整图，观察何时才能入睡。',{friend:1,far:1}],
+ double:['二重身','分别试走相遇、斗殴和安全屋入口。只有相遇战可以通过四次对话停战。','在第二句后穿插一动，再说两句。入队后试试普通门和失败的转场，最后完成三次转场。',{route:'meet',full:0}],
+ pursuit:['追逐','先试一次行动，再撑过指定回合。比较库什纳与车厢黑影第三次自动脱战后的去向。','每一战单独计算完整回合。这里的回合数只供试验。失去视线不增加次数。',{who:'kush',rounds:2}],
+ lock:['门锁','攻击门或锁。比较同轮合击与分两轮出手，再看看破坏目标后队伍站在哪里。','两次攻击分别打掉最大生命的 40% 和 60%。在中间换一轮，或先停手再挑战。',{target:'lock'}]
+};
+const fields={
+ others:['贴身敌人数',[[0,'一只'],[1,'两只'],[4,'五只']]],
+ fall:['敌方最后一动',[[0,'主角生还'],[1,'主角死亡']]],
+ friend:['隔门友善怪',[[1,'在场'],[0,'移除']]],
+ far:['楼下敌怪',[[1,'在场'],[0,'移除']]],
+ route:['起点',[['meet','初次相遇'],['duel','主角斗殴'],['gate','安全屋外']]],
+ full:['招募席位',[[0,'有空位'],[1,'已满员']]],
+ who:['追逐者',[['kush','库什纳'],['shadow','车厢黑影']]],
+ rounds:['试设每战回合数',[[2,'2 回合'],[3,'3 回合'],[4,'4 回合']]],
+ target:['选定目标',[['lock','门锁'],['door','门扇']]]
+};
+const settings=Object.fromEntries(Object.entries(modes).map(([k,v])=>[k,{...v[3]}]));
+let scene='escape',seq=[],cur;
+const opt=()=>settings[scene],two=i=>String(i).padStart(2,'0');
+function button(label,callback,code){
+ const b=el('button',label);b.type='button';b.onclick=callback;if(code)b.dataset.id=code;return b;
+}
+Object.keys(modes).forEach((k,i)=>{
+ const b=button(modes[k][0],()=>{scene=k;start()},k);
+ b.prepend(el('b',two(i+1)));document.querySelector('nav').append(b);
+});
+function showDiagram(){
+ const diagram=$('diag'),o=opt(),s=cur.state,values=Object.fromEntries(cur.stats);
+ const tag=(label,detail,color='',hp='')=>{
+   let a=el('span');a.className=color;if(hp)a.style.setProperty('--hp',hp);
+   a.append(el('b',label),el('i',detail));diagram.append(a);
+ };
+ diagram.replaceChildren();
+ if(scene==='escape'){
+  for(let n of '甲乙丙丁戊'.slice(0,o.others+1)){
+   const active=values['当前敌席'].includes(n),k=n==='戊'?'场外':values['原参战者'];
+   tag(n,active?'参战':k,active?'hot':k==='仍贴身'?'gold':k==='场外'?'':'done');
+  }
+  if(values['当前敌席']==='己')tag('己','新接触','hot');
+  else if(o.others<4)tag('己','尚未接触');
+ }else if(scene==='sleep'){
+  for(const [p,n] of [['隔门友善怪','友善怪'],['楼下敌怪','楼下敌怪']]){
+   const active=values['本战对象']===n;
+   tag(p,active?'本次参战':values[p],active?'hot':values[p]==='在原处'?'gold':'');
+  }
+  tag('二重身','不计入');
+ }else if(scene==='double'){
+  if(o.route==='meet'&&!seq.includes('accept')){
+   let j=parseInt(values['相关对话']);
+   for(let i=1;i<=4;i++)tag('第'+i+'次',i<=j?'已执行':s==='peace'?'跳过':'未执行',i<=j?'done':'');
+  }else{
+   const j=parseInt(values['成功转场']);
+   for(let i=1;i<=3;i++){
+    let blocked=i===3&&o.route==='gate'&&s!=='outside';
+    tag('转场 '+i,blocked?'门外变异':i<=j?'成功':'未完成',blocked?'hot':i<=j?'done':'');
+   }
+  }
+ }else if(scene==='pursuit'){
+  const n=parseInt(values['完整回合']);
+  for(let i=1;i<=o.rounds;i++)tag('第'+i+'轮',i<=n?'已撑过':s==='dead'?'未撑过':i===n+1?'进行中':'未开始',i<=n?'done':s==='dead'?'hot':i===n+1?'gold':'');
+ }else{
+  const hp=values['目标生命'];
+  tag(s==='broken'?'已经破坏':s==='stopped'?'下次满血':'剩余 '+hp,s==='broken'?'队伍仍在原位':s==='stopped'?'未破坏，停止前余 '+hp:'新回合前未破坏则回满','life '+(s==='broken'?'done':'gold'),s==='stopped'?'100%':hp);
+ }
+}
+function refresh(){
+ cur=simulate(scene,opt(),seq);
+ $('phase').textContent=cur.phase;
+ $('message').textContent=cur.message;
+ $('seal').textContent='第 '+two(seq.length)+' 步';
+ $('undo').disabled=!seq.length;
+ const dl=document.querySelector('dl');dl.replaceChildren();
+ cur.stats.forEach(([key,v])=>{const row=el('div');row.append(el('dt',key==='再接战间隔'?'原追兵间隔':key),el('dd',v));dl.append(row)});
+ showDiagram();
+ $('acts').replaceChildren();
+ $('prompt').textContent=cur.actions.length?'选择动作':'本次分支结束';
+ $('badge').textContent=cur.actions.length?'按实际选择推进':'可回退比较';
+ for(let [id,label] of cur.actions){
+  const b=button(label,()=>{seq.push(id);refresh()},id);$('acts').append(b);
+ }
+ if(!cur.actions.length)$('acts').append(button('再试一次',()=>{seq=[];refresh()},'again'));
+ const ol=document.querySelector('ol');ol.replaceChildren();
+ [...cur.log].reverse().forEach((s,i)=>{let li=el('li');li.append(el('em',two(cur.log.length-i)),el('span',s));ol.append(li)});
+}
+function start(){
+ seq=[];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(scene===b.dataset.id)));
+ $('brief').textContent=modes[scene][1];
+ if(scene==='sleep'&&(!opt().friend||!opt().far))$('brief').textContent='试着使用同一张床。近处是隔着门的房间，远处是同一张地图的楼下。';
+ const hint=scene==='double'&&opt().route==='gate'?'队里已有二重身，之前成功转场两次。试试第三次转场恰好要进入安全屋的情况。':scene==='double'&&opt().route==='duel'?'本次跳到第三次成功转场后。旁观队友不参战，生死按实战决定。':modes[scene][2];
+ $('hint').replaceChildren(el('b','对照'),document.createTextNode(hint));
+ $('opts').replaceChildren();
+ for(let k of Object.keys(opt())){
+  if(k==='full'&&opt().route!=='meet')continue;
+  const [name,choices]=fields[k],fs=el('fieldset'),bar=el('div');
+  fs.dataset.name=k;bar.className='options';bar.style.setProperty('--n',choices.length);fs.append(el('legend',name));
+  for(let [v,l] of choices){
+   const b=button(l,()=>{if(opt()[k]!==v){opt()[k]=v;start()}});
+   b.dataset.val=String(v);b.setAttribute('aria-pressed',String(opt()[k]===v));bar.append(b);
+  }
+  fs.append(bar);$('opts').append(fs);
+ }
+ refresh();
+}
+$('undo').onclick=()=>{if(seq.length){seq.pop();refresh()}};
+$('reset').onclick=()=>{seq=[];refresh()};
+start();
+</script>
+</body>
+</html>

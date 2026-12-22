@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>候场　·　离线开发工作台 M0</title>
+<style>
+:root{--gold:#efc078;--base:#0a1216;--line:#344347;--mute:#a8bcbb;--paper:#f3f1e6;--ser:"Songti SC","Noto Serif CJK SC",SimSun,serif;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--paper);background:var(--base);scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.shell{width:min(92vw,1200px);margin:auto}header,nav,footer,.title,.buttons,.logo{display:flex;align-items:center;gap:26px}
+header{justify-content:space-between;min-height:82px}nav{font-size:14px;color:#d2dcd8}.logo{gap:13px}.logo strong{font:700 27px var(--ser);letter-spacing:.17em}
+.logo small{color:var(--mute);font:13px monospace;border-left:1px solid var(--line);padding-left:16px}.logo svg{width:36px;height:38px;fill:none;stroke:var(--gold);stroke-width:1.6}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;min-height:clamp(326px,30vw,412px);padding:46px 5.3%;background:#12202b url(assets/station.png) 62% 4%/cover;border:1px solid #445457}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061119ee,#061019a8 37%,#0611190c 85%),linear-gradient(0deg,#030f1a80,transparent 50%)}
+.hero:after{inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--gold) 19%,#efd78a66 19%,transparent)}
+small,.num,footer,summary{font-size:13px;color:var(--mute)}.route{font-size:13px;color:var(--gold);letter-spacing:.15em;display:flex;align-items:center;gap:11px}.route i{width:28px;height:1px;background:var(--gold);display:block}
+h1,h2,h3,p{margin:0}h1{font:600 clamp(40px,4.5vw,69px)/1.23 var(--ser);letter-spacing:.08em;margin:18px 0 13px} .hero p{color:#d9e0dd;font-size:16px;line-height:1.85;text-shadow:1px 1px 3px #001;max-width:31em}
+.buttons{gap:22px;margin-top:30px;font-size:15px}.buttons .cta{display:flex;align-items:center;gap:40px;padding:12px 20px;font-weight:650;background:var(--gold);color:#17242c}.cta:hover{background:#ffdeb0}.buttons span{font:20px Georgia}.minor{border-bottom:1px solid #ffffff80;padding-bottom:2px}
+.title{gap:15px;margin:44px 0 20px}.title:after{content:"";height:1px;flex:1;background:var(--line)}h2{font:600 26px var(--ser);letter-spacing:.06em}.num{color:var(--gold);font:14px monospace;letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tool{position:relative;padding:23px 24px 25px;border:1px solid var(--line);background:#101b20}.tool svg{width:28px;height:28px;stroke:var(--gold);stroke-width:1.3;fill:none;stroke-linejoin:round;stroke-linecap:round}.tool:after{content:"↗";position:absolute;right:24px;top:20px;color:var(--mute);font-size:18px}
+.tool:hover,.trials a:hover,details:hover{border-color:#948664;background:#12242a}.tool:hover:after{color:var(--gold)}
+h3{font:600 21px var(--ser);letter-spacing:.04em;margin:9px 0 8px}.tool p,section>p,details p,li{font-size:14px;line-height:1.85;color:var(--mute)}
+.trials{display:grid;grid-template-columns:repeat(4,1fr);margin-top:15px;gap:0 23px}
+.trials a{display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--line);gap:14px;font-size:15px;padding:6px 3px}.trials a:after{content:"↗";margin-left:auto;font:14px sans-serif;color:var(--mute)}.trials em{font:12px monospace;color:#86a7a8}
+details{background:#0e191e;border:1px solid var(--line);margin:10px auto;padding:0 20px}summary{font-size:15px;cursor:pointer;color:var(--paper);padding:16px 0}
+summary::marker{color:var(--gold)}details[open] summary{color:var(--gold)}details p{padding-bottom:15px}ol{padding-left:24px;margin:0 0 20px}li+li{margin-top:9px}li b{color:#eeeadd}kbd{padding:1px 5px;border:1px solid #536061;color:#eee8dc;font-family:monospace}
+details a:not(.art){color:var(--gold);text-decoration:underline;text-underline-offset:.3em}footer{margin:45px 0 0;padding:23px 0 34px;border-top:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}footer a{color:#d3d9d4}
+.strip{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));padding:0 0 22px}.wide{grid-template-columns:repeat(auto-fit,minmax(186px,1fr))}
+.art{font-size:13px;display:flex;flex-direction:column;text-align:center;align-items:center;gap:7px}.art img{width:100%;height:136px;object-fit:contain;background:#091114}.wide img{height:126px}.art span{color:#94a9ab;font:11px monospace}
+@media(max-width:820px){.grid,.trials{grid-template-columns:1fr 1fr}nav{gap:15px}.logo small{display:none}.hero{padding:32px;min-height:300px}.hero p{font-size:15px}.tool{padding:19px}.hero:before{background:linear-gradient(90deg,#061119dd,#06111940)}}
+@media(max-width:560px){.logo strong{font-size:22px}.logo{gap:6px}.logo svg{width:28px}nav{gap:11px;font-size:13px}header{gap:8px;min-height:63px}.hero{padding:26px 20px 25px;min-height:325px;background-position:63% 50%;justify-content:flex-end}.hero:before{background:linear-gradient(0deg,#03101bf7 2%,#0b1a248a 75%,#06132110)}.hero p{font-size:14px}.buttons{margin-top:24px;gap:15px;font-size:14px}.buttons .cta{gap:18px;padding:11px 16px}
+ .title{margin:32px 0 16px;gap:10px}h2{font-size:22px}.grid{grid-template-columns:1fr;gap:9px}.tool{padding:18px 37px 18px 60px}.tool svg{position:absolute;left:16px;top:19px}.tool:after{top:16px;right:15px}.tool h3{font-size:19px;margin:0 0 6px}.tool p{font-size:13px}.trials{column-gap:15px}.trials a{font-size:14px;gap:6px}.trials a:after{display:none}.wide{grid-template-columns:1fr 1fr}footer{gap:16px}.wide img{height:110px}}
+</style>
+</head>
+<body id="top">
+<header class="shell"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="12" stroke-dasharray="1 2"/><path d="M0 20h12m16 0h12M20 0v8m0 24v8M13 25l7-17 7 17-7-5zM20 8v12m-3 7h6"/></svg><strong>候场</strong><small>离线开发工作台　M0</small></div>
+<nav><a href="#tools">制作工具</a><a href="#trials">机制试验</a><a href="#guide">试走说明</a></nav></header>
+<main class="shell">
+<section class="hero">
+ <div class="route">M0<i></i>地铁试段</div>
+ <h1>末班车之前</h1>
+ <p>值班室和站台各有一张床。<br>隔着一道铁门，哪一边能安稳睡着？</p>
+ <div class="buttons"><a class="cta" href="game/index.html">进入大厅 <span>→</span></a><a class="minor" href="HC_K1/本次更新.html">查阅规范 01–16</a></div>
+</section>
+<section id="tools">
+ <div class="title"><span class="num">01</span><h2>制作工具</h2></div>
+ <div class="grid">
+ <a class="tool" href="tools/editor.html"><svg viewBox="0 0 28 28"><path d="M3 3h22v22H3zM10 3v22M18 3v15M3 10h7m8 0h7M3 18h22M10 10h4v4"/></svg><h3>整数格制图室</h3><p>摆门、床和怪物，核对声路。改完直接试玩，或导出地图文件。</p></a>
+ <a class="tool" href="tools/skills.html"><svg viewBox="0 0 28 28"><path d="m7 20-4-14 12-4 1 4M12 6h13v19H12zM18.5 10l3 5-3 5-3-5zM8 7l1 5"/></svg><h3>技能试配台</h3><p>从 13 名角色和 91 条技能起步，试学、发牌、调用原件，导出草稿。</p></a>
+ <a class="tool" href="HC_K1/tools/候场-背景像素化工具.html"><svg viewBox="0 0 28 28"><path d="M3 8V3h5m12 0h5v5m0 12v5h-5M8 25H3v-5M6 19v-4h5v-5h5V6h5v13zM6 22h15M16 15h5"/></svg><h3>背景像素化</h3><p>用站台样图校准格子，检查透明边，批量转换场景图层。</p></a>
+ <a class="tool" href="HC_K1/tools/装备标定.html"><svg viewBox="0 0 28 28"><path d="M4 8h20M4 20h20M18 16v8M10 4v8M6 14h16M13 14l2-2 2 2-2 2z"/></svg><h3>装备标定</h3><p>比较装备属性与估值。沿用早期工具，攻击结算以规范 12 为准。</p></a>
+ <a class="tool" href="HC_K1/tools/C01属性面板.html"><svg viewBox="0 0 28 28"><circle cx="14" cy="9" r="6"/><path d="M3 25c1-13 21-13 22 0M10 21h8M14 17v8"/></svg><h3>灵异警察属性面板</h3><p>调整 C01 的成长和装备，核对角色属性与派生数值。</p></a>
+ <a class="tool" href="HC_K1/本次更新.html"><svg viewBox="0 0 28 28"><path d="M2 5q6-2 12 1v18q-6-3-12-1zM26 5q-6-2-12 1v18q6-3 12-1zM6 10l5 1M6 15l5 1M18 11l4-1"/></svg><h3>全游戏规范索引</h3><p>离线检索全文和新旧裁决。09 部分已定，16 为讨论稿，另有一份附录。</p></a>
+ </div>
+</section>
+<section id="trials">
+ <div class="title"><span class="num">02</span><h2>机制试验</h2></div>
+ <p>这些独立试验保留各自的样例和试值。它们与地铁试段分开运行，进度互不相通。</p>
+ <div class="trials"><a href="trials/规范05-通行试验.html"><em>05</em>地图通行</a>
+<a href="trials/规范06-探查试验.html"><em>06</em>探查与交互</a>
+<a href="trials/规范07-追逐试验.html"><em>07</em>感知与追逐</a>
+<a href="trials/规范08-接战试验.html"><em>08</em>接战与脱战</a>
+<a href="trials/规范09-手牌试验.html"><em>09</em>战斗手牌</a>
+<a href="trials/规范10-结算试验.html"><em>10</em>伤害结算</a>
+<a href="trials/规范11-长桌试验.html"><em>11</em>长桌领牌</a>
+<a href="trials/规范12-背包试验.html"><em>12</em>背包与装备</a>
+<a href="trials/规范13-制作与交易试验.html"><em>13</em>制作与交易</a>
+<a href="trials/规范14-死亡与转化试验.html"><em>14</em>死亡与转化</a>
+<a href="trials/规范15-任务与结局试验.html"><em>15</em>交易与结局</a>
+<a href="trials/规范16-声画与操作试验.html"><em>16</em>声画与操作</a>
+<a href="trials/appendix/结算演出试验.html"><em>附</em>结算演出</a>
+<a href="trials/候场-站台行动实验.html"><em>A</em>站台行动</a>
+<a href="trials/候场-拓本试发.html"><em>B</em>拓本试发</a>
+<a href="trials/候场-长桌之梦.html"><em>C</em>长桌之梦</a></div>
+</section>
+<section id="guide">
+ <div class="title"><span class="num">03</span><h2>试走与交接</h2></div>
+ <details open><summary>从值班室走到站台</summary>
+ <ol>
+ <li><b>听敲门。</b> 进入大厅，选「进入值班室」。不用移动，按两次 <kbd>F</kbd>，比较同一面墙的回应。</li>
+ <li><b>开门。</b> 向下走一格，按住 <kbd>C</kbd> 点右方向原地转身，再按 <kbd>E</kbd>。触屏可点方向盘中央切换转向。</li>
+ <li><b>到站台。</b> 右行六格，在金色门前按 <kbd>E</kbd>。转场后右行一格，再按 <kbd>E</kbd> 入睡，隔着铁门的怪物会打断睡眠。</li>
+ <li><b>用旧拓本。</b> 调用一次「引符化火」原件，再打出两张留在手里的同名拓本。战后时段不动，要再按 <kbd>E</kbd> 睡一次。</li>
+ <li><b>回到长桌。</b> 在神仆发问时存档，选「空手醒来」。回到大厅，载入刚才的节点，检查时段是否回到作答前。</li>
+ </ol>
+ <p>只想试存档，可以从出生点左行一格后按 <kbd>E</kbd>。请用同一浏览器、同一路径打开。当前样机全局只保留一个节点，覆盖前会询问。</p></details>
+ <details><summary>素材柜　／　13 名角色 · 10 幅怪物立绘 · 7 幅场景与设计稿</summary>
+ <p>点击查看透明原图或场景原图。此处的编号按资源文件排列。</p>
+ <div class="strip" data-list="characters"></div><div class="strip" data-list="foes"></div><div class="strip wide" data-list="draft"></div>
+ </details>
+ <details><summary>开发交接与测试</summary><p>先读 <a href="README.md">使用说明</a> 和 <a href="TASKS.md">任务与验收</a>。核心调用见 <a href="game/CORE.md">运行内核</a>，样图见 <a href="maps/metro.json">地图 JSON</a>。改图和技能时分别查 <a href="tools/EDITOR.md">制图说明</a> 与 <a href="tools/SKILLS.md">试配说明</a>。</p>
+ <p>M0 使用单人、单层地图和静止试靶。追逐、长桌领牌、完整战斗与结局演出可在独立试验中查看。下一轮开发的建议顺序见任务书。</p></details>
+</section>
+</main>
+<footer class="shell"><span>候场　／　M0　·　K1 第 08 份增量</span><a href="#top">返回页首 ↑</a></footer>
+<script src="assets/catalog.js"></script>
+<script>
+const pairs=n=>String(n).padStart(2,'0');
+function show(list,items){
+ const host=document.querySelector('[data-list="'+list+'"]');
+ for(const [path,name,id] of items){
+  const a=document.createElement('a'), img=new Image(), tag=document.createElement('span');a.className='art';a.href='assets/'+path+'.png';
+  img.alt=name;img.loading='lazy';img.src=a.href;tag.textContent=id;
+  a.append(img,tag,document.createTextNode(name));host.append(a);
+ }
+}
+show('characters',HCCatalog.actors.map(a=>['characters/'+a.id.slice(1),a.name,a.id]));
+show('foes',Array.from({length:10},(_,i)=>['foes/'+pairs(i+1),['多臂长口','晶簇笼首','日轮舞者','负茧偶','骨管乐手','缝面拖偶','翼上矛阵','象首力士','托眼祭司','双角侍者'][i],pairs(i+1)]));
+show('draft',[['office','值班室'],['station','地铁站台'],['moon','巨月长桌'],['cv','求职简历'],['face','死亡标记'],['charm','转运纸人'],['turn','行走姿态']].map(([path,n])=>[path,n,path+'.png']));
+</script></body></html>

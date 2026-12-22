@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>候场　／　规范 15　结局与角色后日谈 · 已确认</title>
+<style>:root{--muted:#a5b7b6;--paper:#e4e0cf;--ink:#222721;--gold:#edcd86;--mint:#a4deca;--edge:#384a47;--fog:#f0eedf;--verm:#ffad96;--song:"Songti SC",SimSun,"Noto Serif CJK SC","Source Han Serif SC",serif;--mono:Consolas,ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 40% 0,#1a2729,transparent 60%),#080e10;min-height:100vh;font:15px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--fog);font-variant-numeric:tabular-nums}
+main{width:min(1200px,95%);margin:0 auto;padding:17px 0}
+h1,h2,h3,h4,p,dl,dd,ol{margin:0}h1,h2,h3{font-family:var(--song)}b,strong{font-weight:650}
+header,nav,footer,.brand,.bar,.inktop,.pair,.sides,.tags,.tag,.rline,.metric,.boxhead,.selector,.tick{display:flex;gap:9px;align-items:center}
+header,footer,.inktop,.bar,.rline,.boxhead,.tick{justify-content:space-between}
+header{margin-bottom:14px}.brand{white-space:nowrap}.brand svg{width:38px;color:var(--gold)}.brand b{font:700 25px var(--song);letter-spacing:.16em}
+.brand span{padding-left:16px;border-left:1px solid var(--edge);font-size:14px;color:var(--muted);letter-spacing:1.6px}
+button,select,summary{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select{font-size:14px;line-height:1.42;border:1px solid #455855;min-height:42px;min-width:0;padding:8px 12px;background:#172323;color:var(--fog);border-radius:3px;transition:background .15s,border-color .15s}
+nav button{background:#10191a;min-height:40px}button:disabled{cursor:default;opacity:.56}button[aria-pressed=true],button[aria-pressed=true]:enabled:hover{background:#332f24;border-color:#ae8c4e;color:#ffdb92}
+button.go{background:var(--gold);border-color:var(--gold);color:#1b221f;font-weight:700;letter-spacing:.05em}
+button.risk{color:#ffb9a5;background:#351e19;border-color:#8a473b}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #ffe199;outline-offset:3px}button:active:enabled{transform:translateY(1px)}
+@media(hover:hover){button:enabled:hover,select:hover{border-color:#d3bb83;background:#233735}button.go:enabled:hover{background:#fbe3a6}button.risk:enabled:hover{background:#512b24}}
+#reset{color:#bbcecb}
+.hero{position:relative;isolation:isolate;background:#0c1719;overflow:hidden;border:1px solid #425451}.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 46%;filter:saturate(.72) brightness(1.3);z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071214fa 1%,#081316ce 30%,#0b151900 65%,#0b1315e0 95%),linear-gradient(0deg,#061619af,transparent 92%)}
+#scene{min-height:151px;display:flex;justify-content:space-between;align-items:center;padding:23px 27px;gap:12px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;color:var(--gold)}.kicker:before{content:"";display:inline-block;width:25px;height:2px;background:var(--gold)}
+h1{font-size:34px;line-height:1.5;letter-spacing:1.5px;margin:5px 0 3px;text-shadow:0 2px 12px #040a0c}#scene p{font-size:14px;color:#dfdfd2;max-width:610px}
+#scene .metric{gap:17px;justify-content:flex-end;flex-wrap:wrap;flex-shrink:0}
+.metric span{display:grid;text-align:right;gap:4px;line-height:1.45;color:#b9cbc8;font-size:12px;letter-spacing:1px}.metric b{font-family:var(--song);font-size:20px;color:var(--gold)}
+#message{position:sticky;top:0;z-index:5;margin:10px 0 12px;display:flex;align-items:center;gap:11px;background:#162927;border-left:3px solid #75b8a6;min-height:50px;padding:10px 14px;color:#dcebe5;font-size:14px;box-shadow:0 2px 10px #0712125c}#message>b{color:var(--mint);font-size:14px;display:inline-block;flex:none}#message span{flex:1}
+#message.warn{background:#3d2720;border-color:#d07860;color:#ffe2d2}#message.warn b{color:var(--verm)}
+.quick,.mobnav{display:none}
+.columns{display:grid;grid-template-columns:.84fr 1.13fr 1fr;align-items:stretch;gap:12px}
+.columns>section,.lower details{min-width:0;scroll-margin-top:85px}
+.panel,.lower details{border:1px solid #304240;background:linear-gradient(145deg,#152020,#0e1618 70%);padding:17px}
+.bar{min-height:34px;border-bottom:1px solid var(--edge);padding-bottom:12px;margin-bottom:12px}
+.bar h2{font-size:19px;line-height:1.4;letter-spacing:1.3px;display:flex;align-items:center;gap:9px}.bar h2 i{font:13px var(--mono);color:var(--gold)}
+small,.hint,.note,.small,.stamp-note{color:var(--muted);font-size:13px;line-height:1.65}.bar small{font-size:12px}
+.paper{position:relative;color:var(--ink);padding:17px 19px 18px;background:linear-gradient(128deg,#ece8d9e0,transparent 50%),repeating-linear-gradient(2deg,#48341205 1px,transparent 2px,transparent 4px),#dfdccb;border:1px solid #8c8e7c;box-shadow:inset 2px 0 29px #74644938}
+.paper:before{content:"";position:absolute;inset:5px;border:1px solid #8e856740;pointer-events:none}
+.inktop{border-bottom:2px solid #333c34;padding:0 1px 8px;margin-bottom:12px;font:14px var(--song);letter-spacing:.09em}.inktop em{font:11px var(--mono);letter-spacing:1px}
+.resume{text-align:center;font:700 24px var(--song);letter-spacing:8px;padding:0 0 13px 8px}
+.schema{display:grid;grid-template-columns:.91fr 1.09fr;gap:12px;align-items:center}
+#photo{width:100%;aspect-ratio:.85;overflow:hidden;position:relative;background:#cecbbb;box-shadow:1px 2px 5px #33352e49;transform:rotate(-1deg)}
+#photo .live{width:401%;position:absolute;left:-50.5%;top:-32.3%}
+#photo .dead{width:100%;height:100%;object-fit:cover}
+.empty{position:absolute;inset:5px;border:1px dashed #888776;line-height:1.4;text-align:center;padding-top:32%;color:#777769;font-family:var(--song);letter-spacing:3px}
+dl{display:grid;border-top:1px solid #797968}
+dl>div{padding:7px 0;border-bottom:1px solid #868778b0}
+dt{font-size:12px;color:#596056;letter-spacing:2px}dd{font:600 16px/1.5 var(--song);margin-top:2px}
+#memo{font:15px/1.8 var(--song);margin-top:16px;border:1px solid #898878}
+.memo-head{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #898878;font-size:14px}
+.seal{display:inline-block;transform:rotate(-5deg);letter-spacing:1px;font-weight:700;line-height:1.3;color:#923429;border:2px solid #9e4130;padding:2px 5px}
+.seal.good{color:#24564b;border-color:#356253}#memo p{padding:10px;min-height:85px}
+#tabs{font-size:13px;margin-top:13px;color:#4f594f}.paper button{background:none;border-color:#7e8071;color:#282e28;font-size:13px;padding-inline:6px}.paper button[aria-pressed=true]{background:#293f38;color:#faf3df;border-color:#293f38}.paper button:hover:enabled{background:#3b5149;color:#fff}
+.pair{gap:7px}.pair>*{flex:1}.wide{display:block;width:100%}.rule{height:1px;border-top:1px solid #324240;margin:14px 0}
+h3{font-size:17px;letter-spacing:.4px;line-height:1.48}.hint{margin-top:6px}.inset{border:1px solid #41504a;background:#0d1516;padding:12px;margin:12px 0}
+.inset p,.desc{font-size:14px;line-height:1.72;color:#d2ddd6}.inset p{margin-top:6px}.inset strong{color:var(--gold);font-size:15px}.inset.tone{border-color:#694339;background:#241c19}.inset.tone strong{color:var(--verm)}
+.stack{display:grid;gap:8px}.space{margin-top:10px}label{display:block;font-size:14px}.pick{display:grid;gap:6px}.pick label{font-size:13px;color:var(--muted)}
+select{width:100%;font-size:14px;padding:8px 6px 8px 10px}
+.chip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border-bottom:1px solid var(--edge);padding:10px 0}.chip b{font-size:14px;font-weight:500}.chip small{display:block;font-size:12px}.chip button{padding:6px 12px;min-width:78px;min-height:38px}.chip select{width:139px}
+.rline{font-size:14px;padding:9px 0;border-bottom:1px solid #30413f;align-items:baseline}.rline>span:first-child{color:#b1c0bc;flex-shrink:0}.rline b{color:var(--fog);text-align:right;font-weight:520}.rline b.yes,.yes{color:var(--mint)}.rline b.no,.no{color:var(--verm)}.rline b.gold,.gold{color:var(--gold)}
+.note{padding-top:11px;margin-top:10px;border-top:1px dashed #435653}.highlight{margin:12px 0 5px;color:var(--gold);font-size:14px;font-weight:600}
+ul{margin:5px 0 0;padding-left:1.35em}li{margin:5px 0}
+.lower{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px}
+.lower details{padding:0}.lower details>div,.lower ol{border-top:1px solid #354540;padding:5px 16px 12px;font-size:14px;color:#cbd6d3}
+.lower p{margin-top:8px}summary{padding:12px 15px;color:#d2dbd4;font-size:14px}summary span{font:14px var(--mono);color:var(--gold);margin-left:8px}.lower ol{list-style:none}.lower li{display:flex;gap:10px;align-items:baseline}.lower li b{color:var(--gold);font:12px var(--mono)}
+footer{color:#98aba6;font-size:12px;letter-spacing:1px;padding:15px 0}
+dialog{background:#172221;border:1px solid #867659;color:var(--fog);position:fixed;inset:0;margin:auto;width:min(398px,92%);padding:21px}
+dialog::backdrop{background:#040808cc;backdrop-filter:blur(3px)}dialog h2{font-size:21px}dialog p{font-size:15px;margin:12px 0 18px}.casebox{min-height:76px}
+@media(max-width:1130px){main{width:96%}.columns{gap:9px}.panel,.paper{padding:14px}.bar h2{font-size:17px}.schema{gap:9px}.columns{grid-template-columns:.85fr 1.12fr 1fr}#scene{padding:20px}#scene p{max-width:550px}.rline{font-size:13px}.paper dd{font-size:15px}.brand span{letter-spacing:.5px}}
+@media(max-width:1010px){.columns{grid-template-columns:1fr 1.15fr}.columns #facts{grid-column:1/-1}.rows{display:grid;grid-template-columns:1fr 1fr;gap:1px 24px}.brand span{font-size:13px}nav{gap:6px}.quick{display:block;padding:5px 8px;min-height:34px;font-size:13px}.mobnav{display:flex;gap:7px;margin-top:15px;border-top:1px solid var(--edge);padding-top:10px}.mobnav>*{flex:1;font-size:13px;padding:6px}#scene .metric{gap:12px}.metric b{font-size:18px}#scene p{max-width:495px}h1{font-size:29px}}
+@media(max-width:800px){header{flex-wrap:wrap;gap:11px}nav{width:100%;display:grid;grid-template-columns:1fr 1.25fr 1.25fr 1.1fr}nav button{padding:6px 3px;font-size:13px}#scene{flex-direction:column;align-items:stretch;gap:13px}#scene .metric{justify-content:flex-start;gap:10px 19px}.metric span{display:flex;text-align:left;align-items:baseline;gap:7px}#scene p{max-width:100%}.hero:after{background:linear-gradient(90deg,#071214ef,#08131684),linear-gradient(0deg,#061619b8,transparent)}}
+@media(max-width:670px){main{width:95%;padding:9px 0}.lower,.columns{grid-template-columns:100%;gap:10px}#scene{padding:15px 16px 13px}h1{font-size:25px;letter-spacing:.5px;line-height:1.4}#scene p{font-size:14px}.kicker{font-size:12px}.metric b{font-size:15px}.metric span{font-size:12px;letter-spacing:.25px;gap:5px}#scene .metric{gap:6px 12px}.brand svg{width:32px}.brand b{font-size:22px}header{margin-bottom:10px}
+#message{margin:8px 0;font-size:13px;line-height:1.56;padding:9px 11px;gap:7px}#message b{display:none}
+.paper{padding:14px 17px}.inktop{font-size:13px;margin-bottom:10px;padding-bottom:7px}.resume{display:none}.schema{grid-template-columns:86px 1fr;gap:15px}.schema dl{grid-template-columns:1fr 1fr;border:0;gap:2px 7px}.schema dl>div{padding:3px 0}.schema dl>div:last-child{grid-column:1/-1}.schema dd{font-size:15px}.schema dt{font-size:11px}#memo{margin-top:11px;font-size:14px;line-height:1.65}.memo-head{padding:6px 9px}#memo p{padding:7px 9px;min-height:0}.seal{font-size:12px;padding:2px 4px}#tabs{font-size:12px;margin-top:9px}.bar h2{font-size:18px}.bar{margin-bottom:10px}.panel{padding:15px}.rows{display:block}.rline{font-size:14px}.columns>section,.lower details{scroll-margin-top:95px}footer{font-size:11px;letter-spacing:0;flex-wrap:wrap}.chip button{min-height:42px}} 
+@media(max-width:365px){.brand span{font-size:12px;padding-left:8px}.brand{gap:5px}.paper,.panel{padding:12px 13px}#scene{padding:13px}h1{font-size:22px}.schema{gap:11px;grid-template-columns:82px 1fr}#scene .metric{gap:5px 8px}.metric b{font-size:14px}nav{gap:4px}.metric span{font-size:11px}dd{font-size:14px}.pair button{padding-inline:5px}.rline{font-size:13px}.chip select{width:127px}}
+.paper{background:radial-gradient(ellipse at 87% 25%,#a8986520,transparent 29%),linear-gradient(150deg,#e9e6d9d4 10%,transparent 70%),repeating-linear-gradient(1deg,#4b392106 1px,transparent 2px,transparent 5px),#dedbc9}
+#stub{margin-top:19px;padding:13px 2px 0;border-top:1px dashed #726f5f;position:relative;font:14px/1.65 var(--song);color:#464b41}
+.stubrow{display:flex;gap:7px;align-items:center;justify-content:space-between;margin-top:9px;border-bottom:1px solid #84775f79;padding-bottom:6px}
+.sign{transform:rotate(-5deg) skew(-10deg);display:inline-block;font:700 21px/1.22 KaiTi,STKaiti,var(--song);letter-spacing:.12em;color:#232e41}
+#stub p{margin:7px 0 8px}#stub .seal{font-size:15px}.inktop em{font:13px var(--song)}
+.plain .schema{display:block}.plain .schema dl{display:block}.plain .schema dl>div{display:grid;grid-template-columns:1fr 1.6fr;align-items:baseline;gap:6px;padding:10px 0}.plain dd{text-align:right}
+.quote{padding:12px 0 15px;margin:4px 0 10px;line-height:1.8;color:#ece3c9;border-bottom:1px solid #374644;font:17px/1.8 var(--song)}
+.quote b{display:block;font:13px/1.6 sans-serif;margin-bottom:4px;color:var(--gold);letter-spacing:2px}
+.phase{display:flex;align-items:center;gap:2px;font:13px/1.6 var(--mono);padding:2px 0 12px;flex-wrap:wrap}
+.phase span{flex:1;text-align:center;padding:6px;border-bottom:2px solid #435552;color:#afbfbc;white-space:nowrap}
+.phase .now{color:var(--gold);background:#eacf8212;border-color:var(--gold)}.phase .past{border-color:#97ceb7;color:var(--mint)}
+.checks{margin:8px 0 9px}.checks label{display:flex;align-items:center;min-height:43px;cursor:pointer;gap:10px;border-bottom:1px solid var(--edge);color:#deebe3}
+input[type=checkbox]{accent-color:var(--gold);flex-shrink:0;width:18px;height:18px;cursor:pointer}
+.checks label:has(:disabled){opacity:.56;cursor:default}
+.smallbtn{font-size:13px;padding:4px 10px;min-height:34px}
+.inspect{background:#0f191b;border:1px solid #435550;display:flex;justify-content:space-between;align-items:center;color:var(--gold);padding:11px;text-align:left;gap:8px}
+.inspect span{font-size:12px;color:var(--muted)}
+#scene p{max-width:580px}
+#controls h3,#facts h3{margin:13px 0 8px}
+.bar small{white-space:nowrap}.rline b{overflow-wrap:anywhere}.rline>span:first-child{max-width:53%;flex-shrink:1}
+#facts .inset,#controls .inset{margin-top:10px}
+#memo p{min-height:65px}#stub:empty{display:none}
+.badge{display:inline-block;margin:3px 5px 1px 0;padding:1px 6px;border:1px solid #48615b;color:#cae1d4;font-size:13px}
+#facts .order{display:grid;grid-template-columns:24px 1fr;gap:6px;font-size:14px;line-height:1.65;border-bottom:1px solid var(--edge);padding:9px 1px}
+.order i{font:12px/1.8 var(--mono);color:#91aaa6}.order small{display:block}
+.pair button,.stack button,button.wide{min-height:43px}
+@media(max-width:1010px){#scene p{max-width:426px}.order small{font-size:13px}}
+@media(max-width:800px){nav{grid-template-columns:repeat(4,1fr)}#scene p{max-width:none}}
+@media(max-width:670px){.paper .resume{display:block;font-size:18px;letter-spacing:4px;padding:0 0 9px 4px}.plain .schema dl>div{padding:6px 0}#memo p{min-height:0}#stub{margin-top:11px;padding:8px 0 1px}.stubrow{margin:2px 0;padding-bottom:4px}.quote{font-size:16px}#tabs{margin-top:6px}#tabs:empty{margin-top:0}#stub .seal{font-size:13px}.sign{font-size:18px}.paper button{min-height:38px}.phase span{padding:5px 2px}.metric b{font-size:15px}.bar h2{font-size:17px}}
+@media(max-width:365px){.metric b{font-size:14px}.bar h2{font-size:16px}.bar small{font-size:11px}nav button{font-size:12px}.rline{font-size:13px}}
+.sheet #memo{border:1px solid #8c8978;margin-top:19px}
+.sheet .memo-head{font-family:var(--song);font-weight:600;letter-spacing:.23em;background:#8176580b}
+.words{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:8px 13px 12px;font:500 17px/2.15 var(--song);letter-spacing:.09em;color:#2b3234}
+.words span{white-space:nowrap;border-bottom:1px solid #86877855}
+.words span:nth-child(even){padding-left:5px}
+.sheet #tabs:empty{display:none}
+.dayrow{display:grid;grid-template-columns:1fr repeat(3,1.12fr);align-items:center;gap:7px;margin:10px 0}
+.dayrow>b{font:600 16px var(--song);color:#e5e4d8}
+.dayrow button{padding:8px 4px}
+#reset{color:#bbcecb}
+@media(max-width:1130px){.words{font-size:16px;letter-spacing:.04em;padding-inline:10px}}
+@media(min-width:801px) and (max-width:935px){nav button{padding-inline:8px;font-size:13px}.brand span{font-size:12px;letter-spacing:0;padding-left:8px}}
+@media(max-width:800px){nav{grid-template-columns:repeat(4,1fr) .68fr}nav button{padding-inline:1px;min-height:42px}}
+@media(max-width:670px){.sheet #memo{margin-top:13px}.words{gap:0 9px;line-height:1.92;letter-spacing:.09em}.dayrow{gap:5px}.dayrow>b{font-size:15px}}
+@media(max-width:365px){.words{font-size:15px}nav button{font-size:12px}.dayrow button{font-size:13px}}
+
+@media(max-width:670px){main:has(.dayrow) #message{position:static}main:has(.dayrow) #file{scroll-margin-top:6px}.dayrow button{min-height:43px}}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;margin:12px 0}
+.people button{min-height:41px;text-align:left;padding:8px 12px}
+.people button:before{content:'·';font-family:var(--song);margin-right:.55em;color:#b49e68}
+.people.alive button{font-size:13px;padding:8px 6px;text-align:center}
+.people.alive button:before{content:none}
+#killSheet{margin:14px 0 0;border:1px solid var(--edge);border-radius:3px}
+#killSheet summary{color:var(--gold)}
+#killSheet>div{padding:0 10px 12px}
+.killgrid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px;align-items:center;font-size:14px;margin:14px 0 0}
+.killgrid b{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:1px}
+.killgrid button{padding:6px 2px;min-height:38px;font-size:13px}
+.pick+.pick{margin-top:10px}
+#facts .order{grid-template-columns:34px 1fr}
+.story-paper #memo p{font-size:17px;line-height:2.08;text-indent:2em;padding:14px 12px}
+.story-paper .resume{letter-spacing:.26em;padding-top:5px}
+.has-end #form>div:last-child dd{color:#7c3022}
+.has-end .memo-head .seal{font-size:19px;border-color:#8d3324;color:#8d3324;letter-spacing:.12em;padding:1px 9px}
+.has-end #tabs button{margin:3px 0 5px;font-size:15px;color:#f4e7c7;background:#243831;border:1px solid #1f362b}
+.story-paper #stub{margin-top:14px}
+@media(max-width:670px){.story-paper #memo p{font-size:16px;line-height:1.95}.story-paper #stub{margin-top:10px;padding-top:10px}.has-end #form>div:last-child dd{font-size:16px}.people button{min-height:44px} .killgrid button{min-height:43px}}
+@media(max-width:365px){.people button{font-size:13px}.killgrid{gap:4px;font-size:12px}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="17" stroke-dasharray=".8 3"/><path d="M24 0v11m0 26v11M0 24h8m32 0h8M8 24Q24 7 40 24Q24 41 8 24Z"/><path d="M24 14Q15 24 24 34Q33 24 24 14Z" fill="currentColor"/></g></svg><b>候场</b><span>规范 15　／　结局与后日谈</span></div>
+<nav aria-label="选择试验"><button data-do="tab" data-id="0">本人签收</button><button data-do="tab" data-id="3">简历试印</button><button data-do="tab" data-id="1">事件判例</button><button data-do="tab" data-id="2">结局试算</button><button data-do="reset" id="reset">重置</button></nav></header>
+<section class="hero"><img src="../assets/office.png" alt="" class="art"><div id="scene"></div></section>
+<div role="status" id="message" aria-live="polite"></div>
+<div class="columns">
+<section class="paper" id="file">
+<div class="inktop"><span id="dept"></span><em id="folio"></em></div>
+<h2 class="resume" id="paperTitle"></h2>
+<div class="schema">
+<div id="photo"><img class="live" alt="许闻舟的低饱和彩色证件照" src="../assets/trials/portrait-live.png" hidden><img class="dead" alt="许闻舟已确认死亡的黑白照和油性红圈" src="../assets/face.png" hidden></div>
+<dl id="form"></dl></div>
+<div id="memo"></div><div id="tabs"></div><div id="stub"></div>
+</section>
+<section id="controls" class="panel"></section>
+<section id="facts" class="panel"></section>
+</div>
+<section class="lower"><details id="story"><summary>试验记录 <span id="count"></span></summary><ol id="log"></ol></details>
+<details id="guide"><summary>试验说明与边界</summary><div>
+<p><b>本人签收</b>　陆言为主角。听听值班员开的条件，决定是否留下存根。可在长桌保存，次日去走廊，比较站在一起、邀请同行和中途分开。落笔或错过窗口后，试算第四天的结局，再看陆言、许闻舟、沈观澜的后日谈。</p>
+<p><b>简历试印</b>　只在这里预览九个时段的纸面。按首版六词表逐段添词，旧词保留。换照片不会更改词条。预览不改变其他场景的日期和存档。</p>
+<p><b>事件判例</b>　白石神庙与鲨狗各自保留本页进度。代入指定条件或战果，检查资格。祈祷只模拟一次无效请求。祭坛、断臂和交付都省略完整操作。鲨狗午间的补救条件不在这里设定。</p>
+<p><b>结局试算</b>　每次代入一组事实，得到一个结局编号，再按十三位参赛者分别翻页。可以调整模拟选角。更换试验场景或选角会还原该场景的样例数据。个人关键条件、军方人造神明的剧情、部分人物经历和后日谈文字仅为试配。</p>
+<p><b>判定次序</b>　普通死亡记 N。直面深渊之神的真容和硫磺坑的同归于尽保留各自结局。活到第四天早间再依次检查 S、A、DII。模拟直接结束、烧档等特殊情况时，请选「N　死亡」。</p>
+<p><b>角色后日谈</b>　读完一篇可换人或回到结局。试读文本不新增结局。模拟时未另行指明的真身暂按在世代入，不推演他们日后的生死。</p>
+<p><b>显示边界</b>　简历备注只按时段印词，照片另按各自的实际状态显示。标有「制作端」的核对区会展示隐藏条件，正式游戏不显示。为比较结果，控件允许代入不同事实，不代表游戏内可以改写已发生的选择。</p>
+<p>本页单独运行，不连接游戏。没有模拟完整地图、战斗、全部日程和演出。切页不清空试验，重置仅影响当前页签。「本人签收」可在神仆问话时保存一个临时节点，回到试验大厅后载入。试验进度刷新即清空。</p>
+</div></details></section>
+<footer><span>候场　·　交易承诺、事件、结局与角色后日谈</span><span>十二项已确认 V0.5　/　离线试验</span></footer>
+<noscript>请用支持 JavaScript 的浏览器打开此文件。</noscript>
+</main>
+<dialog id="confirm" aria-labelledby="warning"><h2 id="warning"></h2><p id="explain"></p>
+<div class="pair"><button id="cancel" autofocus>取消</button><button class="risk" id="commit">确认</button></div></dialog>
+<script>
+'use strict';
+const $=k=>document.getElementById(k);
+const n2=n=>String(n).padStart(2,'0');
+const btn=(t,doit,id='',cls='',disabled=false,press=null)=>`<button type="button" data-do="${doit}" data-id="${id}" class="${cls}" ${disabled?'disabled':''} ${press===null?'':'aria-pressed="'+press+'"'}>${t}</button>`;
+const pair=(a,b)=>'<div class="pair">'+a+b+'</div>';
+const bar=(n,t,extra='')=>`<div class="bar"><h2><i>${n}</i>${t}</h2><small>${extra}</small></div>`;
+const hint=t=>'<p class="hint">'+t+'</p>';
+const note=t=>'<p class="note">'+t+'</p>';
+const info=(h,t,r=false)=>`<div class="inset ${r?'tone':''}"><strong>${h}</strong><p>${t}</p></div>`;
+const sub=t=>'<h3>'+t+'</h3>';
+const line='<div class="rule"></div>';
+const rn=(k,v,c='')=>`<div class="rline"><span>${k}</span><b class="${c}">${v}</b></div>`;
+const rows=parts=>'<div class="rows">'+parts.map(p=>rn(...p)).join('')+'</div>';
+const dd=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
+const item=(t,desc,button)=>`<div class="chip"><div><b>${t}</b><small>${desc}</small></div>${button}</div>`;
+const select=(k,values,current,label)=>`<select id="${k}" aria-label="${label}">${values.map((t,i)=>`<option value="${i}" ${i===current?'selected':''}>${t}</option>`).join('')}</select>`;
+const pick=(label,k,opts,index)=>`<div class="pick"><label for="${k}">${label}</label>${select(k,opts,index,label)}</div>`;
+const quick=(id,t)=>btn(t,'jump',id);
+function scene(k,t,copy,metrics){
+ $('scene').innerHTML=`<div><div class="kicker">${k}</div><h1>${t}</h1><p>${copy}</p></div><div class="metric">${metrics.map(([a,b])=>`<span>${a}<b>${b}</b></span>`).join('')}</div>`;
+}
+function facts(inside,ref='制作端'){
+ $('facts').innerHTML=bar('02','规则核对',ref)+inside+`<div class="mobnav">${quick('file','看纸面')}${quick('controls','操作')}${quick('top','换场景')}</div>`;
+}
+function controls(t,meta,inside){
+ $('controls').innerHTML=bar('01',t,meta)+inside+`<div class="mobnav">${quick('file','看纸面')}${quick('facts','看结果')}${quick('top','换场景')}</div>`;
+}
+let tab=2,slots=[],save=null,token=null;
+const page=()=>slots[tab];
+function push(msg,red=false){const d=page();d.log.unshift(msg);d.red=red;render()}
+function jump(id){if(id==='top')window.scrollTo(0,0);else $(id).scrollIntoView({block:'start'})}
+function ask(h,why,verb,callback){
+ token=callback;$('warning').textContent=h;$('explain').textContent=why;$('commit').textContent=verb;$('confirm').showModal();
+}
+function closeDialog(){token=null;$('confirm').close()}
+$('cancel').onclick=closeDialog;
+$('confirm').addEventListener('cancel',()=>{token=null});
+$('commit').onclick=()=>{const fn=token;closeDialog();if(fn)fn()};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const go=(t,k,id='',off=false)=>btn(t,k,id,'go wide',off);
+const wide=(t,k,id='',off=false)=>btn(t,k,id,'wide',off);
+const quote=(who,txt)=>'<div class="quote"><b>'+who+'</b>'+txt+'</div>';
+const stack=(...a)=>'<div class="stack space">'+a.join('')+'</div>';
+const checks=a=>'<div class="checks">'+a.map(([key,name,value,disabled=false])=>'<label><input type="checkbox" id="'+key+'" '+(value?'checked':'')+(disabled?' disabled':'')+'>'+name+'</label>').join('')+'</div>';
+const yes=x=>x?'是':'否';
+const tick=(n,v)=>[n,yes(v),v?'yes':''];
+const badge=t=>'<span class="badge">'+t+'</span>';
+function paper({dept,title,fields,photo='',mark,copy,phase=null,foot='',switches='',alert=false}){
+ $('dept').textContent=dept;$('folio').textContent=photo?'照 片 联':'试 验 联';
+ $('file').classList.toggle('plain',!photo);$('photo').hidden=!photo;
+ $('paperTitle').textContent=title;
+ for(const el of $('photo').children)el.hidden=!el.classList.contains(photo);
+ $('form').innerHTML=fields.map(v=>dd(...v)).join('');
+ const isResume=phase!==null;
+ $('file').classList.toggle('sheet',isResume);
+ $('memo').innerHTML=isResume
+   ?'<div class="memo-head">备　注</div><div class="words">'+wordsAt(phase).map(word=>'<span>'+word+'</span>').join(' ')+'</div>'
+   :'<div class="memo-head">记　录<span class="seal '+(alert?'':'good')+'">'+mark+'</span></div><p>'+copy+'</p>';
+ $('tabs').innerHTML=switches;$('stub').innerHTML=foot;
+}
+const PLAYER=Object.freeze({id:'C03',name:'陆言'});
+const archive=new Set();
+const TIMES=['','第一天早间','第一天午间','第一天晚间','第二天早间','第二天午间','第二天晚间','第三天早间','第三天午间','第三天晚间','第四天早间'];
+// Preview and story both use this single, read-only time table.
+const WORDS=Object.freeze([[1,'白色的石塔'],[2,'大广场'],[3,'第二天午间'],[5,'口袋猫'],[7,'持矛者'],[9,'那一轮巨月']].map(Object.freeze));
+const wordsAt=phase=>WORDS.filter(([p])=>p<=phase).map(([,word])=>word);
+function resume(phase,live,extra=''){
+ paper({dept:'应聘材料　／　节选',title:'个人简历',fields:[['姓名','许闻舟'],['年龄','22 岁'],['原职业','学生']],photo:live?'live':'dead',phase,switches:extra});
+}
+const offer='「存根搁我这儿。明天午间关窗前，你带许闻舟来签个字，我就给你们开后屋。」';
+const xReal='C02-001', xOther='C02-002';
+const hasXu=s=>s.party.some(id=>id===xReal||id===xOther);
+const canSign=s=>s.phase>=4&&s.phase<=5&&s.wordTo===PLAYER.id&&!!s.depositBy&&!s.voided&&!s.signedBy&&hasXu(s);
+function fresh(k){
+ if(k===0)return {phase:3,where:'offer',met:false,live:true,detail:false,placed:false,ever:false,receipt:0,party:[xReal],wordTo:'',depositBy:'',signedBy:'',voided:false,interrupt:0,log:['玻璃底下有一道缝。许闻舟把那张纸递到一半，停了。']};
+ if(k===1)return {mode:0,read:false,prayedAfter:false,book:true,ink:true,altar:false,gifts:0,shark:'run',sec:30,grass:false,alive:null,stopped:false,talked:false,broken:false,pledged:false,log:['你在庙外找到的那本书，正好缺了写用法的那一页。']};
+ if(k===3)return {phase:9,live:true,log:['翻到第三天晚间。纸上只多出几个词。']};
+ return scenario();
+}
+function proof(s){
+ const p=s.phase;
+ scene('简历试印　／　时段样张','纸上多了几个字。','同一张简历，换个时段再看。',[['样张',n2(p)+' · '+TIMES[p]]]);
+ resume(p,s.live);
+ const grid=Array.from({length:9},(_,i)=>btn(['早间','午间','晚间'][i%3],'sample',String(i+1),'',false,p===i+1));
+ controls('翻看简历','试印，不推进本局',
+  [0,1,2].map(i=>'<div class="dayrow"><b>'+['第一天','第二天','第三天'][i]+'</b>'+grid.slice(i*3,i*3+3).join('')+'</div>').join('')+
+  stack(pair(wide('上一时段','sample',String(p-1),p===1),wide('下一时段','sample',String(p+1),p===9)),wide(s.live?'换成黑白红圈照':'换回彩照','samplePhoto'))+
+  note('换照片时，备注里的字保持原样。试印不会改变许闻舟在故事中的生死。'));
+ facts(info(TIMES[p],WORDS.some(([start])=>p===start)?'这张样纸增加「'+wordsAt(p).at(-1)+'」。':'这段没有添词，上一段的字仍然留着。')+
+  note('试排采用到点添词。没有句子、勾选或指向地点的按钮。词条的出现不证明你遇见过谁，也不保证某人还活着。')+
+  stack(wide('回到「本人签收」','tab','0')));
+}
+function doProof(k,id,s){
+ if(k==='sample'&&Number.isInteger(+id)&&+id>=1&&+id<=9){s.phase=+id;push('翻到'+TIMES[s.phase]+'。');if(innerWidth<=670)jump('file')}
+ if(k==='samplePhoto'){s.live=!s.live;push('相纸换了，备注栏里的字没有变。');if(innerWidth<=670)jump('file')}
+}
+const PEOPLE=Object.freeze(["灵异警察", "许闻舟", "陆言", "白庭女王", "梁秉文", "沈观澜", "程砚", "姜晚晴", "贺大川", "赵知常", "周恪", "顾明仪", "严序"]);
+const LU=2,XU=1,SHEN=5;
+const CODES=Object.freeze({S:'个人结局',A:'全员生还',B:'直面神明',C:'硫磺之神的信徒',DI:'新神登基',DII:'狂欢节胜利者',E:'逃离狂欢节',N:'死亡'});
+const titleOf=r=>r.code?r.code+' · '+CODES[r.code]:r.label;
+const listOf=(value=false)=>Array.from({length:13},()=>value);
+// Sample prose is independent of the ending conditions and never writes to them.
+const liveTexts=[
+ '交班时，三个人各自报了一遍数。最后一个人把铁哨摘下来，才听见远处还有一声，短得像是在答到。',
+ '许闻舟拿着复学申请，在「休学原因」那一栏停了很久。纸被手指烫出一个小洞，他把申请翻过来，从背面重新写。',
+ '陆言把钥匙按门牌号分好。空出来的那个钩子，他拿胶布缠了两圈。这样，夜里就不会再听见它响了。',
+ '她在一张白纸上签了名，想了想，又把称号划掉。那张纸上于是只剩下一道很长的横线。',
+ '梁秉文把要交代的事逐件写在旧信封背面。写到「明天」两个字，腹中轻轻一动。他停笔等了一会儿，才写下日期。',
+ '沈观澜对着镜头讲了三遍开场白，最后一遍才像平常的他。按下回放，他发现自己从头到尾都在压低声音。',
+ '程砚又翻过一次铁丝栏。这次他骑在栏顶，等了几分钟。后面没有脚步声，他还是回头看了两次。',
+ '姜晚晴把眼镜放到书上。有人敲门，请她帮一个小忙。她隔着门说了声「不行」，这一次没再解释。',
+ '贺大川讲了个笑话，讲到一半就开始喘。有人替他把结尾说完了。他笑得比谁都响。',
+ '赵知常买了杯甜饮。店员找给他一张揉皱的纸钞。他对着灯照了照，把钱展平，夹进了折扇。',
+ '周恪把校服口袋里的纸条夹回练习册。那一道题他算了七遍，最后在答案旁边写下「条件不足」。',
+ '顾明仪在黑色笔记本里另起一页，写下「目击者」。她先写了自己的名字，往下空了一行，又写了一遍。',
+ '严序把两次记录摊在一起，逐字核对。末尾那行「重复实验」是他自己的笔迹。他把这行字剪掉了。'
+];
+const lostTexts=[
+ '交接簿上还留着那一班的签名。后来的人换过几次值班表，都没有擦去那三个紧挨着的字迹。',
+ '学校收到一份没有填完的复学申请。「本人签名」那栏空着，只在纸角留下一枚焦黄的指印。',
+ '同事清点陆言经手的钥匙时，发现最后一把没有门牌。钥匙牌背面，是他惯用的字迹。「有人等，别反锁。」',
+ '有人捡到一只白手套，指尖沾着灰。没有人说得出该把它呈交给谁。',
+ '办公室的电话响了很久。后来值班的人翻到梁秉文留下的那页记录，才知道这通电话原本该由他打出去。',
+ '那段片子始终没人剪完。片尾，沈观澜从镜头旁探进半张脸，示意摄影师再往后退一点。',
+ '铁丝栏上卡着一截布。风一大，栏杆就响起来，像有人踩住横档，正要翻到另一边。',
+ '书页里夹着一张借阅单。到了归还的日子，姜晚晴的名字被盖上了第二枚日期章。',
+ '还有人记得贺大川讲的那个笑话。几个人凑在一起，却怎么也想不起最后一句。',
+ '一把折扇被搁在失物柜里。有人拿起它时，从扇骨间落下一张买甜饮的零钱。',
+ '那张卷子发下来的时候，周恪的座位已经空了。课代表把卷子塞进桌肚，和上次那张放在一起。',
+ '社团换届时，他们找到顾明仪的笔记本。最后一页写着「下回再说」。红发夹正好夹在那一页上。',
+ '严序的实验记录停在一个逗号上。整理资料的人为那半句话单独留出了一页。'
+];
+function makeAfter(result,i,scene={}){
+ const dead=!result.lives[i],hero=i===result.hero;
+ let copy=dead?lostTexts[i]:liveTexts[i];
+ if(hero&&result.code==='C')copy='坑底传来一阵翻纸声。神仆的名字已经被划去。轮到'+PEOPLE[i]+'时，那支笔在横线尽头停了一下，继续往下写。';
+ else if(hero&&result.code==='DI')copy='后来有人在祷词里叫出了那个旧名字。新神听见了。隔了很久，才记起那是别人从前叫自己的方式。';
+ else if(hero&&result.code==='E')copy='沿省道走了很远，'+PEOPLE[i]+'才敢把一直攥着的手松开。掌心几道细白的印子，慢慢恢复了血色。';
+ else if(hero&&result.code==='B'&&result.path===1&&dead)copy='最后一页上，'+PEOPLE[i]+'的名字还能辨认。有人用铅笔反复涂过四周，只留下了那几个字。';
+ else if(scene.window){
+  if(i===LU&&!dead)copy=scene.kept?'陆言走到楼梯口，又折了回来。他给沈观澜留了盏灯。':scene.returned?'「你回来得正好。」陆言把回执对折，递给沈观澜。两联上的名字叠在了一起。':scene.signed?'陆言把回执对折。两联上的名字叠在了一起，连最后一笔都没错开。':scene.voided?'陆言在口袋里摸到两小片纸。把它们拼起来，正好是一个「舟」字。':'陆言在那扇窗口前又站了一会儿。卷帘门没有升起来。他把要说的话在心里说完，转身走了。';
+  if(i===XU&&dead&&scene.signed)copy='第一晚的死亡记录没有涂改。第二天，窗口又多了一张签收单。两张纸被钉在一起，订书钉正好压住了日期。';
+  if(i===SHEN&&!dead&&scene.kept)copy='门外那盏灯一直亮着。沈观澜把摄影机搁在门边，第一次只录了声音。天亮以前，他听见有人折回来过一次。';
+  if(i===SHEN&&!dead&&scene.returned)copy='沈观澜接过那张对折的纸，没像往常那样把它举到镜头前。他把它放进了自己贴身的口袋。';
+ }
+ return {person:i,name:PEOPLE[i],dead,copy};
+}
+function afterView(s,r,record={}){
+ const i=s.reading,pg=makeAfter(r,i,record),who=pg.name;
+ scene('角色后日谈　／　试写',who,'第 '+n2(i+1)+' 篇　／　共 13 篇',[['本局结局',r.code],['玩家角色',PEOPLE[r.hero]]]);
+ paper({dept:'后日谈　／　试写',title:who,fields:[['本局',r.code+'　'+CODES[r.code]],['人物',i===r.hero?'玩家角色':'参赛者']],mark:'试写',copy:pg.copy,
+  switches:pair(btn('上一篇','readEnd',String(i-1),'',i===0),btn('下一篇','readEnd',String(i+1),'',i===12)),foot:wide('返回本局结局','exitRead')});
+ $('file').classList.add('story-paper');
+ controls('角色后日谈','13 篇','<div class="people">'+PEOPLE.map((x,j)=>btn(x,'readEnd',String(j),'',false,j===i)).join('')+'</div>'+stack(wide('返回结局页','exitRead')));
+ facts(info('本局结局已确定',titleOf(r)+(r.path?'　／　'+(r.path===1?'深渊之神':'军方人造神明'):''))+
+ rows([['当前人物',who],['真身状态',pg.dead?'已死亡':i===r.hero&&r.code==='DI'?'登基':'收局时在世'],['结局记录','1 条'],['人物篇数','13 篇']])+
+ note('试验为生还者与死者分别准备了短文。同名二重身可以影响叙述，不增加篇目。翻阅不改写结局或存档。')+
+ note(record.window?'「本人签收」样本假定除许闻舟外，其余真身均生还。':'本页代入的生死、人物短文和未指定的后续仅供试读。'));
+}
+const fixtures=[
+ ['DII','狂欢节胜利者'],['S','个人结局'],['A','全员生还'],['B','直面神明'],['C','硫磺之神的信徒'],['DI','新神登基'],['E','逃离狂欢节'],['N','死亡']
+];
+const modePicker=s=>pick('试验场景','mode',fixtures.map(([code,txt])=>code+'　'+txt),s.mode);
+const evidence=s=>({window:true,signed:!!s.signedBy,voided:s.voided,kept:s.placed,returned:s.ever&&!s.placed});
+function scenario(mode=0,hero=LU){
+ const lives=listOf(true);
+ if(!mode)lives[hero===XU?LU:XU]=false;
+ return {mode,hero,old:true,condition1:mode===1,condition2:mode===1,two:mode===1,phase:mode===1?6:10,lives,reading:null,
+  source:0,marks:PEOPLE.map(()=>[0,0]),step:0,branch:'',derived:false,record:{},kush:false,
+  log:['第四天早间。试着改变生还名单或个人条件，再翻开十三人的后日谈。']};
+}
+function windowSample(s){
+ const t=scenario();t.record=evidence(s);t.old=!!save;t.derived=true;
+ return t;
+}
+function countC(s){
+ const ids=new Set(),real=[];
+ let hits=0;
+ s.marks.forEach((pair,i)=>{
+  if(i===s.hero)return;
+  pair.forEach((v,j)=>{
+   if(!j&&v)real.push(i);
+   if(v===1){ids.add(i);hits++}
+  });
+ });
+ return {ids,count:ids.size,hits,real};
+}
+function isS(s){return s.condition1&&(!s.two||s.condition2)}
+function settle(s){
+ const hero=s.hero,lives=s.lives.slice(),mode=fixtures[s.mode][0],path=s.branch==='god1'?1:s.branch==='god2'?2:0;
+ const out=(code,label,detail,stop=false)=>Object.freeze({
+  hero,lives:Object.freeze(lives.slice()),code,label,detail,path,stop:!!code||stop,
+  node:!s.old?'无有效节点':s.mode===7&&s.branch==='burn'?'烧档，节点消失':s.mode===7&&s.branch==='direct'?'禁用，未删除':'保留，可从大厅载入'
+ });
+ const ending=(c,txt)=>out(c,CODES[c],txt);
+ const next=(txt,label='本局继续')=>out('',label,txt);
+ const death=(msg='主角已确认死亡，未触发其他具名终局。')=>{lives[hero]=false;return ending('N',msg)};
+ if(mode==='N'){
+  const ally=hero===XU?LU:XU;
+  if(s.branch==='down')return next('主角倒地，尚未确认死亡。等待本次战斗结清。','尚未收局');
+  if(s.branch==='ally'){lives[ally]=false;return next('队友'+PEOPLE[ally]+'已死亡。主角仍在世，本局继续。')}
+  if(s.branch==='ordinary')return death('主角已确认战死。若有死前有效节点则保留，其他队员不能接替主角。');
+  if(s.branch==='wipe')lives[ally]=false;
+  if(['direct','burn'].includes(s.branch))return out('','直接结束',s.branch==='burn'?'邪神书末页失败。只删除当前局唯一节点。':'未另行确认死亡，无死亡红圈。两种直接结束都不补写具名结局。',true);
+  if(s.branch==='wipe'||s.branch==='die')return death(s.branch==='wipe'?'主角和队友'+PEOPLE[ally]+'均阵亡，另记全灭。只结算一次。':'主角与最后一敌同死，记录两人的实际死亡。');
+  return next('选择本次事件。','等待代入');
+ }
+ if(mode==='C'){
+  const c=countC(s);
+  c.real.forEach(i=>lives[i]=false);
+  if(s.step===4){return settle({...s,mode:0,phase:10,lives})}
+  if(s.step===0)return next('06 仍可行动。进入 07 时才封存十二个身份的亲手击杀记录。','第二天晚间');
+  if(c.count<12)return next('进入 07 前只有 '+c.count+' 个身份符合，之后补杀不能取得这次资格。','未取得 C 资格');
+  if(s.step===1)return next('十二个身份均符合。建筑已开放，尚未入内。','第三天早间');
+  if(s.step===2)return next('已经进入特殊建筑，战斗结果尚未产生。','面对神仆');
+  if(s.step===3&&s.branch==='win'){
+   lives[hero]=false;
+   return ending('C','战斗中战胜神仆。剧情文本与动画中双方同归于尽，玩家角色的灵魂坠入硫磺坑。');
+  }
+  if(s.step===3&&s.branch==='lose')return death('战斗失利，主角阵亡。没有战胜神仆，不能取得 C。');
+ }
+ if(mode==='B'){
+  if(path===1){
+   lives[hero]=false;
+   return ending('B','直面深渊之神。主角目睹真容，黑屏即死。保留这次死亡，不再接普通死亡结算。');
+  }
+  if(path===2){lives[hero]=!s.artDead;return ending('B','已直面军方人造神明。此处只试算 B 的第二条路径，不预设战斗或死亡。')}
+  if(s.branch==='later')return death('拒绝观看真容后，在另一场遭遇中死亡。没有取得 B。');
+  return next(s.branch==='no'?'未观看真容。深层生存的后续可能已经开放。':'仅抵达现场，尚未完成直面。');
+ }
+ if(mode==='DI')return s.branch==='rise'?ending('DI','玩家角色已成为新神。本局在登基时结束。'):next('拥有晋升资格，还未实际成为新神。');
+ if(mode==='E'){
+  if(s.step===3&&s.branch==='exit')return ending('E','返抵省道后，在专属对话中选择离开狂欢节。');
+  return next(['尚未达成所选角色的离场条件。','条件已经满足，需要实际回到省道。','省道上的专属对话已出现，还可以选择留下。','你留在了省道上。本次没有离场。'][s.step]);
+ }
+ if(!lives[hero])return death('主角未活到第四天早间。已经记下的个人条件不会提前结算。');
+ if(s.phase<10)return next(isS(s)?'个人条件已记下。此时仍能行动，S 要到第四天早间才会核对。':'仍在可行动时段，第四天的判定尚未开始。');
+ if(isS(s))return ending('S',PEOPLE[hero]+'的关键条件已达成。先结算个人结局，其他人的经历另写在后日谈中。');
+ if(lives.every(Boolean))return ending('A','第四天早间，包括玩家在内的十三名参赛者真身全部生还。');
+ return ending('DII','玩家活到了第四天早间。个人条件未达成，十三名真身也没有全部生还。');
+}
+function readPaper(r,extra=''){
+ const suffix=r.path===1?'深渊之神':r.path===2?'军方人造神明':'';
+ const why=r.label==='等待代入'?'待核对':r.label==='尚未收局'?'倒地，待确认':r.code==='C'?'同归于尽':!r.lives[r.hero]?'确认死亡':r.code==='DI'?'已登基':r.code==='E'?'已离开':!r.code&&r.stop?'未判死亡':r.code==='B'&&r.path===2?'试配生还':'存活';
+ paper({dept:'本局结算　／　试验',title:r.code?'本局结局':'本局记录',
+  fields:[['玩家角色',PEOPLE[r.hero]],['本人状态',why],['本次判定',r.label],...(suffix?[['直面对象',suffix]]:[])],
+  mark:r.code|| (r.stop?'结束':'待定'),alert:!r.lives[r.hero],copy:r.detail,
+  switches:r.code?go('翻阅角色后日谈　·　13 篇','readEnd',String(r.hero)):'',
+  foot:extra|| (r.code?'<p>本局只有一个结局编号。人物短文单独收录。</p>':'')});
+ $('file').classList.toggle('has-end',!!r.code);
+}
+function readAction(k,id,s,r){
+ if(k==='readEnd'&&r.code&&Number.isInteger(+id)&&+id>=0&&+id<13){s.reading=+id;render();jump('file');return true}
+ if(k==='exitRead'){s.reading=null;render();jump('top');return true}
+ return false;
+}
+function signScreen(s){
+ const m=s.where,p=s.phase,signed=!!s.signedBy,early=['offer','pause'].includes(m),inTeam=hasXu(s),lobby=m==='lobby',finish=m==='finish';
+ const title={offer:'明天，带他来签个字。',pause:'那张纸还在手里。',night:'那天晚上，许闻舟死了。',dream:'第一晚，长桌。',lobby:'第一晚的节点还在。',morning:'窗口已经开了。',window:inTeam?'他跟在你身后。':'走廊里站着许闻舟。',pending:'他把笔帽拔了下来。',closed:signed?'两联纸，两个一样的名字。':s.voided?'值班员撕掉了存根。':!s.depositBy?'你们没有把纸留下。':'窗口落闸了。',finish:'第四天，天亮了。'}[m];
+ const prose={offer:'陆言和许闻舟站在同一扇毛玻璃前。里面的人说，后屋还有地方。',pause:'值班员的手指还搭在玻璃底下。',night:'陆言守到他的手凉透，才把照片翻了回来。',dream:'神仆正在发问。回答之前，可在这里保留一份试验进度。',lobby:'载入会撤回保存后的变化。陆言已经见过的结局仍然保留。',morning:'门外传来一个熟悉的声音。',window:inTeam?(s.depositBy?'值班员把一支圆珠笔从缝里推了出来。':'你们走到窗口。值班员翻了翻抽屉，又合上了。'):'他问你是不是也要去那个窗口。',pending:'值班员按住纸角，像在等你点头。',closed:signed?'订书机响了一下，身后的门开了。':'陆言把手从玻璃上拿开。',finish:'陆言的这一局到此结束。'}[m];
+ scene('窗口试配　／　本人签收',title,prose,[['时段',lobby?'大厅':n2(p)+' · '+TIMES[p]],['节点',save?'已保存':'未保存']]);
+ if(finish){
+  const input=windowSample(s),r=settle(input);
+  if(s.reading!=null)return afterView(s,r,input.record);
+  readPaper(r);
+  controls('本局结局','玩家角色　陆言',info(titleOf(r),'没有代入陆言的 S 条件。许闻舟的真身死于第一晚，另一人的签字不改变那次死亡。')+
+    rows([['存档',r.node]])+stack(go('从陆言的后日谈读起','readEnd',String(LU)),wide('把这次经历带入结局试算','send'),save?wide('返回试验大厅','lobby'):''));
+  facts(rows([tick('窗口收到签字',signed),['沈观澜',s.placed?'留守':s.ever?'已接回':'一直同行'],['本局编号',r.code],['后日谈','13 篇']])+
+    note('留灯、接回和回执改变人物短文。只将正式结局编号写入已见记录。试配假设除许闻舟外，其余真身均活至第四天。'));
+  return;
+ }
+ if(lobby){
+  paper({dept:'大厅　／　试验节点',title:'第一晚',fields:[['玩家角色','陆言'],['地点','长桌'],['时段',TIMES[save.phase]]],mark:'存留',copy:'神仆还在等你的回答。'});
+  controls('试验大厅','单一节点',rows([['历次已见',Array.from(archive).join('、')||'无']])+stack(go('载入唯一节点','load')));
+  facts(info('第一晚，问答前','载入后按那一刻的时段重印简历。已发生的承诺与给付保留，后来发生的事撤回。'));
+  return;
+ }
+ resume(p,s.live,s.met?pair(btn('昨晚的照片','photo','0','',false,!s.live),btn('走廊的照片','photo','1','',false,s.live)):'');
+ let out='';
+ if(m==='offer')out=quote('值班员',offer)+stack(go('「成，您收好。」','agree'),wide('「先等等。」','pause'));
+ else if(m==='pause')out=quote('许闻舟','「咱们还留不留这张纸？」')+stack(go('再听一次条件','listen'),wide('带着纸离开','pass'));
+ else if(m==='night')out=quote('陆言',s.depositBy?'「明天，我一个人怎么签？」':'「幸好没答应他。」')+stack(go('躺下来，闭上眼睛','sleep'));
+ else if(m==='dream')out=quote('神仆','「明天要是见着他，你会怎么说？」')+stack(wide(save?'节点已保存':'在神仆处保存','save','',!!save),go('回答，空手醒来','wake'));
+ else if(m==='closed'){
+  out=signed?quote('值班员','「好了。你们可以进去了。」')+hint('许闻舟说他还要在窗口等一会儿。陆言和沈观澜走向后屋。')+
+   stack(wide(s.placed?'和沈观澜说话，接他回来':'让沈观澜留在安全屋','place'),wide('回到窗口','revisit')):
+   quote('陆言',s.voided?'「走吧。这扇门用不着了。」':s.depositBy?'「里面还有人吗？」':'「咱们往别处走走。」');
+  out+=line+hint('试验代入余下日程，主角存活且没有额外事件。')+stack(go('翻到第四天早间','finish'));
+ }else if(m==='pending'){
+  out=quote('许闻舟','「签这儿，是吧？」')+stack(go('点头，把笔递给他','confirmSign'),wide('把纸收回来','back'),wide('让许闻舟先走','part'),wide('试验 · 落笔前发生接战','interrupt'));
+ }else{
+  if(m==='morning')out=quote('值班员','「下一位。」')+stack(go('去走廊看看','visit'),s.depositBy?wide('「我能替他签吗？」','proxy'):'');
+  else out=quote('许闻舟',inTeam?'「到了。你先说吧。」':'「我跟你去吧。」')+
+   stack(canSign(s)?go('让许闻舟在窗口签字','sign'):'',inTeam?wide('让他留在走廊，独自离开','part'):go('「一起走。」','join'),wide('离开窗口','leave'));
+  out+=line+stack(wide(p===4?'入睡，醒来已是午间':'入睡，醒来已是晚间','wait'),p===5?wide('试验 · 睡眠遭到打断','noSleep'):'',s.depositBy?btn('请值班员撕掉存根','void','','risk'):wide('直接离开这里','walk'));
+ }
+ if(save&&!['dream','pending'].includes(m))out+=stack(wide('返回试验大厅','lobby'));
+ controls(m==='dream'?'长桌':early?'毛玻璃后':m==='night'?'入夜':'值班室','主角　陆言',out);
+ let review=early?info('开价',m==='pause'?'纸还在手上。回去仍然可以谈。':'值班员向陆言开价。只听见这句话，双方还没说定。'):
+  info(signed?'门已经打开':s.voided?'存根已撕掉':!s.depositBy?'未作承诺':p>5?'已经落闸':m==='dream'?'第一晚的存档':inTeam?'同行的人':s.met?'走廊里的相遇':'昨晚的约定',
+  signed?'值班员交付一张回执。许闻舟留在窗口，已经打开的门仍然开着。':s.voided?'纸已经撕掉，不能再用它换取开门。':!s.depositBy?'没有把纸留下。即使两人同行，窗口也没有那一份约定。':p>5?'窗口不再受理。纸上的时间照常保留。':inTeam?'许闻舟在队，窗口可以请他签字。分开后重新检查。':s.met?'同在一处和加入队伍分开检查。离开队伍不会抹掉昨晚的约定。':'昨晚许闻舟递了纸，和窗口约好的人是陆言。');
+ facts(review+stack(wide('试印其他时段的简历','tab','3'),btn(s.detail?'收起内部记录':'展开内部记录　·　含剧透','detail','','wide',false,s.detail))+
+  (s.detail?rows([['约定双方',s.wordTo?'陆言与值班员':'无'],['存根',!s.depositBy?'未交':s.voided?'已撕掉':'已交一张'],['递单人',s.depositBy?'许闻舟本人':'无'],['递单人生死',s.depositBy?'死亡':'无递单人'],tick('在队条件',inTeam),tick('此刻允许签字',canSign(s)),['实际签字人',s.signedBy===xOther?'许闻舟的二重身':s.signedBy?'许闻舟本人':'无'],['回执',s.receipt+' 张'],tick('后屋已开',signed),['接战打断',s.interrupt+' 次']])+note('04 后的同名来人是二重身。只在交互开放时视同真身在队，不转移承诺或生死。'):'')+
+  note('本栏仅供制作核对。交易只通过人物和实物体现。简历的备注只取决于时段。'));
+}
+function doSign(k,id,s){
+ const m=s.where,open=m==='morning'||m==='window';
+ if(m==='finish'){
+  const r=settle(windowSample(s));if(readAction(k,id,s,r)||s.reading!=null)return;
+ }
+ if(k==='detail'){s.detail=!s.detail;return render()}
+ if(k==='photo'&&s.met&&!['lobby','finish'].includes(m)){s.live=id==='1';return render()}
+ if(k==='pause'&&m==='offer'){s.where='pause';return push('你把纸收了回来。')}
+ if(k==='listen'&&m==='pause'){s.where='offer';return push('你们又走到了窗口前。')}
+ if((k==='agree'&&m==='offer')||(k==='pass'&&m==='pause')){
+  if(k==='agree'){s.wordTo=PLAYER.id;s.depositBy=xReal}
+  s.party=[];s.live=false;s.where='night';
+  return push(s.depositBy?'许闻舟把纸推了进去。那天晚上，陆言亲眼看着他死去。':'两人带着纸离开了。那天晚上，陆言亲眼看着许闻舟死去。');
+ }
+ if(k==='sleep'&&m==='night'){s.where='dream';return push('长桌的另一头传来翻纸声。')}
+ if(k==='save'&&m==='dream'&&!save){save=clone(s);return push('已保存神仆问答前的这一刻。刷新网页将清除试验节点。')}
+ if(k==='wake'&&m==='dream'){s.phase=4;s.where='morning';return push('走廊里有人喊你的名字。')}
+ if(k==='lobby'&&save&&!['dream','lobby','pending'].includes(m)){s.where='lobby';return push('本页只保留一份试验节点。')}
+ if(k==='load'&&m==='lobby'&&save){slots[0]=clone(save);return push('又回到了第一晚。神仆还在等你。')}
+ if(k==='visit'&&m==='morning'){s.where='window';s.met=true;s.live=true;push(hasXu(s)?'许闻舟跟着你回到了窗前。':'许闻舟靠着墙。他手里有一支笔。');if(innerWidth<=670)jump('file');return}
+ if(k==='proxy'&&m==='morning'&&s.depositBy)return push('「你的名字是陆言，这张单子上可不是这么写的。」');
+ if(k==='leave'&&m==='window'){s.where='morning';return push('你走开了。窗口还开着。')}
+ if(k==='join'&&m==='window'&&s.met&&!hasXu(s)){s.party=[xOther];return push('许闻舟走到你身边。')}
+ if(k==='part'&&['window','pending'].includes(m)&&hasXu(s)){s.party=[];s.where='window';return push('许闻舟松开了手，独自走回走廊。')}
+ if(k==='sign'&&m==='window'&&canSign(s)){s.where='pending';return push('毛玻璃后传来两声轻咳。')}
+ if(m==='pending'){
+  if(k==='back'||k==='interrupt'){s.where='window';if(k==='interrupt')s.interrupt++;return push(k==='back'?'他把笔搁下了。':'打斗平息后，纸还在，落款处是空的。',k==='interrupt')}
+  if(k==='confirmSign'){
+   if(!canSign(s)){s.where='window';return push('笔还搁在柜台上。')}
+   s.signedBy=s.party.find(x=>x===xReal||x===xOther);s.receipt=1;s.party=[];s.where='closed';s.live=true;
+   return push('他写下了「许闻舟」。值班员递出回执，后屋的门开了。');
+  }
+ }
+ if(open){
+  if(k==='walk'&&!s.depositBy){s.where='closed';return push('你从门口走了过去。')}
+  if(k==='void'&&s.depositBy)return ask('把存根撕掉？','这张纸只有一份。撕掉后，窗口不会再收这次的签名。','「撕了吧。」',()=>{s.voided=true;s.where='closed';push('纸被撕成了两半。',true)});
+  if(k==='noSleep'&&s.phase===5)return push('睡眠中断。战斗结束，外面还是午间。',true);
+  if(k==='wait'){
+   s.phase++;s.where='morning';if(s.phase===6){s.where='closed';return push('外面已经黑了。卷帘门紧挨着地面。',true)}
+   return push('醒来时是第二天午间，窗口还开着。');
+  }
+ }
+ if(m==='closed'){
+  if(k==='place'&&s.signedBy){s.placed=!s.placed;s.ever=true;return push(s.placed?'沈观澜留在了安全屋。':'沈观澜重新和你一起走。')}
+  if(k==='revisit'&&s.signedBy)return push('值班员指了指签过字的那一行。「你们已经领过了。」');
+  if(k==='finish'){s.phase=10;s.where='finish';const r=settle(windowSample(s));if(r.code)archive.add(r.code);push('天亮了。'+titleOf(r)+'。');if(innerWidth<=670)jump('file');return}
+ }
+ if(k==='send'&&m==='finish')importSign();
+}
+const testswitch=s=>pair(btn('白石神庙','test','0','',false,s.mode===0),btn('草原拦截','test','1','',false,s.mode===1));
+function trials(s){
+ const sanct=s.mode===0;
+ if(sanct){
+  const done=s.prayedAfter,can=s.book&&s.ink;
+  scene('事件判例　／　白石神庙','庙里没有人。','石碑底下压着几张试笔的废纸。你认出了那本书上的花纹。',[['神之书',s.book?'一份':'无'],['干净的墨水',s.ink?'一份':'无']]);
+  const copy=done?'一阵温热的白光。书页在你的手指间碎了。':s.read?'废纸上的墨迹和书脊上的花纹接在了一起。':s.gifts?'你摊开掌心。上面只剩下一点纸灰。':'纸上有几个字，像是从一块石碑上拓下来的。';
+  paper({dept:'庙中　／　试配',title:'石碑拓片',fields:[['地点','白石神庙'],['神之书',s.book?'一份':'未持有'],['干净的墨水',s.ink?'一份':'未持有']],mark:'现场',copy,foot:''});
+  let a=testswitch(s)+line;
+  if(!done){
+   a+=stack(!s.read?go('俯身读石碑上的说明','read'):'',
+   !s.book?wide('从庙外另取一本书','obtain'):'',
+   !s.ink?wide('找一份干净的墨水','ink'):'',
+   can?btn('用书和墨水祈祷','pray','',s.read?'go':''):'',
+   !s.altar?wide('试验 · 曾去过空白祭坛','altar'):'');
+  }else a+=quote('白石神庙','没有人回答你的祈求。')+stack(wide('重新试验神庙','clearBook'));
+  controls('白石神庙','现场',a+note('试验中的补给来自另一处合法来源。本例只代入祈求未如愿的情况。'));
+  facts(info('经历与资格',done?'在读过说明后亲手用书。祈求没有如愿，仍可从常规途径学习。':s.altar?'祭坛已开放同系资格。它没有改写在庙中的经历。':s.read?'手上的书来自庙外，你已看过说明。':s.gifts?'读说明前用过一本书。这件事不会变成后来的一次祈祷。':'庙外取得的书可以直接带来。庙里没有人开价，也不需要谁同意。')+
+   rows([tick('带书读过说明',s.read),tick('读过后实际祈祷',done),tick('另有祭坛路径',s.altar),tick('常规学习资格',done||s.altar),['本次学会技能','0 项'],['本次累计耗书',s.gifts+' 份'],['本次累计耗墨',s.gifts+' 份']])+note('R08、R18、R19。未进行实际长桌拿牌。'));
+ }else{
+  const safe=s.talked&&s.alive,ok=s.talked&&!s.broken;
+  const state=s.shark;
+  const pos={run:'前往草原',talk:'草原问答',church:'教堂拦截',noon:'午间补救',end:'已停杀'};
+  scene('事件判例　／　鲨狗','草原上有人持矛。','让它停手，可以靠一番话，也可以靠一场战斗。',[['时段',state==='noon'?'05 · 午间':'04 · 早间'],['剩余',state==='run'?s.sec+' 秒':'已停表']]);
+  const msg={run:'已取得地图操作权。进入草原后，赶路计时停止。',talk:'到达草原，问答不消耗剩余赶路时间。',church:'草原的机会已经过去。早间还有一次教堂拦截。',noon:'早间未拦下。午间只剩一次追踪补救。',end:s.broken?'断臂停战。普通怪仍在清扫。':'劝阻成功。普通怪仍在清扫。'};
+  paper({dept:'行程记录　／　试配',title:'拦截记录',fields:[['地点',pos[state]],['抵达草原',s.grass?'已到达':'未抵达'],['记录',s.broken?'断臂停战':safe?'对话成功':'处理中']],copy:msg[state],mark:state==='end'?'停战':'行程',foot:'<p>早间、午间是不同的机会。单纯换图不会刷新计时。</p>'});
+  let a=testswitch(s)+line+sub(pos[state]);
+  if(state==='run')a+=hint('选择一种经过。只有可操作的赶路时间才从 30 秒里扣除。')+stack(go('现在抵达草原','arrive'),wide('用完余下时间，恰好抵达','edge'),wide('原地等 12 秒','delay'),wide('代入不可操作的 12 秒','pause'),wide('超过时限，仍在早间','timeout'));
+  if(state==='talk')a+=hint('合并问答过程，选择令鲨狗失望的次数。')+stack(go('失望不足两次','talkGood'),wide('失望达到两次','talkBad'));
+  if(state==='church')a+=hint('教堂是最后一次低生命值拦截窗口。')+stack(go('代入战果 · 击断左臂','arm'),wide('错过教堂，进入午间','miss'));
+  if(state==='noon')a+=info('尚有补救机会','午间可以追踪一次。尚未敲定成功条件，本试验在这里停止。')+stack(wide('重新试验拦截','clearShark'));
+  if(state==='end'){
+   if(ok)a+=quote('鲨狗',s.pledged?'「说好了。带来的东西，我得亲眼看。」':'「替我清理些东西。你把头颅带来，我就教你我的本事。干到最后，这把矛也给你。」');
+   a+=stack(ok&&!s.pledged?go('「好，就这么说定了。」','clean'):'',ok&&!s.pledged?wide('「容我想想。」','consider'):'',ok?wide('试验 · 后来击断左臂','arm'):'',wide('重新试验拦截','clearShark'));
+  }
+  controls('劝阻与断臂','试验输入',a+note('只代入赶路、对话与既成战果，省略实际战斗、地形和其他日程。'));
+  const rule=s.broken?'断臂后停杀，不能再谈「清道夫」或学习该系技能。前六类照常兑换，矛的兑换关闭。':s.talked?'劝阻成功后，鲨狗愿意开价。说定不授予技能，实际履行后才核对学习资格。':'错过或仍在赶路，都不能用「清剿是否已停」代替对话成功。';
+  facts(info('结果与途径',rule)+rows([['巴达耶夫',s.alive===null?'本例未判定':s.alive?'获救':'死亡'],tick('放过不可再生精英及以上',s.stopped),tick('对话劝阻成功',s.talked),tick('断臂',s.broken),['清道夫',s.broken?(s.pledged?'曾说定，后续受限':'不能谈'):s.pledged?'已说定，尚未兑现':ok?'可以商谈':'尚未开价','gold'],['实际学会','0 项'],['左矛',s.broken?'留在现场':'未取得']])+note('对白为试写。未代入每次缴纳数量、后续报酬和午间补救条件。'));
+ }
+}
+function doTrials(k,id,s){
+ if(k==='test'){s.mode=+id;return push(s.mode?'第二天早间。选择赶路或拦截结果。':'白石神庙。石碑底下有几张废纸。')}
+ if(!s.mode){
+  if(k==='clearBook'){const f=fresh(1);for(const x of ['read','prayedAfter','book','ink','altar','gifts'])s[x]=f[x];return push('又回到了石碑前。')}
+  if(s.prayedAfter)return;
+  if(k==='read'&&!s.read){
+   if(!s.book)return push('碑上的符号断在半截，手边没有书可供比对。');
+   s.read=true;return push('你把书脊贴到碑上，终于读懂了那行字。');
+  }
+  if(k==='obtain'&&!s.book){s.book=true;return push('从庙外另一处地方带来一本《神之书》。')}
+  if(k==='ink'&&!s.ink){s.ink=true;return push('找到一份干净的墨水。')}
+  if(k==='altar'&&!s.altar){s.altar=true;return push('空白祭坛已经回应过你。')}
+  if(k==='pray'&&s.book&&s.ink)return ask('用掉书和墨水？','《神之书》和干净的墨水各耗一份。','确认使用',()=>{
+   s.book=false;s.ink=false;s.gifts++;s.prayedAfter=s.read;
+   return push('白光从指缝漏了出来。你想要的东西没有出现。');
+  });
+  return;
+ }
+ if(k==='clearShark'){const f=fresh(1);for(const x of ['shark','sec','grass','late','alive','stopped','talked','broken','pledged'])s[x]=f[x];return push('重新代入第二天早间。赶路时间为 30 秒。')}
+ if(s.shark==='run'){
+  if(k==='pause')return push('不可操作时暂停计时。恢复时仍有 '+s.sec+' 秒。');
+  if(['edge','arrive'].includes(k)){if(k==='edge')s.sec=0;s.grass=true;s.shark='talk';return push(k==='edge'?'同刻抵达与归零，先处理抵达。问答已经开始。':'抵达时仍有 '+s.sec+' 秒。开始问答，不再扣时。')}
+  if(['delay','timeout'].includes(k)){
+   s.sec=k==='timeout'?0:Math.max(0,s.sec-12);
+   if(s.sec)return push('原地站着也会扣时。还有 '+s.sec+' 秒。');
+   s.shark='church';s.alive=false;return push('赶路超时。代入早间教堂相遇，鲨狗带着巴达耶夫的头颅。',true);
+  }
+ }
+ if(s.shark==='talk'&&k==='talkGood'){s.shark='end';s.talked=true;s.stopped=true;s.alive=true;return push('鲨狗放下了矛。它还有些事想跟你谈。')}
+ if(s.shark==='talk'&&k==='talkBad'){s.shark='church';s.alive=false;return push('巴达耶夫已死亡。还可以去教堂拦下鲨狗。',true)}
+ if(s.shark==='church'&&k==='miss'){s.shark='noon';return push('早间已过，午间留一次追踪机会。')}
+ if((s.shark==='church'||s.talked)&&!s.broken&&k==='arm'){s.broken=true;s.stopped=true;s.shark='end';return push('左臂已断，左矛留在现场。')}
+ if(s.talked&&!s.broken&&!s.pledged){
+  if(k==='consider')return push('鲨狗点点头，等你开口。');
+  if(k==='clean'){s.pledged=true;return push('你和鲨狗说定了。它的手还握着矛。')}
+ }
+}
+const casesMenu=s=>modePicker(s)+pick('模拟选角','hero',PEOPLE,s.hero);
+const tableA=s=>'<div class="people alive">'+PEOPLE.map((n,i)=>btn(n+(s.lives[i]?'　生':'　亡'),'life',String(i),s.lives[i]?'':'risk',false)).join('')+'</div>';
+const allC=s=>PEOPLE.map((_,i)=>i===s.hero?[0,0]:[0,1]);
+function previewTitle(s,r){
+ const m=fixtures[s.mode][0];
+ if(m==='B'&&s.branch==='')return '你想看真实的我吗？';
+ if(m==='C'&&!r.stop)return s.step===0?'第三天早晨以前。':r.label+'。';
+ if(!r.code)return r.label+'。';
+ return (r.code==='B'?'直面神明':r.label)+'。';
+}
+function trialC(s,r){
+ const test=countC(s),first=s.step===0,mode=s.step;
+ const help=first?'下列均为制作端的模拟记录。每个身份只能计一次，左右两列可以同时勾选。':'进入 07 时已经核对完毕，往后不能补足。';
+ let h=rows([['亲手击杀涉及的身份',test.count+' / 12','gold'],['合格击杀个体',test.hits+' 人']]);
+ if(first){
+  h+=stack(pair(wide('全选二重身','preset','shadow'),wide('同名重复样例','preset','repeat')),pair(wide('一人迟到 07','preset','late'),wide('清空名单','preset','clear')))+hint('同名重复样例中共亲手击杀 12 个个体，但只涉及 11 个身份。')+
+   '<details id="killSheet" '+(s.expand?'open':'')+'><summary>逐人调整真身与二重身</summary><div>'+
+    pick('点按格子写入记录，再点同一记录可清除','source',['玩家亲手 · 06','队友击杀 · 06','玩家亲手 · 07（太迟）'],s.source)+
+    '<div class="killgrid"><b>参赛者</b><b>真身</b><b>二重身</b>'+
+    PEOPLE.map((name,i)=>i===s.hero?'':'<span>'+name+'</span>'+s.marks[i].map((v,j)=>btn(['—','亲手 06','队友 06','亲手 07'][v],'mark',i+'-'+j,v>1?'risk':'',false,v===1)).join('')).join('')+'</div></div></details>'+
+   stack(go('结清 06，进入第三天早间','dawn'));
+ }else{
+  if(mode===1&&test.count===12)h+=stack(go('进入特殊建筑','enter'));
+  if(mode===1)h+=stack(wide('不走 C，代入生还至第四天','skipC'));
+  if(mode===2)h+=quote('神仆','「还差最后一个。」')+stack(go('战斗胜利 · 战胜神仆','fight','win'),btn('战斗失利 · 主角阵亡','fight','lose','risk'));
+  h+=stack(wide('另开一次击杀试算','retry'));
+ }
+ const left=PEOPLE.filter((_,i)=>i!==s.hero&&!test.ids.has(i));
+ let f=info(r.code?titleOf(r):'同一身份只计一次',help)+rows([
+  ['尚未计入的身份',left.length?left.join('、'):'无'],['时间',first?'06 · 第二天晚间':mode===4?'10 · 第四天早间':'07 · 第三天早间'],
+  ['特殊建筑',first?'尚未开放':mode===2||mode===3?'已进入':'未进入'],
+  ['神仆一战',s.branch==='win'?'战胜神仆':s.branch==='lose'?'主角阵亡':mode===2?'等待战果':'未发生']
+ ])+note('真身与二重身分别是个体，按所属参赛者去重。排除玩家自己的两个个体。07 的击杀、队友击杀和转化精英均不能补足。')+
+ note('只杀其余 12 人的二重身，可以同时保留全部真身。此时不进楼，若到第四天真身仍全在，且未达成 S，就会走 A。');
+ return {h,f};
+}
+function bench(s){
+ const r=settle(s),m=fixtures[s.mode][0];
+ if(s.reading!=null&&r.code)return afterView(s,r,s.record);
+ const intro={S:'只看当前角色的关键条件。条件先记下，到第四天早间才结算。',A:'包括玩家在内，逐一核对十三人的真身。',B:'两条路径共用 B。选择「想」才会直面深渊之神。',C:'亲手击杀的记录在第三天早间到来时截止。',DI:'晋升资格与实际登基分开核对。',DII:'结局写这一局如何收场。另翻一页，才是十三个人各自的故事。',E:'选角决定离场条件。省道上的回答决定这次走不走。',N:'主角普通死亡时取得 N。若已触发专属结局，只保留该结局和死亡事实。'};
+ scene('结局试算　／　制作端',previewTitle(s,r),intro[m],[['本局',r.code||'—'],['后日谈',r.code?'13 篇':'—']]);
+ readPaper(r);
+ let h=casesMenu(s),f='';
+ if(['S','A','DII'].includes(m)){
+  const n=s.lives.filter(Boolean).length;
+  h+=line+pick('核对时段','phasePick',['06 · 第二天晚间','09 · 第三天晚间','10 · 第四天早间'],[6,9,10].indexOf(s.phase))+
+   checks([['condition1','已达成该角色的关键条件甲',s.condition1],['two','此角色需要甲、乙两项同时达成',s.two],['condition2','已达成该角色的关键条件乙',s.condition2,!s.two]])+
+   hint('甲、乙为试验占位。此前发生过的事实保留到收局。')+
+   stack(pair(wide('十三人全在','everyone'),wide('一名真身死亡','oneLess')));
+  if(m==='A')h+=sub('点按姓名，切换真身生死')+tableA(s)+checks([['doubleAlive','假定死者的二重身仍在队',!!s.doubleAlive]]);
+  else if(s.phase!==10)h+=stack(go('代入已生还至第四天','ten'),btn('第四天前主角死亡','die','','risk'));
+  if(m==='DII'){
+   const t=s.record;
+   h+=line+pick('同一编号下，比较「本人签收」片段','storyCase',['未代入窗口故事','签收后，沈观澜留守','签收后，沈观澜被接回','签收后，沈观澜一直同行','没有回执'],!t.window?0:t.kept?1:t.returned?2:t.signed?3:4)+
+    stack(wide('读取「本人签收」的结算','import','',slots[0].where!=='finish'))+
+    hint(s.derived?'已读入窗口发生过的事。此处改动只影响试算。':'选择片段暂按陆言为主角、许闻舟真身已死亡试配。');
+  }
+  const check=(tag,desc)=>'<div class="order"><i>'+tag+'</i><div class="'+(tag===r.code?'gold':'')+'">'+CODES[tag]+(tag===r.code?'　采用':'')+'<small>'+desc+'</small></div></div>';
+  f=check('S',isS(s)?'关键条件已达成':'关键条件不足')+check('A','真身在世 '+n+' / 13')+check('DII',s.phase===10&&s.lives[s.hero]?'玩家已活到第四天':'尚未满足生还条件')+
+   note('第四天早间依次检查 S、A、DII。普通死亡先结束本局。没有新增的移动、交付或安置机会。')+
+   (s.doubleAlive?note('二重身在队能开放对应交互。真身死亡后，二重身不能补上 A 的生还人数。'):'')+
+   (s.record.window?note('窗口试写只改变经历。留灯、回执和未签收均不会多解锁一个结局。'):'');
+ }else if(m==='B'){
+  h+=line+quote('深渊之神','「你想看真实的我吗？」')+stack(pair(btn('想','route','god1','risk',false,s.branch==='god1'),btn('不想','route','no','',false,s.branch==='no')),
+    s.branch==='no'?wide('代入主角后来死亡','route','later'):'')+
+   checks([['kush','此前携库什纳进入深渊遭遇',s.kush,s.branch==='god2']])+
+   line+go('另一条路径 · 直面军方人造神明','route','god2')+
+   (s.branch==='god2'?checks([['artDead','另行代入主角已死亡的事实',s.artDead]]):'')+stack(wide('重新比较两条路径','retry'));
+  f=info('同一个结局编号 B',s.branch==='god2'?'军方人造神明的具体遭遇、演出和生死条件待写。这里只代入确已直面这一事实。':'见到幻象或战胜幻象都不算直面。选择「不想」后继续，其他危险仍然存在。')+
+    (s.branch==='god2'?'':rows([['库什纳',s.kush?'入场已死亡、离队':'未携行'],tick('已开启深层生存分支',s.branch==='no'||s.branch==='later')]))+
+    (s.branch==='god1'?quote('原文','「你意识到你做了此生最愚蠢的决定，你浑身发抖，陷入黑暗，纯粹的深渊，凡人无法经受纯粹。」'):'');
+ }else if(m==='C'){
+  const data=trialC(s,r);h+=line+data.h;f=data.f;
+ }else if(m==='DI'){
+  h+=line+stack(go('成为新神','rise','',r.stop),wide('只取得晋升资格','retry'));
+  f=info('登基时结算','实际成为新神时登记 DI。仅取得灵感、具备晋升资格或拥有特殊灵魂都不足以触发。');
+ }else if(m==='E'){
+  h+=line+hint('只代入当前角色的条件是否满足，不擅自指定谁能走这条路。')+stack(
+   s.step===0?go('达成所选角色的离场条件','road','qualify'):'',
+   s.step===1?go('回到省道','road','return'):'',
+   s.step===2?quote('试写','「再往前走，就出去了。还走吗？」')+pair(btn('走','road','exit','go'),btn('留下','road','stay')):'',wide('重新试走省道','retry'));
+  f=rows([['当前角色',PEOPLE[s.hero]],tick('满足对应条件',s.step>0),tick('已返回省道',s.step>=2),tick('已选择离场',s.branch==='exit')])+note('回到省道只触发对话。确认离开才取得 E。选择留下时继续本局。角色条件与台词由具体剧情指定。');
+ }else{
+  h+=line+sub('死亡与倒地')+stack(...[['ordinary','主角战死'],['down','主角倒地，尚未确认死亡'],['ally','队友死亡，主角在世'],['die','主角与最后一敌同死'],['wipe','全灭，包含主角']].map(([k,x])=>btn(x,'route',k,'',false,s.branch===k)))+
+    line+sub('对照　／　未确认死亡')+stack(btn('仅明写「游戏直接结束」','route','direct','',false,s.branch==='direct'),btn('邪神书末页失败（J07）','route','burn','',false,s.branch==='burn'));
+  f=info('死亡事实和结局编号分开',r.code==='N'?'本例未触发 B 或 C 等专属结局，登记 N。':s.branch==='down'||s.branch==='ally'?'未确认主角死亡，不能按 N 结算。':'「直接结束」本身不能证明死亡。J07 不因烧档自动生成 N。')+
+    rows([tick('确认主角死亡',!r.lives[r.hero]),tick('全灭',s.branch==='wipe'),tick('明确烧档',s.branch==='burn')]);
+ }
+ h+=line+checks([['old','已有一份有效神仆节点',s.old]]);
+ controls('代入本局事实','仅供试验',h);
+ facts(f+rows([['本次编号',r.code||'无','gold'],['原存档',r.node]])+note('试算不改写存档或实际结局记录。未指定的其他真身暂按在世代入。'));
+}
+function importSign(){
+ const a=slots[0];if(a.where!=='finish')return;
+ tab=2;slots[2]=windowSample(a);push('已带入这次窗口经历。试算不会改写原有结果。');jump('top');
+}
+function swapTest(mode,hero,msg='已重置这组试算。'){
+ const s=scenario(mode,hero);s.old=page().old;s.log=[msg];slots[2]=s;render();
+}
+function syncTrial(s,msg=''){
+ const r=settle(s);push(msg||titleOf(r)+'。'+r.detail,!!(r.stop&&!r.lives[r.hero]));
+}
+function doBench(k,id,s){
+ if(readAction(k,id,s,settle(s)))return;
+ if(s.reading!=null)return;
+ if(k==='import')return importSign();
+ if(k==='retry')return swapTest(s.mode,s.hero);
+ const i=+id;
+ if(s.mode<=2){
+  if(k==='everyone'||k==='oneLess'){
+   s.lives=listOf(true);if(k==='oneLess')s.lives[s.hero===XU?LU:XU]=false;
+   if(s.lives[XU]){s.record={};s.derived=false}
+  }else if(k==='life'&&i>=0&&i<13){s.lives[i]=!s.lives[i];if(i===s.hero&&!s.lives[i])s.phase=9}
+  else if(k==='ten'&&s.lives[s.hero])s.phase=10;
+  else if(k==='die'&&s.phase<10)s.lives[s.hero]=false;
+  else return;
+ }else if(k==='route'&&[3,7].includes(s.mode)){
+  if(s.mode===7&&!['ordinary','down','ally','die','wipe','direct','burn'].includes(id))return;
+  if(s.mode===3&&!['no','god1','god2','later'].includes(id))return;
+  if(id==='later'&&s.branch!=='no')return;
+  s.branch=id;if(id==='god2')s.kush=false;
+ }else if(s.mode===4){
+  if(k==='preset'&&s.step===0){
+   s.marks=id==='clear'?PEOPLE.map(()=>[0,0]):allC(s);
+   const other=PEOPLE.map((_,j)=>j).filter(j=>j!==s.hero);
+   if(id==='repeat'){s.marks[other[0]][0]=1;s.marks[other[11]][1]=0}
+   if(id==='late')s.marks[other[11]][1]=3;
+  }else if(k==='mark'&&s.step===0){
+   const [idx,kind]=id.split('-').map(Number);
+   if(idx===s.hero||!s.marks[idx]||![0,1].includes(kind))return;
+   s.expand=true;s.marks[idx][kind]=s.marks[idx][kind]===s.source+1?0:s.source+1;
+  }else if(k==='dawn'&&s.step===0)s.step=1;
+  else if(k==='enter'&&s.step===1&&countC(s).count===12)s.step=2;
+  else if(k==='fight'&&s.step===2&&['win','lose'].includes(id)){s.step=3;s.branch=id}
+  else if(k==='skipC'&&s.step===1)s.step=4;
+  else return;
+ }else if(s.mode===5&&k==='rise')s.branch='rise';
+ else if(s.mode===6&&k==='road'){
+  if(s.step===0&&id==='qualify')s.step=1;
+  else if(s.step===1&&id==='return')s.step=2;
+  else if(s.step===2&&['exit','stay'].includes(id)){s.step=3;s.branch=id}
+  else return;
+ }else return;
+ syncTrial(s);
+}
+function changeBench(ev){
+ if(tab!==2||page().reading!=null)return;
+ const {id,value,checked}=ev.target,s=page(),v=+value;
+ if(id==='mode'||id==='hero'){
+  const mode=id==='mode'?v:s.mode,who=id==='hero'?v:s.hero;
+  swapTest(mode,who,'本次以'+PEOPLE[who]+'为玩家角色。'+fixtures[mode][1]+'。');
+ }else{
+  if(id==='phasePick'){s.phase=[6,9,10][v];if(s.phase===10)s.lives[s.hero]=true}
+  else if(id==='source'){s.source=v;s.expand=true}
+  else if(id==='storyCase'){
+   s.record=v?{window:true,signed:v!==4,kept:v===1,returned:v===2}:{};
+   if(v){s.hero=LU;s.lives[LU]=true;s.lives[XU]=false}
+   s.derived=false;
+  }
+  else if(['condition1','condition2','two','old','kush','doubleAlive','artDead'].includes(id))s[id]=checked;
+  else return;
+  syncTrial(s);
+ }
+ $(id)?.focus({preventScroll:true});
+}
+function render(){
+ $('file').classList.remove('story-paper','has-end');
+ const s=page();
+ document.querySelectorAll('nav [data-do=tab]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.id===tab)));
+ $('message').classList.toggle('warn',!!s.red);$('message').innerHTML='<b>现场</b><span>'+s.log[0]+'</span>'+btn('核对','jump','facts','quick');
+ [signScreen,trials,bench,proof][tab](s);
+ $('log').innerHTML=s.log.map((x,i)=>'<li><b>'+n2(s.log.length-i)+'</b>'+x+'</li>').join('');$('count').textContent=n2(s.log.length);
+}
+function invoke(k,id){
+ if(k==='jump')return jump(id);
+ if(k==='tab'||k==='reset'){
+  if(k==='tab')tab=+id;else{slots[tab]=fresh(tab);if(tab===0){save=null;archive.clear()}}
+  $('guide').open=false;$('story').open=false;render();jump('top');return;
+ }
+ return [doSign,doTrials,doBench,doProof][tab](k,id,page());
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-do]');if(!b||b.disabled||$('confirm').open)return;
+ const {do:k,id}=b.dataset;invoke(k,id);
+ if(ev.detail===0&&!$('confirm').open&&!b.isConnected&&k!=='jump'){
+  const next=[...document.querySelectorAll('[data-do]')].find(el=>el.dataset.do===k&&el.dataset.id===id&&!el.disabled);
+  next?.focus({preventScroll:true});
+ }
+});
+document.addEventListener('change',changeBench);
+slots=[fresh(0),fresh(1),fresh(2),fresh(3)];render();
+
+</script></body></html>

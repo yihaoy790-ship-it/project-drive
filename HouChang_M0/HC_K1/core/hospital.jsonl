@@ -1,0 +1,4 @@
+{"id":"Ward01","name":"可卡因","category":"搜查限定","role":"透支","source":"搜查","check":"J04","craftable":false,"useNeed":"H050","gameplayDraft":"本回合追加一次行动。下回合跳过行动。","status":"物品名暂定，效果为纯游戏提案"}
+{"id":"Ward02","name":"镇定剂","category":"搜查限定","role":"压制","source":"搜查","check":"J04","craftable":false,"useNeed":"H050","gameplayDraft":"本场压制惊惧。同时失去暴击能力。","status":"物品名暂定，效果为纯游戏提案"}
+{"id":"Ward03","name":"安乐死注射剂","category":"搜查限定","role":"剧情","source":"搜查","check":"J04","craftable":false,"useNeed":"H050","gameplayDraft":"解锁特定剧情选项。后果不可逆。","status":"物品名暂定，效果为纯游戏提案"}
+{"id":"Ward04","name":"麻醉剂","category":"搜查限定","role":"阻断","source":"搜查","check":"J04","craftable":false,"useNeed":"H050","gameplayDraft":"目标本回合失去行动，受到伤害立即解除。","status":"纯游戏提案，适用目标待定"}

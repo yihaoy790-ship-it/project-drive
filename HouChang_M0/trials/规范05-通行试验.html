@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候场 · 规范 05 · 八向通行试验</title>
+<style>
+:root{color-scheme:light;--paper:#f3f0e6;--ink:#292923;--soft:#685f51;--line:#bdb5a5;--red:#a13221;--teal:#18594f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#d8d4ca;
+background-image:repeating-linear-gradient(115deg,#30250003 0 1px,transparent 1px 4px)}
+main{max-width:1030px;margin:clamp(8px,2.8vw,38px) auto;padding:clamp(16px,3.3vw,38px) clamp(14px,4vw,48px) 25px;background:var(--paper);box-shadow:0 10px 32px #17110422,0 1px 4px #20100425}
+header,footer,.strip,.slip,.readout,.play,.title,.choices,.swatches,.compare{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.14em;border-bottom:2px solid var(--ink);padding-bottom:10px}
+header span:last-child{color:var(--red);letter-spacing:.05em}.title{padding:20px 0 18px}h1{font-family:"Noto Serif CJK SC","Songti SC",serif;margin:0;letter-spacing:.055em;font-size:clamp(25px,3.8vw,36px);line-height:1.3}
+p{margin:0}.note{font-size:13px;color:var(--soft);margin-top:6px}button,select{appearance:none;color:inherit;font:inherit;background:transparent;border:1px solid var(--line);border-radius:2px;min-height:42px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a13221;outline-offset:3px}
+@media (hover:hover){button:enabled:hover,select:hover{box-shadow:inset 0 0 0 1px currentColor}}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.choices,.compare{gap:0;flex-shrink:0}.choices button{padding-inline:18px}
+.choices button+button,.compare button+button{margin-left:-1px}
+.compare{height:60px}.compare button{min-width:130px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff3;font:600 16px/1.3 ui-monospace,monospace;padding:12px 15px;min-height:56px}
+.compare button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+.compare b{font-size:18px}.map{border:1px solid var(--line);background:#e9e5d9;position:relative}
+svg{width:100%;display:block;user-select:none}svg text{font-family:ui-monospace,monospace}
+.readout{padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.swatches{gap:14px;justify-content:flex-start}.swatches span{display:inline-flex;align-items:center;gap:5px}
+.swatches i{width:12px;height:12px;background:var(--teal);display:inline-block}
+.swatches span:nth-child(2) i{height:0;border-top:3px dashed var(--teal);width:17px;background:none}
+.swatches span:nth-child(3) i{background:repeating-linear-gradient(135deg,#a13221 0 2px,#eed8c9 2px 5px);border:1px solid var(--red)}
+.mono{font:500 13px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.play{border-top:1px solid var(--line);padding:10px 14px;gap:11px;background:#f8f5eb}
+.play button{font-size:14px;white-space:nowrap;min-height:38px;padding:6px 11px}input[type=range]{width:100%;min-width:24px;height:32px;accent-color:var(--teal);cursor:pointer;margin:0;flex:1}
+#num{white-space:nowrap;width:72px;text-align:center}.slip{padding:14px 0 16px;font-size:15px;border-bottom:1px solid var(--line);align-items:baseline;justify-content:flex-start}
+#verdict{white-space:nowrap;font-weight:700;color:var(--teal)}#verdict.stop{color:var(--red)}
+form{display:grid;grid-template-columns:auto 1fr 1fr;gap:22px;margin:16px 0 20px}
+fieldset{margin:0;border:none;padding:0;min-width:0}
+legend,label{font-size:13px;color:var(--soft);padding:0;display:block;margin-bottom:6px;font-weight:600;letter-spacing:.04em}
+.doors{display:flex;gap:6px}.doors button{flex:1;white-space:nowrap;padding-inline:8px;background:#fff2}
+.doors button[aria-pressed=true]{color:var(--teal);border-color:var(--teal);background:#195a5008}
+.doors button[aria-pressed=false]{color:var(--red);border-color:var(--red);background:#a1322108}
+select{background:linear-gradient(45deg,transparent 50%,var(--ink) 50%) right 16px center / 6px 6px no-repeat,linear-gradient(135deg,var(--ink) 50%,transparent 50%) right 10px center / 6px 6px no-repeat;width:100%;padding:8px 30px 8px 10px;min-height:42px}
+footer{padding-top:13px;border-top:1px solid var(--ink);font-size:13px;color:var(--soft)}footer button{font-size:13px;min-height:34px;padding:3px 10px;white-space:nowrap}footer span{max-width:660px}
+@media(max-width:840px){main{margin:0 auto;min-height:100svh}form{grid-template-columns:1fr 1.25fr;gap:12px}form fieldset:last-child{grid-column:1/-1}.choices button{flex:1;padding-inline:6px;white-space:nowrap}.compare button{min-width:112px;padding:10px 9px;gap:8px}}
+@media(max-width:630px){.title{align-items:stretch;flex-direction:column;gap:13px;padding:13px 0}.compare{height:auto}.compare button{flex:1;min-height:44px;padding:9px 13px}.readout{font-size:12px;padding:7px 8px;gap:5px}.swatches{gap:9px}.mono{font-size:12px}.play{gap:5px;padding:6px 8px}.play button{padding:5px 8px}#num{width:55px}.slip{padding:10px 0;gap:9px;font-size:14px}.note{font-size:12px}form{gap:10px;margin:12px 0 16px;grid-template-columns:1fr 1.25fr}form button,select{font-size:14px}.doors{gap:4px}.doors button{padding:5px 4px}header{font-size:11px}footer{font-size:12px;align-items:flex-start}#xyz{font-size:11px}.choices button{padding-inline:4px}main{padding-bottom:30px}}
+@media(max-width:374px){form{grid-template-columns:1fr}.doors button{min-width:0}.play button{font-size:12px}#num{width:46px}}
+
+[hidden]{display:none!important}
+nav{display:flex;gap:0;padding-top:16px}
+nav button{border-color:var(--ink);font-size:14px;min-height:37px;padding:6px 18px}
+nav button+button{margin-left:-1px}
+#march{--rust:#a13221}
+#march .title{display:block}
+#march .note{margin-top:8px;line-height:1.7}
+#march .readout{color:var(--soft);font-weight:600;letter-spacing:.04em}
+#march .readout strong{color:var(--red)}
+#passage{margin:46px 3% 38px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--ink);border:solid var(--ink);border-width:3px 1px;isolation:isolate}
+.tile{position:relative;min-width:0;background:var(--paper);display:grid;place-items:center;padding:3px;border-right:1px solid var(--line)}
+.tile:last-child{border:0}
+.tile i{font-size:clamp(12px,2.6vw,21px);font-style:normal;display:grid;place-items:center;width:100%;line-height:1.1;aspect-ratio:1;font-weight:600;height:auto}
+.tile small{position:absolute;bottom:-25px;font:12px ui-monospace,monospace;color:var(--soft)}
+.tile .host{background:var(--teal);color:white}.tile .member{background:#c3d8cb;color:#15483e}
+.tile .pursuer{background:var(--red);color:white}.tile .host:after{content:'';position:absolute;right:0;top:calc(50% - 4px);border-left:6px solid var(--teal);border-top:4px solid transparent;border-bottom:4px solid transparent}
+#barrier{position:absolute;left:66.66667%;transform:translateX(-50%);background:var(--rust);color:var(--rust);width:4px;height:calc(100% + 16px);top:-8px;z-index:2}
+#barrier:before{content:attr(data-label);font-size:13px;white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);bottom:100%;font-weight:700}
+#barrier.free{color:var(--teal);background:transparent;border-left:2px dashed var(--teal);width:0;pointer-events:none}
+#gear {background:#ded9ca44;padding:10px 3%;display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:space-between;font:13px/1.5 ui-monospace,monospace;border-top:1px solid var(--line)}
+#march section{padding-bottom:0}
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:15px 0 20px}
+#steps fieldset{margin:0}
+#steps legend{margin-bottom:7px}
+#steps button,#testFight button{background:#fff3;padding:8px 6px}
+#steps button[aria-pressed=true],#steps button.solid,#testFight .solid{background:var(--teal);color:white;border-color:var(--teal)}
+#march button[data-on=true]{color:white;background:var(--red);border-color:var(--red)}
+.moveButtons,.fightButtons{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}
+#steps .options{display:grid;gap:6px;grid-template-columns:1fr 1fr;margin-top:6px}
+#doorInfo{font-size:13px;line-height:1.6;color:var(--soft);margin-top:9px}
+#march .slip{align-items:baseline;justify-content:flex-start}
+#march #tip{line-height:1.66}
+#march #modeTag{white-space:nowrap;color:var(--teal);font-weight:700}
+#march #modeTag.issue{color:var(--red)}
+#testFight{padding:16px 0}
+.fightinfo{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px 16px}
+#enemyName{font-size:19px;font-weight:bold}
+#hpText{font:600 16px ui-monospace,monospace}
+.hpMeter{height:11px;background:#d6cbb8;margin:10px 0 15px}
+#life{height:100%;background:var(--rust);width:100%}
+#march footer{gap:16px}
+@media (max-width:700px){
+  nav button{flex:1;font-size:14px;white-space:nowrap}
+  #steps{grid-template-columns:1fr;gap:14px}
+  .tile{padding:2px}
+  #barrier{width:3px}
+  .tile .host:after{display:none}
+  .tile small{font-size:11px}
+  #march .readout,#gear{font-size:12px}
+  #march h1{font-size:24px}
+  #testFight button{font-size:14px}
+  #steps button{font-size:14px}
+}
+@media (max-width:360px){
+  #steps button,#testFight button{font-size:13px;padding:7px 2px}
+  #march #modeTag{font-size:13px}
+  #gear{gap:4px 5px}
+}
+.metrics{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between;margin:0 0 11px}
+.metrics button{font-size:14px;min-height:35px;padding:4px 15px}
+#metric{font-size:14px;color:var(--teal);font-variant-numeric:tabular-nums;font-weight:650}
+.labgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:clamp(15px,3vw,35px);align-items:start;margin-bottom:18px}
+.labpanel{display:grid;gap:12px}
+#board{max-height:64vh;display:block}
+.labkey{display:flex;gap:15px;padding:9px 14px;font-size:13px;border-top:1px solid var(--line);color:var(--soft);background:#f8f5eb;flex-wrap:wrap}
+.labkey span{display:flex;align-items:center;gap:5px}
+.labkey i{display:inline-block;background:var(--teal);width:12px;height:12px}
+.labkey span:nth-child(2) i{background:repeating-linear-gradient(135deg,#b35943 0 2px,#eed8c9 2px 5px)}
+#modeName{color:var(--teal)}
+.reply{font-size:15px;min-height:82px;padding:10px 12px;background:#e5e8dd;border-left:3px solid var(--teal)}
+.reply b{color:var(--teal);padding-right:10px}
+.reply.issue{background:#efdfd5;border-color:var(--red)}
+.issue #result{color:var(--red)}
+.padset{display:grid;grid-template-columns:1.85fr 1fr;gap:10px}
+#pad,.aux,.opts{display:grid;gap:5px}
+#pad{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pad button{height:52px;font-size:23px;padding:3px 0;background:#fbf8ef}
+#pad #retreat,#use{background:var(--teal);color:white;border-color:var(--teal);font-size:15px}
+#turnOnly[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#terrain .sizes button,.opts button,.aux button{font-size:14px;padding:7px 4px}
+#terrain .sizes button{flex:1}
+.opts{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+.opts button[aria-pressed=true]{background:#873521;border-color:#873521}
+#labTip{line-height:1.8;font-size:14px;margin:0}
+#distance{border-top:1px solid var(--line);padding-top:10px;color:var(--teal);font-weight:650}
+#terrain .title button{padding-inline:15px}
+#terrain .readout{row-gap:3px}
+@media(max-width:760px){
+.labgrid{grid-template-columns:1fr;gap:9px;max-width:535px;margin:0 auto 15px}
+.labpanel{gap:8px}
+#terrain .title{flex-direction:column;align-items:stretch;gap:10px;padding:12px 0 9px}
+#terrain .title button{padding-inline:2px;min-height:36px;padding-block:5px;font-size:14px;flex:1}
+#terrain .title button:first-child{flex:1.4}
+#board{max-height:42vh;min-height:260px}
+.labkey{padding:6px 8px;font-size:12px;gap:9px}
+#pad button{height:44px}
+#terrain .sizes button,.opts button,.aux button{min-height:38px;padding-block:4px}
+.reply{min-height:56px;font-size:14px;padding:6px 10px}
+nav button{padding-inline:6px;font-size:14px;flex:1;white-space:nowrap}
+nav button:nth-child(2){flex:1.18}
+nav{padding-top:12px}
+#metric{font-size:13px}
+}
+@media(max-width:520px){
+#terrain h1{display:none}.metrics button{font-size:13px;padding-inline:9px}
+#terrain .readout{padding:6px 8px;gap:2px}
+.labkey{font-size:11px}
+.metrics{display:grid;grid-template-columns:1fr}
+#metric{text-align:center}.metrics button{flex:1}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>候场　／　空间试验</span><span>规范 05.9　·　V0.3</span></header>
+<nav aria-label="切换试验">
+<button type="button" id="routesTab" aria-pressed="true" aria-controls="routes">路线比较</button>
+<button type="button" id="marchTab" aria-pressed="false" aria-controls="march">队伍与门锁</button>
+<button type="button" id="terrainTab" aria-pressed="false" aria-controls="terrain">八向场地</button>
+</nav>
+<div id="routes">
+<div class="title">
+<div><h1>站厅通行试验</h1><p class="note">同一座站厅，比较两种体型的最短用时。</p></div>
+<div class="compare" role="group" aria-label="选择单位体型">
+<button id="small" type="button" aria-pressed="false"><span>1×1</span><b id="score1"></b></button>
+<button id="large" type="button" aria-pressed="true"><span>2×2</span><b id="score2"></b></button>
+</div></div>
+<div class="metrics">
+<div class="choices" role="group" aria-label="站厅可用方向"><button type="button" id="rEight" aria-pressed="true">八向</button><button type="button" id="rFour" aria-pressed="false">四向对照</button></div>
+<span id="metric" aria-live="polite"></span>
+</div>
+<section class="map" aria-label="通路平面图">
+<div class="readout"><div class="swatches"><span><i></i>占地</span><span><i></i>最短路线</span><span><i></i>阻挡</span></div><span id="xyz" class="mono"></span></div>
+<svg id="scene" viewBox="0 0 920 408" role="img" aria-label="站厅平面图，A 为起点，B 在门后，C 在楼上。"></svg>
+<div class="play">
+<button type="button" id="go">走一遍</button>
+<button type="button" id="prev" aria-label="上一步">−</button>
+<input id="seek" type="range" value="0" min="0" max="1" aria-label="路线步数">
+<button type="button" id="next" aria-label="下一步">＋</button>
+<span class="mono" id="num"></span>
+</div>
+</section>
+<div class="slip" aria-live="polite"><span id="verdict"></span><span id="why"></span></div>
+<form onsubmit="return false">
+<fieldset><legend>终点</legend><div class="choices">
+<button id="room" type="button" aria-pressed="true">B 门后</button><button id="floor" type="button" aria-pressed="false">C 楼上</button>
+</div></fieldset>
+<fieldset><legend>门的状态</legend><div class="doors">
+<button id="narrow" type="button" aria-pressed="true">窄门开</button>
+<button id="wide" type="button" aria-pressed="true">宽门开</button>
+</div></fieldset>
+<fieldset><label for="alter">局部改动</label><select id="alter">
+<option value="base">无改动</option>
+<option value="post">宽门后加柱</option>
+<option value="short">宽门一侧降低净空</option>
+<option value="thin">楼梯缩成一格宽</option>
+<option value="beam">楼梯一侧加低梁</option>
+<option value="top">上层平台一角降低净空</option>
+</select></fieldset>
+</form>
+<footer><span>按普通步速 1.5 米/秒计算，回放按步演示。斜步长约 1.13 米，过门和上下楼直行。A、B、C 均按左上格定位。净高须满 5 格，低梁下仅有 4 格。</span><button id="reset" type="button">恢复初始</button></footer>
+
+</div>
+<div id="march" hidden>
+<div class="title">
+<h1>窄道尽头的门</h1>
+<p class="note">主角面朝右，身后三名队员依次跟随。乙单独行动时占 2×2，随队通过这扇门时，按主角的 1×1 和 5 格净高检查。</p>
+</div>
+<section class="map" aria-label="单行通道">
+<div class="readout"><span>四人纵队　／　朝向 →</span><strong id="dstate"></strong></div>
+<div id="passage"></div>
+<div id="gear"><span id="posText"></span><span id="timing"></span></div>
+</section>
+<div class="slip" role="status"><span id="modeTag"></span><span id="tip"></span></div>
+<div id="steps">
+<fieldset><legend>移动试验　·　每次一格</legend>
+<div class="moveButtons"><button type="button" id="back">← 倒退</button><button type="button" id="forward">前进 →</button><button type="button" id="sprint" aria-pressed="false">奔跑关</button></div>
+<div class="options"><button type="button" id="blockTail" aria-pressed="false">放置追兵</button><button type="button" id="shutTest">试验关门</button></div>
+</fieldset>
+<fieldset><legend>门前操作　·　站在 x＝7</legend>
+<div class="moveButtons"><button type="button" id="toggleGate">开门</button><button type="button" id="hitDoor">攻击门</button><button type="button" id="hitLock" class="solid">攻击锁</button></div>
+<p id="doorInfo"></p>
+</fieldset>
+</div>
+<section id="testFight" hidden aria-label="战斗试验">
+<div class="fightinfo"><span id="enemyName"></span><span class="mono" id="turnIdx"></span><span id="hpText"></span></div>
+<div class="hpMeter" aria-hidden="true"><div id="life"></div></div>
+<div class="fightButtons">
+<button type="button" id="hit40">造成 40%</button><button type="button" id="hit60">造成 60%</button><button type="button" id="endRound" class="solid">结束回合</button>
+</div>
+<p class="note">每次按键模拟一次有效伤害，按目标最大 HP 的比例扣除。可以在同一回合合击，也可先结束回合再攻击。</p>
+</section>
+<footer><span>此处只演示直道和普通门。追兵与试验关门用于检查阻挡。伤害比例只供试验，未设正式 HP、攻击数值或行动上限。</span>
+<button type="button" id="marchReset">重置试验</button></footer>
+</div>
+<div id="terrain" hidden>
+  <div class="title">
+    <h1 id="labTitle">广场上的开关</h1>
+    <div class="choices tabs3" role="group" aria-label="选择场地">
+      <button type="button" id="ring">圆环形大阶梯</button><button type="button" id="plaza">大广场</button><button type="button" id="lane">斜路</button>
+    </div>
+  </div>
+  <div class="labgrid">
+    <section class="map" aria-label="场地示意">
+      <div class="readout"><b id="modeName">四人队</b><span id="position" class="mono"></span></div>
+      <svg id="board" viewBox="-31 -30 588 586" role="img" aria-label="八向场地平面图"></svg>
+      <div class="labkey"><span><i></i>玩家</span><span><i></i>残格</span><span id="mapkey"></span></div>
+    </section>
+    <div class="labpanel">
+      <div class="reply" role="status" aria-live="polite"><b id="result"></b><span id="detail"></span></div>
+      <div class="padset">
+        <div id="pad" aria-label="八向操作">
+          <button type="button" data-d="-1,-1" aria-label="西北">↖</button><button type="button" data-d="0,-1" aria-label="北">↑</button><button type="button" data-d="1,-1" aria-label="东北">↗</button>
+          <button type="button" data-d="-1,0" aria-label="西">←</button><button type="button" id="retreat">倒退</button><button type="button" data-d="1,0" aria-label="东">→</button>
+          <button type="button" data-d="-1,1" aria-label="西南">↙</button><button type="button" data-d="0,1" aria-label="南">↓</button><button type="button" data-d="1,1" aria-label="东南">↘</button>
+        </div>
+        <div class="aux">
+          <button type="button" id="turnOnly" aria-pressed="false">只转身</button>
+          <button type="button" id="look">探查</button>
+          <button type="button" id="use">交互</button>
+        </div>
+      </div>
+      <div class="choices sizes" role="group" aria-label="占地与队伍"><button type="button" id="one">1×1</button><button type="button" id="two">2×2</button><button type="button" id="team">四人斜排</button></div>
+      <div class="opts"><button type="button" id="column">加侧柱</button><button type="button" id="widthToggle">收窄斜路</button><button type="button" id="tailStop">挡住队尾</button><button type="button" id="labReset">复位</button></div>
+      <div id="distance" class="mono"></div>
+      <p class="note" id="labTip"></p>
+    </div>
+  </div>
+  <footer><span>每次按键走一步。开启「只转身」后用方向键改变朝向，倒退保持朝向。图中格线与颜色只供制作验收。切换场地和体型会回到起点。</span></footer>
+</div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const start=[3,1],ends={B:[8,1],C:[19,1]};
+let n=2,end='B',narrow=true,wide=true,alter='base',step=0,path=[],timer=null;
+const mark=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const H=(x,y)=>x>=0&&x<12&&y>=0&&y<8?0:
+ (x>=12&&x<19&&y>=1&&y<=(alter==='thin'?1:2))?x-11:
+ (x===19||x===20)&&(y===1||y===2)?8:null;
+function blocked(x,y){
+  return (alter==='post'&&x===7&&y===6)||(alter==='short'&&x===6&&y===5)||
+  (alter==='beam'&&x===15&&y===2)||(alter==='top'&&x===20&&y===2);
+}
+const openAt=y=>(narrow&&y===1)||(wide&&(y===5||y===6));
+function edge(x,y,u,v){
+  const a=H(x,y),b=H(u,v);
+  if(a===null||b===null)return false;
+  if(x!==u&&Math.min(x,u)===5&&!openAt(y))return false;
+  return a===b||(y===v&&Math.abs(a-b)===1&&Math.min(x,u)>=11);
+}
+function fit(x,y,w){
+  for(let i=x;i<x+w;i++)for(let j=y;j<y+w;j++){
+    if(H(i,j)===null||blocked(i,j))return false;
+    if(i+1<x+w&&!edge(i,j,i+1,j))return false;
+    if(j+1<y+w&&!edge(i,j,i,j+1))return false;
+  }
+  return true;
+}
+function canMove(x,y,dx,dy,w){
+  if(!fit(x+dx,y+dy,w))return false;
+  if(dx>0&&x+w===6&&!fit(6,y,w))return false;
+  if(dx<0&&x===6&&!fit(6-w,y,w))return false;
+  for(let i=x;i<x+w;i++)for(let j=y;j<y+w;j++)if(!edge(i,j,i+dx,j+dy))return false;
+  return true;
+}
+let eight=true;
+const dirs=[[1,0],[0,1],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
+function through(x,y,dx,dy,w){
+  if(!dx||!dy)return canMove(x,y,dx,dy,w);
+  // 站厅的两道门槛及沿 x 方向铺设的梯段只能正向通过。
+  const minX=Math.min(x,x+dx),maxX=Math.max(x,x+dx)+w-1;
+  if(maxX>=12||(minX<=5&&maxX>=6))return false;
+  return canMove(x,y,dx,0,w)&&canMove(x+dx,y,0,dy,w)&&
+         canMove(x,y,0,dy,w)&&canMove(x,y+dy,dx,0,w)
+}
+function route(w){
+  const [tx,ty]=ends[end],queue=[{cost:0,path:[start]}],best=new Map([[String(start),0]]);
+  const allowed=eight?dirs:dirs.slice(0,4);
+  while(queue.length){
+    queue.sort((a,b)=>b.cost-a.cost);
+    const {cost,path:r}=queue.pop(),a=r[r.length-1],[x,y]=a;
+    if(cost>best.get(String(a))+1e-9)continue;
+    if(x===tx&&y===ty)return r;
+    for(const [dx,dy] of allowed){
+      const p=[x+dx,y+dy],key=String(p),c=cost+Math.hypot(dx,dy);
+      if(c+1e-9>=(best.get(key)??Infinity)||!through(x,y,dx,dy,w))continue;
+      best.set(key,c);queue.push({cost:c,path:r.concat([p])})
+    }
+  }return []
+}
+function routeStats(r){
+  const diag=r.slice(1).filter(([x,y],i)=>x!==r[i][0]&&y!==r[i][1]).length;
+  const straight=r.length-1-diag,m=(straight+diag*Math.SQRT2)*.8;
+  return straight+' 直步 · '+diag+' 斜步　'+m.toFixed(2)+' 米　'+(m/1.5).toFixed(2)+' 秒'
+}
+const ink='#353730',teal='#196052',red='#a13221',thin='#bfb7a5',sheet='#faf8ee';
+const X=x=>40+40*x,Y=y=>51+40*y;
+function draw(){
+  const scene=$('scene'),compact=window.innerWidth<640,mini=compact&&end==='B';
+  scene.setAttribute('viewBox',mini?'0 0 555 404':'0 0 920 404');
+  const ds=['<defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#eed8c9"/><rect width="3" height="7" fill="#a13221"/></pattern></defs>'];
+  function rect(x,y,w,h,fill,stroke='none',sw=1,extra=''){
+    ds.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" '+extra+'/>')
+  }
+  function line(x,y,x2,y2,c=ink,w=1,extra=''){
+    ds.push('<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>')
+  }
+  function label(x,y,str,c=ink,size=16,wt=500,align='middle'){
+    if(compact&&!mini)size=(str==='A'||str==='B'||str==='C')?20:23;
+    ds.push('<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" dominant-baseline="central" fill="'+c+'" font-size="'+size+'" font-weight="'+wt+'">'+str+'</text>')
+  }
+  const to=mini?12:21;
+  for(let i=0;i<to;i++){
+    label(X(i+.5),Y(0)-15,i,'#676354',mini?16:14);
+    for(let j=0;j<8;j++){
+      const z=H(i,j);
+      if(z===null)continue;
+      rect(X(i),Y(j),40,40,z>0?'#e7e7d9':sheet,thin,.9);
+      if(z>0&&i<19)rect(X(i)+1,Y(j)+1,5,38,'#b7b6a4');
+      if(blocked(i,j))rect(X(i)+1,Y(j)+1,38,38,'url(#hatch)',red,1.5);
+    }
+  }
+  for(let i=0;i<8;i++)label(20,Y(i+.5),i,'#676354',mini?16:14);
+  rect(X(0),Y(0),480,320,'none',ink,3);
+  if(!mini){
+    const wid=alter==='thin'?1:2;
+    line(X(12),Y(1),X(12),Y(1+wid),'#c1bcab',4);
+    line(X(12),Y(1),X(21),Y(1),ink,3);
+    line(X(12),Y(1+wid),X(19),Y(1+wid),ink,3);
+    if(wid===1)line(X(19),Y(2),X(19),Y(3),ink,3);
+    line(X(19),Y(3),X(21),Y(3),ink,3);line(X(21),Y(1),X(21),Y(3),ink,3);
+    for(let i=12;i<=19;i++)label(X(i+.5),Y(3)+17,'+'+(i-11),'#655e52',15);
+    label(X(16.5),Y(4.55),'梯 段 剖 面','#6c685c',16,650);
+    line(X(12.6),Y(7.45),X(20.4),Y(7.45),'#aaa38f',1);
+    for(let i=0;i<=8;i++){
+      const sx=X(12.8+i*.82),sy=Y(7.45-i*.265);
+      rect(sx,sy,32.8,Y(7.45)-sy,'#d7d2c2');
+      line(sx,sy,sx+32.8,sy,ink,2);
+      if(i)line(sx,sy,sx,sy+10.6,ink,2);
+    }
+    label(X(12.95),Y(7.9),'0','#555549',14);
+    label(X(19.8),Y(4.99),'+8',ink,15,650);
+  }
+  for(const [i,j] of [[0,1],[2,5],[7,8]])line(X(6),Y(i),X(6),Y(j),ink,8);
+  for(const [i,j,open]of [[1,2,narrow],[5,7,wide]]){
+    for(const k of [i,j])line(X(6)-8,Y(k),X(6)+8,Y(k),ink,4);
+    if(!open)rect(X(6)-6,Y(i)+2,12,(j-i)*40-4,'url(#hatch)',red,1.8);
+    else line(X(6),Y(i)+4,X(6),Y(j)-4,'#568a76',2,'stroke-dasharray="3 4"');
+  }
+  const z=(x,y)=>[X(x+n/2),Y(y+n/2)];
+  if(path.length){
+    const pts=path.map(p=>z(...p).join(',')).join(' ');
+    ds.push('<polyline points="'+pts+'" fill="none" stroke="'+teal+'" stroke-width="4" stroke-linejoin="round" stroke-dasharray="7 6"/>');
+    const done=path.slice(0,step+1).map(p=>z(...p).join(',')).join(' ');
+    ds.push('<polyline points="'+done+'" fill="none" stroke="'+teal+'" stroke-width="5" stroke-linejoin="round"/>');
+    path.forEach(p=>{const [cx,cy]=z(...p);ds.push('<circle cx="'+cx+'" cy="'+cy+'" r="3.6" fill="'+teal+'"/>')});
+  }
+  for(const [name,[x,y]]of Object.entries({A:start,...ends})){
+    if(mini&&name==='C')continue;
+    const active=name===end,clr=active?(path.length?teal:red):ink;
+    if(active)rect(X(x)+3,Y(y)+3,n*40-6,n*40-6,'none',clr,2.5,'stroke-dasharray="5 4"');
+    const cx=X(x+.5);line(cx,Y(0)+8,cx,Y(y)-2,clr,1.6);
+    rect(cx-13,Y(0)+5,26,25,clr);label(cx,Y(0)+17,name,sheet,18,700);
+  }
+  const [cx,cy]=path[step]||start;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++)rect(X(cx+i)+2,Y(cy+j)+2,36,36,teal,'none',1,'opacity=".86"');
+  rect(X(cx)+1,Y(cy)+1,n*40-2,n*40-2,'none',teal,3);
+  ds.push('<circle cx="'+X(cx+.5)+'" cy="'+Y(cy+.5)+'" r="5" fill="#fffbe4"/>');
+  scene.innerHTML=ds.join('');
+  $('xyz').textContent='(x, y, z)  '+[cx,cy,H(cx,cy)].join(', ');
+  $('num').textContent=path.length?step+' / '+(path.length-1):'—';
+  $('seek').value=step;$('prev').disabled=!step;$('next').disabled=step>=path.length-1;
+}
+function pause(){if(timer!==null)clearInterval(timer);timer=null;$('go').textContent='走一遍'}
+function refresh(){
+  pause();step=0;
+  mark('small',n===1);mark('large',n===2);mark('room',end==='B');mark('floor',end==='C');
+  mark('narrow',narrow);mark('wide',wide);$('narrow').textContent='窄门'+(narrow?'开':'关');$('wide').textContent='宽门'+(wide?'开':'关');
+  $('alter').value=alter;
+  for(const w of [1,2]){
+    const p=route(w);if(w===n)path=p;
+    $('score'+w).textContent=p.length?(p.length-1)+' 步':'不通';
+  }
+  const ok=path.length>0;
+  mark('rEight',eight);mark('rFour',!eight);
+  $('metric').textContent=ok?routeStats(path):'无可用路线';
+  $('go').disabled=$('seek').disabled=!ok;$('seek').max=Math.max(0,path.length-1);
+  $('verdict').className=ok?'':'stop';$('verdict').textContent=ok?'可以通过':'无法通过';
+  let msg='';
+  if(ok){
+    const bottom=path.some(([x,y])=>x===5&&y===5);
+    msg=bottom?(n===1?'窄门已关，从下方宽门绕行。':'两格宽的单位由下方宽门直行通过。'):'沿 y＝1 这一排直穿窄门。';
+    if(end==='C')msg+='沿梯段前进 8 步，升高 8 格。';
+  }else if(!narrow&&!wide)msg='两扇门都已关闭。';
+  else if(n===2&&!wide)msg='宽门已关，窄门仅容一格。';
+  else if(n===2&&alter==='post')msg='宽门后有柱脚，无法放下完整的 2×2 占地。';
+  else if(n===2&&alter==='short')msg='宽门的一侧净空只有 4 格，低于所需的 5 格。';
+  else if(alter==='thin')msg='梯段只有一格宽，无法供两格宽的单位通过。';
+  else if(alter==='beam')msg='低梁下只剩 4 格高，2×2 单位需要两排都至少有 5 格净空。';
+  else if(alter==='top')msg='楼上平台右下角净空不足，无法站稳。';
+  else msg='当前设置下没有连通路线。';
+  $('why').textContent=msg;draw();
+}
+$('small').onclick=()=>{n=1;refresh()};$('large').onclick=()=>{n=2;refresh()};
+$('narrow').onclick=()=>{narrow=!narrow;refresh()};$('wide').onclick=()=>{wide=!wide;refresh()};
+$('room').onclick=()=>{end='B';refresh()};$('floor').onclick=()=>{end='C';refresh()};
+$('alter').onchange=e=>{alter=e.target.value;if(['thin','beam','top'].includes(alter))end='C';refresh()};
+$('seek').oninput=e=>{pause();step=+e.target.value;draw()};
+$('prev').onclick=()=>{pause();step=Math.max(0,step-1);draw()};
+$('next').onclick=()=>{pause();step=Math.min(path.length-1,step+1);draw()};
+$('go').onclick=()=>{
+  if(timer!==null){pause();return}
+  if(!path.length)return;
+  if(step>=path.length-1)step=0;
+  draw();$('go').textContent='暂停';
+  timer=setInterval(()=>{step++;draw();if(step===path.length-1)pause()},330);
+};
+$('rEight').onclick=()=>{eight=true;refresh()};
+$('rFour').onclick=()=>{eight=false;refresh()};
+$('reset').onclick=()=>{eight=true;n=2;end='B';narrow=true;wide=true;alter='base';refresh()};
+window.addEventListener('resize',draw);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+refresh();
+
+{
+  // 单行通道左起编号 0～11。普通门位于格 7 与格 8 之间。
+  let front,run,foe,gate,locked,battle,spent;
+  const names=['主','甲','乙','丙'];
+  const put=(id,t)=>{$(id).textContent=t};
+  const message=(tag,t,issue=false)=>{
+    put('modeTag',tag);put('tip',t);$('modeTag').classList.toggle('issue',issue)
+  };
+  const positions=()=>names.map((_,i)=>front-i);
+  function switchPanel(inQueue){
+    $('terrain').hidden=true;mark('terrainTab',false);
+    pause();$('routes').hidden=inQueue;$('march').hidden=!inQueue;
+    mark('routesTab',!inQueue);mark('marchTab',inQueue);
+    if(!inQueue)draw();
+  }
+  $('routesTab').onclick=()=>switchPanel(false);
+  $('marchTab').onclick=()=>switchPanel(true);
+  function queueDraw(){
+    const door=gate==='broken'?'门已破坏':(gate==='open'?'门已开':(locked?'已上锁':'门已关'));
+    put('dstate',door);
+    const occ=positions();
+    let html='';
+    for(let i=0;i<12;i++){
+      const index=occ.indexOf(i),cls=index===0?'host':index>0?'member':foe===i?'pursuer':'';
+      html+='<div class="tile"><i class="'+cls+'">'+(index>=0?names[index]:foe===i?'敌':'')+'</i><small>'+i+'</small></div>';
+    }
+    $('passage').innerHTML=html+'<div id="barrier" class="'+(gate==='closed'?'':'free')+'" data-label="'+door+'"></div>';
+    put('posText','站位　'+occ.join(' · '));
+    put('timing','移动耗时　'+spent.toFixed(2)+' 秒');
+    mark('sprint',run);put('sprint',run?'奔跑开':'奔跑关');
+    mark('blockTail',foe!==null);$('blockTail').dataset.on=String(foe!==null);
+    put('blockTail',foe!==null?'移除追兵':'放置追兵');
+    $('shutTest').disabled=gate!=='open';
+    put('toggleGate',gate==='open'?'关门':'开门');
+    $('toggleGate').disabled=$('hitDoor').disabled=(gate==='broken'||front!==7);
+    $('hitLock').disabled=(!locked||gate==='broken'||front!==7);
+    put('doorInfo',gate==='broken'?'门扇已破坏，原来的门洞仍只有一格宽。':front!==7?'站在门左侧的 x＝7 处可操作门锁。':locked?'门和锁都可以攻击。击破锁后，还需手动开门。':gate==='open'?'门已开。让四人逐一通过再试着关门。':'锁已破坏，门扇仍在。');
+    $('steps').hidden=!!battle;$('testFight').hidden=!battle;
+    if(battle){
+      put('enemyName','攻击'+battle.target);
+      put('turnIdx','第 '+battle.turn+' 回合　·　整体目标　·　0 行动');
+      put('hpText','HP '+battle.hp+'%');
+      $('life').style.width=battle.hp+'%';
+    }
+  }
+  function startQueue(){
+    front=7;run=false;foe=null;gate='closed';locked=true;battle=null;spent=0;
+    message('门前','先试着倒退，也可以直接攻击门或锁。');
+    queueDraw();
+  }
+  function move(direction){
+    if(battle)return;
+    const next=positions().map(v=>v+direction),ahead=direction>0;
+    if(next.some(v=>v<0||v>=12))return message('止步',ahead?'已经走到这条试验通道的右端。':'队尾已抵住通道左端，无法再退。',true);
+    if(next.includes(foe))return message('止步','追兵占住了 x＝'+foe+' 的位置。队伍不能穿过或推开它，四人都留在原位。',true);
+    if(gate==='closed'&&positions().some((pos,i)=>Math.min(pos,next[i])===7))return message('止步',locked?'门已上锁。可以攻击门或锁。':'门还关着，需要手动开门。',true);
+    const running=ahead&&run;
+    const cost=.8/(running?3:1.5);
+    spent+=cost;front+=direction;
+    const msg=ahead?(running?'按 3 米/秒前进。':'按 1.5 米/秒前进。'):'全队向左退，主角仍面朝右。倒退不耗体力。';
+    const extra=front===11?'队尾已过门。':front>7?'队伍仍跨在门两侧。':'';
+    message(ahead?(running?'奔跑':'步行'):'倒退',msg+'本步 '+cost.toFixed(2)+' 秒。'+extra);
+    queueDraw();
+  }
+  function closeGate(){
+    if(gate!=='open'||battle)return;
+    if(front>7&&front-3<8)return message('关门失败','队伍仍跨在门两侧。等队尾通过后再关门。',true);
+    gate='closed';message('已关门','门洞空出，门正常关闭。锁已损坏。');queueDraw();
+  }
+  function enterFight(target){
+    if(battle||front!==7||gate==='broken'||(target==='锁'&&!locked))return;
+    battle={target,turn:1,hp:100};
+    message('接战',target+'没有部位和行动。尝试在本回合内将 HP 降至零。');
+    queueDraw();
+  }
+  function damage(pct){
+    if(!battle)return;
+    const unit=battle.target;
+    battle.hp=Math.max(0,battle.hp-pct);
+    if(battle.hp===0){
+      const turn=battle.turn;
+      if(unit==='锁')locked=false;
+      else gate='broken';
+      battle=null;
+      message(unit+'已破坏','第 '+turn+' 回合内 HP 归零。'+(unit==='锁'?'门还关着。选择「开门」即可通行。':'门扇不再阻挡通行，队伍仍在原位。'));
+    }else message('命中',unit+'剩余 '+battle.hp+'% HP。继续攻击可累计伤害，换回合会回满。');
+    queueDraw();
+  }
+  $('back').onclick=()=>move(-1);$('forward').onclick=()=>move(1);
+  $('sprint').onclick=()=>{run=!run;message('移动',run?'向前奔跑，倒退仍按步速。':'前进和倒退都按步速。');queueDraw()};
+  $('blockTail').onclick=()=>{
+    if(foe===null){
+      if(front-4<0)return message('无空位','队尾已经抵住通道边界。',true);
+      foe=front-4;message('追兵','追兵占据 x＝'+foe+' 的位置。尝试倒退，观察整队位置。')
+    }else{foe=null;message('已移除','追兵离开了原先占用的格子。')}
+    queueDraw()
+  };
+  $('shutTest').onclick=closeGate;
+  $('toggleGate').onclick=()=>{
+    if(locked)return message('已上锁','锁仍在阻挡开门。可选择攻击门或攻击锁。',true);
+    if(gate==='open')return closeGate();
+    if(gate!=='closed'||front!==7)return;
+    gate='open';message('已开门','向前走四格，队尾才能通过这扇门。');queueDraw();
+  };
+  $('hitLock').onclick=()=>enterFight('锁');$('hitDoor').onclick=()=>enterFight('门');
+  $('hit40').onclick=()=>damage(40);$('hit60').onclick=()=>damage(60);
+  $('endRound').onclick=()=>{
+    if(!battle)return;
+    const was=battle.hp;
+    battle.turn++;battle.hp=100;
+    message('换回合',battle.target+'的 HP 从 '+was+'% 自动回到 100%。目标没有行动。');
+    queueDraw()
+  };
+  $('marchReset').onclick=startQueue;
+  startQueue();
+}
+
+{
+  const N=17,U=31,orient={'0,-1':'北','0,1':'南','1,0':'东','-1,0':'西','1,1':'东南','-1,-1':'西北','1,-1':'东北','-1,1':'西南'};
+  const eq=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1],add=([x,y],[dx,dy])=>[x+dx,y+dy];
+  const same=(arr,b)=>arr.some(a=>eq(a,b)),put=(i,s)=>$(i).textContent=s;
+  const code=p=>'（'+p.join('，')+'）';
+  let land='plaza',w=1,squad=true,crowd,face,past,pillar,thinRoad,tailBlock,turn,change,miles,ticks;
+  const switchAt=[7,7],post=[7,6];
+  // -2 没有地面，-1 不足一格，其余为整数支撑高度。
+  function radial(x,y){
+    x=Math.abs(x);y=Math.abs(y);
+    return [Math.hypot(Math.max(x-.5,0),Math.max(y-.5,0)),Math.hypot(x+.5,y+.5)]
+  }
+  function cell([x,y]){
+    if(x<0||y<0||x>=N||y>=N)return -2;
+    if(land==='lane'){
+      const b=thinRoad?2:3,d=Math.abs(x-y);
+      return d<b?0:d===b?-1:-2;
+    }
+    if(land==='plaza'){
+      const k=Math.min(x,16-x)+Math.min(y,16-y);
+      if(k<3)return k===2?-1:-2;
+      const [near,far]=radial(x-11,y-8);
+      return far<=2.1?-2:near<2.1?-1:0;
+    }
+    const a=Math.abs(x-8),b=Math.abs(y-8),d=Math.max(a,b);
+    // 填实四处径向梯段，跨越中间环线的余地。
+    if(Math.min(a,b)<=1&&d>=3&&d<=7)return d>=6?0:d===5?1:2;
+    const [near,far]=radial(a,b);
+    if(near>=8.4||far<=2.1)return -2;
+    if(far>8.4||near<2.1||(near<5.2&&far>5.2))return -1;
+    return near>=5.2?0:2
+  }
+  function cells([x,y]){
+    const pts=[];
+    for(let i=0;i<w;i++)for(let j=0;j<w;j++)pts.push([x+i,y+j]);
+    return pts
+  }
+  const isPost=p=>pillar&&eq(p,post);
+  const block=p=>cell(p)<0||isPost(p)||eq(p,tailBlock);
+  const stair=p=>land==='ring'&&cell(p)===1;
+  const axis=p=>Math.abs(p[0]-8)===5?0:1;
+  function connection(a,b){
+    const h=cell(a),k=cell(b);
+    if(Math.min(h,k)<0)return false;
+    if(h===k)return true;
+    const t=stair(a)?a:stair(b)?b:null;
+    return t&&Math.abs(h-k)===1&&a[axis(t)]!==b[axis(t)]
+  }
+  function positionOK(p){
+    const f=cells(p);
+    if(f.some(block))return false;
+    if(w===1)return true;
+    const t=f.find(stair);
+    if(!t)return f.every(q=>cell(q)===cell(p));
+    const a=axis(t);
+    return f.every(q=>Math.abs(q[1-a]-8)<=1&&Math.sign(t[a]-8)===Math.sign(q[a]-8))
+      &&[[0,1],[0,2],[1,3],[2,3]].every(([i,j])=>connection(f[i],f[j]))
+  }
+  function stepError(p,q){
+    const dx=q[0]-p[0],dy=q[1]-p[1],to=cells(q),from=cells(p);
+    if(to.some(isPost))return '柱子挡住了去路。';
+    if(to.some(t=>eq(t,tailBlock)))return '队尾的退路已被占用，全队留在原位。';
+    if(to.some(t=>cell(t)===-1))return '落脚范围含残格，不能站立。';
+    if(to.some(t=>cell(t)===-2))return '前方没有完整地面。';
+    if(!positionOK(q))return '完整占地无法落在同一平台或同一梯段。';
+    if(dx&&dy){
+      const sides=cells([p[0],q[1]]).concat(cells([q[0],p[1]]));
+      if(sides.some(isPost))return '侧柱挡住了斜步，不能切角。';
+      if(sides.some(t=>cell(t)===-1))return '落脚处虽然完整，侧面有残格，不能斜走。';
+      if(sides.some(block))return '斜步需要两侧都能通过。';
+      if(from.concat(sides,to).some(t=>stair(t)||cell(t)!==cell(p)))return '不能斜切台阶，请沿梯段直走。'
+    }else{
+      const t=from.concat(to).find(stair);
+      if(t&&p[axis(t)]===q[axis(t)])return '梯段内只能前进或折返。';
+      if(from.some((point,i)=>!connection(point,to[i])))return '两层之间没有相连的台阶。';
+    }
+    return ''
+  }
+  const followBack=()=>{
+    if(past.length)return past[past.length-1];
+    const a=crowd[crowd.length-1],b=crowd[crowd.length-2];
+    return [2*a[0]-b[0],2*a[1]-b[1]]
+  };
+  function announce(tag,txt,issue=false){
+    put('result',tag);put('detail',txt);
+    $('result').parentNode.classList.toggle('issue',issue);
+    paint()
+  }
+  function act(dir,back=false){
+    if(!back)face=dir;
+    if(turn&&!back){announce('转身','面朝'+orient[face]+'，脚下位置不变。');return}
+    const dest=add(crowd[0],dir),reverse=squad&&eq(dest,crowd[1]);
+    if(reverse&&!back){announce('原地转身','前方是队友。转回原朝向再按「倒退」可整队后移。',true);return}
+    const next=reverse?crowd.slice(1).concat([followBack()]):[dest,...crowd.slice(0,-1)];
+    if(new Set(next.map(String)).size<next.length||(!reverse&&same(crowd,dest))){
+      announce('无法移动','队伍不能重叠或互换位置。',true);return
+    }
+    for(let i=0;i<crowd.length;i++){
+      const t=crowd[i],u=next[i],err=stepError(t,u);
+      if(err){announce('止步',err,true);return}
+      if(squad&&t[0]!==u[0]&&t[1]!==u[1]){
+        const flank=[[t[0],u[1]],[u[0],t[1]]];
+        if(flank.some(h=>same(crowd,h)||same(next,h))){
+          announce('止步','队员会挡住斜向通路，请先拉直队列。',true);return
+        }
+      }
+    }
+    if(squad){
+      if(reverse)past.pop();else past.push(crowd[crowd.length-1])
+    }
+    crowd=next;
+    const dist=.8*Math.hypot(...dir);
+    miles+=dist;ticks++;
+    announce(back?'倒退':dir[0]&&dir[1]?'斜走':'直走',
+      (back?'仍面朝'+orient[face]+'。':'')+'本步 '+dist.toFixed(2)+' 米，耗时 '+(dist/1.5).toFixed(3)+' 秒。'+
+      (squad?'队尾在'+code(crowd[3])+'。':''))
+  }
+  function touch(use){
+    const self=cells(crowd[0]),base=cell(crowd[0]),[dx,dy]=face;
+    const other=p=>same(crowd.slice(1),p)||eq(p,tailBlock);
+    const canReach=p=>!block(p)&&cell(p)===base&&!other(p);
+    const reach=[],all=[],failed=[];
+    for(const p of self){
+      const q=add(p,face);
+      if(same(self,q))continue;
+      all.push(q);
+      if(cell(q)<0||cell(p)!==base||cell(q)!==base){failed.push(q);continue}
+      if(dx&&dy&&(!canReach([q[0],p[1]])||!canReach([p[0],q[1]]))){failed.push(q);continue}
+      reach.push(q)
+    }
+    const hasSwitch=land==='plaza'&&(same(reach,switchAt)||same(self,switchAt));
+    if(hasSwitch){
+      if(use)change=!change;
+      announce(use?'已操作':'探查','（7，7）是一只嵌在地砖里的开关。现在'+(change?'已接通。':'已断开。'));return
+    }
+    if(land==='plaza'&&same(failed,switchAt)){
+      announce('够不到','侧面被挡，不能从这里斜向探查或操作开关。',true);return
+    }
+    if(!reach.length){
+      const residual=all.some(q=>cell(q)===-1);
+      announce('无目标',residual?'朝向的地面不足一格，不能探查或交互。':'该方向没有可接触的完整位置，不能隔角或跨层伸手。',true);return
+    }
+    if(use){announce('无可用动作','当前能接触的位置没有开关。');return}
+    const target=reach.find(isPost)||reach.find(other)||reach[0];
+    announce('探查',code(target)+(isPost(target)?'是实心柱。':other(target)?'有人挡在这里。':'是完整的铺装地面。')+(failed.some(q=>cell(q)===-1)?'残格已排除。':''))
+  }
+
+  function paint(){
+    const out=['<defs><pattern id="cut05" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#eeded0"/><line y2="8" stroke="#bb755c" stroke-width="3"/></pattern></defs>'];
+    const rect=(x,y,sz,c,b='none',t=1)=>out.push('<rect x="'+x+'" y="'+y+'" width="'+sz+'" height="'+sz+'" fill="'+c+'" stroke="'+b+'" stroke-width="'+t+'"/>');
+    const label=(x,y,t,c,z)=>out.push('<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" fill="'+c+'" font-size="'+z+'">'+t+'</text>');
+    const line=(x,y,u,v,stroke,k=1,f='')=>out.push('<path d="M '+x+' '+y+' L '+u+' '+v+'" stroke="'+stroke+'" stroke-width="'+k+'" '+f+'/>');
+    const circle=(x,y,r,c,fill='none')=>out.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="1.7" fill="'+fill+'"/>');
+    for(let i=0;i<N;i++){
+      label((i+.5)*U,-14,i,'#655d53',16);label(-15,(i+.5)*U,i,'#655d53',16);
+      for(let j=0;j<N;j++){
+        const h=cell([i,j]);
+        if(h===-2)continue;
+        rect(i*U,j*U,U,h<0?'url(#cut05)':h===0?'#fcf9ed':h===1?'#cfb687':'#cfddcc','#b9b2a2',.9);
+        if(h===1){
+          const vertical=Math.abs(j-8)===5;
+          for(const f of [.26,.5,.74]){
+            if(vertical)line(i*U,(j+f)*U,(i+1)*U,(j+f)*U,'#80623c',1.4);
+            else line((i+f)*U,j*U,(i+f)*U,(j+1)*U,'#80623c',1.4)
+          }
+        }
+      }
+    }
+    if(land==='ring'){
+      const mid=8.5*U;
+      circle(mid,mid,8.4*U,'#875d46');
+      circle(mid,mid,2.1*U,'#875d46');
+      for(let a=0;a<4;a++){
+        const r=5.2*U,t=Math.asin(1.5/5.2),lo=a*Math.PI/2+t,hi=(a+1)*Math.PI/2-t;
+        out.push('<path fill="none" stroke="#875d46" stroke-width="2" d="M'+(mid+r*Math.cos(lo))+' '+(mid+r*Math.sin(lo))+' A '+r+' '+r+' 0 0 1 '+(mid+r*Math.cos(hi))+' '+(mid+r*Math.sin(hi))+'"/>');
+      }
+      label(mid,mid,'中庭','#6b6256',21)
+    }else if(land==='plaza'){
+      const sx=11.5*U,sy=8.5*U;
+      circle(sx,sy,2.1*U,'#99715b','#a8c3bd');circle(sx,sy,1.83*U,'#567874');
+      circle(sx,sy,U,'#7a9b94');label(sx,sy,'喷泉','#144941',19);
+      const cut=3*U;
+      for(const x of [0,N*U])for(const y of [0,N*U])line(x,y+(y?-cut:cut),x+(x?-cut:cut),y,'#875d46',1.7);
+      rect(7*U+3,7*U+3,U-6,change?'#ecc142':'#be8746','#684929',2);
+      circle(7.5*U,7.5*U,7,'#684929',change?'#fffbe2':'#534433');
+      if(pillar){
+        rect(7*U+1,6*U+1,U-2,'#46443d');
+        rect(7*U+6,6*U+6,U-12,'none','#faf6e2',1.4)
+      }
+    }else{
+      const m=U*(thinRoad?2:3);
+      line(0,m,U*N-m,U*N,'#875d46',1.7);line(m,0,U*N,U*N-m,'#875d46',1.7);
+      line(0,0,U*N,U*N,'#aa8959',2,'stroke-dasharray="9 8"')
+    }
+    if(tailBlock){
+      const [x,y]=tailBlock;rect(x*U+2,y*U+2,U-4,red);label((x+.5)*U,(y+.5)*U,'×','#fff',25)
+    }
+    for(let i=crowd.length-1;i>=0;i--){
+      const [x,y]=crowd[i],c=i?'#c3dace':teal,sz=i?1:w;
+      rect(x*U+1.5,y*U+1.5,U*sz-3,c,teal,1.8);
+      if(i)label((x+.5)*U,(y+.5)*U,['','甲','乙','丙'][i],teal,20);
+      else{
+        const a=Math.atan2(face[1],face[0])*180/Math.PI;
+        out.push('<path d="M 11 0 L -9 -9 L -5 0 L -9 9 Z" transform="translate('+((x+sz/2)*U)+' '+((y+sz/2)*U)+') rotate('+a+') scale('+(sz===2?1.6:1)+')" fill="#fffbed"/>');
+      }
+    }
+    $('board').innerHTML=out.join('');
+    const p=crowd[0],text=code([...p,cell(p)])+'　朝'+orient[face];
+    put('position',text);
+    $('board').setAttribute('aria-label',$('labTitle').textContent+'。玩家定位格'+text+(squad?'。队尾'+code(crowd[3]):''));
+    put('modeName',squad?'四人队 · 1×1':w+'×'+w+' 单位');
+    put('mapkey',land==='ring'?'外圈 0 · 梯段 1 · 内圈 2':land==='plaza'?'金色开关 · '+(change?'已接通':'已断开'):(thinRoad?'窄路 · 行列差 ≤ 1':'宽路 · 行列差 ≤ 2'));
+    put('distance',ticks+' 步　'+miles.toFixed(2)+' 米　'+(miles/1.5).toFixed(2)+' 秒');
+    for(const k of ['ring','lane','plaza'])mark(k,k===land);
+    mark('one',w===1&&!squad);mark('two',w===2);mark('team',squad);mark('turnOnly',turn);
+    $('team').hidden=land!=='plaza';
+    $('column').hidden=land!=='plaza';$('widthToggle').hidden=land!=='lane';$('tailStop').hidden=!squad;
+    $('column').disabled=!pillar&&crowd.some(c=>same(cells(c),post));
+    if(squad){const behind=followBack();$('tailStop').disabled=!tailBlock&&(same(crowd,behind)||block(behind))}
+    put('column',pillar?'移除侧柱':'加侧柱');mark('column',pillar);
+    put('widthToggle',thinRoad?'加宽斜路':'收窄斜路');mark('widthToggle',thinRoad);
+    put('tailStop',tailBlock?'移走障碍':'挡住队尾');mark('tailStop',!!tailBlock);
+    put('labTip',land==='ring'?'箭头朝南。按 ↓ 三次登上内圈，再倒退三步。沿同一高度绕行时，留意内弧对 2×2 的限制。':land==='plaza'?'初始朝东南。先探查，再操作开关。加侧柱后重试。移开柱子，按 ↘ 再倒退，观察队尾能否回到原位。':'沿虚线按 ↘ 前进。试试 2×2 在窄路上的第一步。2×2 的斜步要检查整块 3×3 范围。');
+  }
+  function setup(){
+    turn=pillar=thinRoad=change=false;tailBlock=null;ticks=miles=0;past=[];
+    face=land==='ring'?[0,1]:[1,1];
+    crowd=land==='ring'?[[7,1]]:land==='lane'?[[3,3]]:squad?[[6,6],[5,5],[4,4],[3,3]]:w===2?[[5,5]]:[[6,6]];
+    put('labTitle',land==='ring'?'环阶与中庭':land==='plaza'?'广场上的开关':'斜路的净宽');
+    announce('起点',land==='ring'?'沿 ↓ 走三步，观察脚下高度，再倒退回来。':land==='plaza'?'正对东南角的地砖开关。先按「探查」，再按「交互」。':'沿 ↘ 斜走，再切换路宽，比较两种体型。')
+  }
+  for(const k of ['ring','lane','plaza'])$(k).onclick=()=>{
+    if(land===k)return;
+    land=k;squad=k==='plaza'&&w===1;setup()
+  };
+  for(const k of ['one','two','team'])$(k).onclick=()=>{
+    if((k==='two'&&w===2)||(k==='team'&&squad)||(k==='one'&&w===1&&!squad))return;
+    const thin=thinRoad;
+    w=k==='two'?2:1;squad=k==='team';setup();
+    if(thin){thinRoad=true;announce('窄路','已切换体型。沿 ↘ 尝试前进。')}
+  };
+  $('column').onclick=()=>{pillar=!pillar;announce(pillar?'已加柱':'已移除',pillar?'（7，6）现在有柱子。请再次探查或交互。':'可以重新检查东南方向。')};
+  $('tailStop').onclick=()=>{tailBlock=tailBlock?null:followBack();announce(tailBlock?'退路受阻':'移开障碍',tailBlock?'在'+code(tailBlock)+'放置障碍。试着倒退。':'原来的位置已经腾空。')};
+  $('widthToggle').onclick=()=>{
+    thinRoad=!thinRoad;
+    if(!positionOK(crowd[0])){
+      const keep=thinRoad;setup();thinRoad=keep;announce('回到中线','旧位置超出新路面。已回到起点，重新计时。');return
+    }
+    announce(thinRoad?'窄路':'宽路',thinRoad?'完整地面保留到行列差 1 格。试试沿 ↘ 前进。':'完整地面保留到行列差 2 格。')
+  };
+  $('turnOnly').onclick=()=>{turn=!turn;announce(turn?'原地转身':'恢复行走',turn?'方向键只改变朝向，倒退、探查和交互仍可使用。':'方向键一次移动一步。')};
+  $('labReset').onclick=setup;
+  $('retreat').onclick=()=>act([-face[0],-face[1]],true);
+  $('look').onclick=()=>touch(false);$('use').onclick=()=>touch(true);
+  for(const button of $('pad').querySelectorAll('[data-d]')){
+    button.onclick=()=>act(button.dataset.d.split(',').map(Number))
+  }
+  $('terrainTab').onclick=()=>{
+    pause();$('routes').hidden=true;$('march').hidden=true;$('terrain').hidden=false;
+    mark('terrainTab',true);mark('routesTab',false);mark('marchTab',false);paint()
+  };
+  setup()
+}
+
+</script>
+</body>
+</html>

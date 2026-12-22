@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>候场 ｜ 规范 10 · 战斗结算试验</title>
+<style>
+:root{--night:#0a1214;--surface:#101c1e;--edge:#304244;--fine:#233638;--pale:#f0eadc;--muted:#a2b6b3;--blue:#8bc7bf;--gold:#e0bd83;--red:#f0977e;--book:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;--mon:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 8%,#132222,transparent 48%),var(--night);color:var(--pale);min-height:100vh;font:15px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(120deg,#ffffff02 0 1px,transparent 1px 4px);pointer-events:none}
+main{width:min(1100px,93%);margin:auto;padding:26px 0 16px}header,footer,.heading,.brand,.pair,.resultHead{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:17px;border-bottom:1px solid var(--edge);color:var(--gold)}.brand{font:700 22px/1 var(--book);letter-spacing:.19em}.brand svg{width:36px;height:36px}.brand span{font:13px/1.4 system-ui;letter-spacing:.17em;color:var(--muted);border-left:1px solid #5f6b65;padding-left:16px}.mono,i,.num,.value,output,.big{font-family:var(--mon);font-variant-numeric:tabular-nums;font-style:normal}header .mono{letter-spacing:1.5px;font-size:13px}.heading{margin:23px 0 20px}h1,h2,h3,p{margin:0}h1{font:600 clamp(23px,3vw,34px)/1.4 var(--book);letter-spacing:.07em}h2{font:600 23px/1.45 var(--book);letter-spacing:.04em}h3{font-weight:500;font-size:15px}button{font:inherit;background:#ffffff02;color:var(--pale);cursor:pointer;border:1px solid #405657;padding:9px 13px;line-height:1.4;border-radius:3px;touch-action:manipulation}button:hover:enabled{border-color:var(--gold);color:var(--gold)}button:focus-visible,input:focus-visible{outline:2px solid #ffda8e;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.reset{padding:7px 0 6px 12px;font-size:14px;white-space:nowrap;border:0;background:none;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:18px;border-top:1px solid var(--edge);border-bottom:1px solid var(--edge)}nav button{background:none;border:0;border-radius:0;position:relative;color:var(--muted);padding:14px 2px;font-weight:550;letter-spacing:.16em;font-size:16px}nav i{font-size:13px;letter-spacing:.1em;margin-right:12px;opacity:.8}nav button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold);background:linear-gradient(0deg,#b892591c,transparent)}
+article{position:relative;background:linear-gradient(115deg,#102022,#101a1c 60%);border:1px solid var(--edge);min-height:410px}article:before,article:after{content:"";position:absolute;pointer-events:none;width:12px;height:12px;z-index:1}article:before{top:-1px;left:-1px;border-left:2px solid var(--gold);border-top:2px solid var(--gold)}article:after{bottom:-1px;right:-1px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold)}
+.panel{display:grid;grid-template-columns:36% 64%}.tools,.screen{min-width:0;padding:28px clamp(20px,3vw,34px)}.tools{border-right:1px solid var(--edge);background:#0001}.screen{background:linear-gradient(to bottom,#4368660b,transparent)}.eyebrow,.sectionlabel{font-size:12px;letter-spacing:.16em;color:var(--gold);display:block;margin-bottom:8px;font-weight:500}.sub,.hint,small{color:var(--muted);font-size:14px;line-height:1.7}.sub{margin:9px 0 17px}.hint{font-size:13px}.num,.cool{color:var(--blue)}.warm{color:var(--gold)}.hot{color:var(--red)}.fields{display:grid;gap:12px;margin:14px 0}.field label{display:flex;align-items:center;justify-content:space-between;color:#e2e2d9;font-size:14px}.field output,.value{color:var(--gold);font-size:18px}input[type=range]{margin:0;width:100%;accent-color:var(--gold);height:24px;display:block;cursor:pointer}input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--gold)}.options{display:flex;gap:7px;flex-wrap:wrap}.options button{flex:1;padding:9px 6px;font-size:14px;white-space:nowrap}.options button[aria-pressed=true]{border-color:#c3a574;background:#c3a5741c;color:#ffdda3}.checks{display:flex;gap:10px 18px;flex-wrap:wrap;margin:13px 0 10px}.checks label{align-items:center;display:flex;gap:8px;font-size:14px;cursor:pointer}.fieldGroup{margin:15px 0}.fieldGroup>.hint{margin-bottom:6px}.compact{margin:8px 0}.rule{height:1px;background:var(--edge);margin:20px 0}.quick{margin-top:12px}.quick button{font-size:13px;color:var(--muted);padding:8px}.resultHead{padding-bottom:14px;border-bottom:1px solid var(--edge);align-items:baseline}.resultHead .hint{white-space:nowrap}.big{font-size:clamp(34px,4vw,46px);line-height:1;color:var(--blue);font-weight:500;letter-spacing:-.06em}.big small{font-size:16px;letter-spacing:0;font-weight:400}.summary{padding:15px 17px;color:#e6decc;border-left:2px solid var(--gold);background:#ddc18a0b;font-size:15px;line-height:1.85;margin-top:18px}.summary b{color:var(--gold)}.summary.red{border-color:var(--red);background:#bd634e10}.summary.red b{color:var(--red)}
+.legend{display:flex;gap:16px;margin:15px 0 6px;flex-wrap:wrap}.legend span{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}.legend span:before{content:"";width:10px;height:10px;background:var(--color)}.chart{padding:16px 0 18px}.chart+.chart{border-top:1px dashed #415254}.chart h3{font-weight:600;font-size:17px}.chart h3 small{display:block;font:14px/1.6 var(--mon);color:var(--muted)}.bar{height:17px;display:flex;margin:12px 0;position:relative;background:#28383b;overflow:hidden}.bar:after{content:"";background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#10202266 calc(12.5% - 1px) 12.5%);position:absolute;inset:0}.bar span{background:var(--color)}.tiny{height:7px;margin:7px 0}.tiny:after{display:none}.stat{display:flex;justify-content:space-between;gap:5px;font-size:14px;margin-top:9px}.math{font:13px/1.7 var(--mon);color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.primary{background:#e5c692;color:#192223;border-color:#e5c692;font-weight:600}.primary:enabled:hover{background:#f1d7a8;color:#071314}.lineBtns{display:flex;gap:8px;flex-wrap:wrap}.lineBtns button{flex-grow:1;font-size:14px}.tokens{display:flex;gap:10px;flex-wrap:wrap}.tokens span{border-bottom:2px solid #66918a;padding:4px 1px;color:var(--blue);font-size:14px}.tokens .lost{color:#a28276;border-color:transparent;text-decoration:line-through}.log{display:grid;gap:0;margin-top:10px}.log p{border-bottom:1px solid var(--fine);padding:8px 0;display:flex;align-items:baseline;line-height:1.6;gap:12px;font-size:14px}.log i{color:var(--gold);font-size:12px;min-width:16px}.log p:last-child{border-bottom:0}.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 20px;margin:17px 0}.pts .pair{font-size:14px}.pts .mono{font-size:14px}.diagram{display:block;margin:2px auto;max-width:100%;width:100%;height:auto;max-height:226px}.plate{background:linear-gradient(90deg,#21414226 1px,transparent 1px),linear-gradient(#21414226 1px,transparent 1px),radial-gradient(ellipse,#273a3a5e,transparent 70%);background-size:24px 24px,24px 24px,auto;border-bottom:1px solid var(--edge)}.mark{color:var(--gold)}.key{color:var(--blue)}.arm{display:grid;grid-template-columns:48% 52%;align-items:center}.arm .diagram{max-height:275px}.arm .explain{padding:10px 5px 10px 16px}.arm .big{margin-bottom:10px}.arm h3{font-family:var(--book);font-size:21px;margin:10px 0 6px;font-weight:600}.arm .hint{margin-top:6px}.big.hot{color:var(--red)}.compactRow{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--edge);gap:8px;padding:19px 0}.compactRow small{display:block;margin-bottom:8px}.compactRow .big{font-size:30px}.turnTable{width:100%;border-collapse:collapse;text-align:right;color:var(--pale);font-size:14px;margin-top:17px}.turnTable td,.turnTable th{padding:9px 2px;border-bottom:1px solid var(--edge);font-weight:400}.turnTable th{font-size:13px;color:var(--muted)}.turnTable th:first-child,.turnTable td:first-child{text-align:left}.turnTable td:first-child{color:var(--gold)}.end{margin-top:15px}.full{width:100%}.readout{font-size:16px;font-weight:550}footer{font-size:12px;color:#91a5a0;margin:15px 0 4px;letter-spacing:.04em}
+@media(max-width:870px){.panel{grid-template-columns:40% 60%}.tools,.screen{padding:22px 20px}.options button{font-size:13px}main{width:95%}.stat{font-size:13px}.arm .explain{padding-left:8px}.resultHead h2{font-size:20px}}
+@media(max-width:680px){main{padding:15px 0 10px;width:94%}.brand{font-size:19px;gap:8px}.brand span{font-size:12px;letter-spacing:.07em;padding-left:10px}.brand svg{width:29px;height:29px}header{padding-bottom:10px}header .mono{font-size:11px;letter-spacing:.4px}.heading{margin:14px 0 12px;gap:6px}h1{font-size:clamp(19px,5.35vw,24px);letter-spacing:0}.reset{font-size:12px;padding:8px 0}nav{margin-bottom:12px}nav i{font-size:11px;margin-right:5px;letter-spacing:0}nav button{letter-spacing:.04em;padding:12px 0;font-size:15px}.panel{display:block}.tools,.screen{padding:17px 16px}.tools{border-right:none;border-bottom:1px solid var(--edge)}.fields{grid-template-columns:1fr 1fr;gap:10px 18px;margin:10px 0}.sub{font-size:13px;margin:6px 0 10px}.eyebrow{display:none}h2,.resultHead h2{font-size:19px}.field label{font-size:13px}.field output{font-size:16px}.quick{margin-top:9px}.hint,.resultHead .hint{font-size:12px}.legend{margin:10px 0 0;gap:12px}.legend span{font-size:12px}.summary{font-size:14px;padding:12px 13px;margin-top:12px}.fieldGroup{margin:10px 0}.rule{margin:12px 0}.bar{margin:9px 0}.pts{gap:6px 17px}.checks{margin:10px 0}.compactRow .big{font-size:26px}.chart{padding:14px 0}.resultHead{padding-bottom:8px}.arm h3{font-size:19px}.log p{gap:6px;font-size:13px}.arm .diagram{max-height:235px}footer{display:block;font-size:11px;text-align:center}footer span{display:block}.turnTable td,.turnTable th{font-size:12px;padding:8px 0}.stat{font-size:12px}.math{font-size:12px}.tiny{margin:5px 0}.tokens{gap:8px}.tokens span{font-size:13px}.panel.wo .fields{display:block}.chart h3{font-size:16px}.fieldGroup+.fieldGroup{margin-top:11px}}
+@media(max-width:360px){.screen,.tools{padding:14px 11px}.stat{flex-wrap:wrap}.panel .resultHead{gap:4px}.resultHead h2{font-size:17px}.big{font-size:30px}.compactRow .big{font-size:22px}.lineBtns button{padding:10px 6px}.arm h3{font-size:17px}.checks label{font-size:13px}.options{gap:5px}nav i{margin-right:3px}.brand span{font-size:11px}}
+
+.live{display:none}
+@media(max-width:680px){.live{display:flex;position:sticky;top:0;z-index:4;min-height:39px;align-items:center;justify-content:space-between;gap:5px;background:#1b3031;color:#dceae1;border-bottom:1px solid #4b6661;font-size:13px;padding:7px 14px;box-shadow:0 4px 14px #080e1033}.live b{font-weight:600;color:var(--gold)}.live span{font-variant-numeric:tabular-nums}.live:after{display:none}input,button{scroll-margin-top:46px}}
+@media(max-width:375px){.live{font-size:12px;padding-inline:10px}}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scene{position:relative;isolation:isolate}
+.hittext,.fly{font-family:var(--mon);color:#ff5449;font-weight:800}
+.fly{position:absolute;opacity:0;letter-spacing:-1px;font-size:clamp(32px,3.8vw,43px);line-height:1;z-index:2;pointer-events:none;color:#ff493e;-webkit-text-stroke:.8px #570700;paint-order:stroke fill;text-shadow:0 2px 2px #2c0703,0 0 10px #7e180f;animation:popup 1.45s ease-out both}
+@keyframes popup{0%{transform:translate(-50%,0) scale(.65);opacity:0}9%{transform:translate(-50%,-44%) scale(1.23);opacity:1}22%{transform:translate(-50%,-75%) scale(1);opacity:1}72%{transform:translate(-50%,-110%) scale(1);opacity:1}100%{transform:translate(-50%,-165%) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fly{animation-name:fadehit}@keyframes fadehit{0%,78%{opacity:1;transform:translate(-50%,-60%)}100%{opacity:0;transform:translate(-50%,-60%)}}}
+.reveal{margin:14px 0 18px;border-block:1px solid var(--edge);padding:13px 0;gap:3px 12px}.reveal .hint{font-size:12px;color:var(--gold)}.setline{margin:12px 0;gap:8px 15px;align-items:center}.setline small{font-size:13px}.setline+.setline{margin:0 0 7px}.scene .diagram{max-height:264px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px}
+.slot{display:grid;place-items:center;text-align:center;padding:9px 8px 14px;border:1px solid var(--edge);background:#0c1719;color:var(--muted);font-size:13px}.slot i{justify-self:start;font-size:12px}.slot b{font:600 34px/1.7 var(--book)}.done{background:#1a302f;color:var(--blue)}.gone{border-style:dashed;color:var(--red)}.gone b{text-decoration:line-through;text-decoration-thickness:2px}.todo b{color:var(--gold)}.unitFoot{margin-top:18px;border-top:1px solid var(--edge);padding-top:12px;font-size:14px}.slots + .compactRow{padding-top:14px}.scene .diagram{user-select:none}
+@media(max-width:790px){.options,.lineBtns{gap:6px}.quick button{font-size:12px}.options button{white-space:normal}.slots{gap:7px}.setline{gap:8px}.tokens span{font-size:13px}}
+@media(max-width:680px){
+nav button{font-size:14px}nav i{margin-right:4px;font-size:10px}.wo{display:flex;flex-direction:column}.wo .tools,.wo #out{display:contents}.wo>*:not(.tools):not(.screen),.wo .tools>*,.wo #out>*{margin-inline:15px}
+.wo .tools h2{margin-top:14px}.wo .tools .sub{margin-bottom:2px}.wo .tools .fieldGroup{margin-top:6px;margin-bottom:2px}.wo .tools .fieldGroup>.hint{display:none}
+.wo .reveal{margin-top:10px;margin-bottom:10px;padding:9px 0;justify-content:space-between}
+.wo .tools h3,.wo .tools .lineBtns{order:3}.wo .tools .lineBtns{margin-top:6px}.wo .tools .rule,.wo .tools .rule~*{order:6}.wo .tools p.end{margin-bottom:14px}
+.wo #out .resultHead{order:1;border-bottom:0;padding-bottom:0}.wo #out .resultHead h2{font-size:16px;margin:0}.wo #out .plate{order:2;margin-bottom:10px}
+.wo #out .pts,.wo #out .setline,.wo #out .log,.wo #out .summary{order:4}.wo #out .log{margin-top:3px}.wo #out .pts{margin:9px 15px 1px}.wo #out .summary{margin-top:6px}.wo #out .setline{margin-block:9px 1px}
+.wo .diagram{max-height:195px}.wo .tokens{gap:5px 10px}.slot b{font-size:27px}.slots{margin-top:12px}.reveal .hint{font-size:11px}.wo .tools .rule~.sub{margin-bottom:8px}
+}
+@media(max-width:370px){nav i{display:none}.wo .tools >*,.wo #out>*{margin-inline:10px}.setline small,.setline span{font-size:12px}.options button{font-size:12px}.wo .tokens{gap:6px}.slot{padding:8px 5px}.scene .diagram{max-height:190px}}
+nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+.traceTitle{margin:17px 0 9px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+#playing{color:var(--gold)}
+.trace{display:flex;gap:7px}.trace div{flex:1;text-align:center;background:#0914168a;border:1px solid var(--edge);padding:6px 0 9px}.trace b{display:block;color:#c2cdca;font:600 25px/1.15 var(--mon)}.trace small{font-size:12px}.trace .shown{border-color:#89564b;background:#84362012}.trace .shown b{color:#ff6555}.floatPage .fields{margin-block:23px;gap:17px}.floatPage .end{margin-top:9px}
+@media(max-width:680px){nav i{display:none}.floatPage .fields{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 12px}.floatPage .field{flex:1 1 40%}.floatPage .field:last-child{flex-basis:100%}.floatPage .tools,.floatPage .screen{padding-block:12px}.floatPage .summary{margin-top:12px}.traceTitle{margin:8px 0}.trace{gap:4px}.trace small{font-size:11px}.trace b{font-size:21px}.floatPage .diagram{max-height:198px}.floatPage .sub{margin-bottom:5px}}
+@media(max-width:370px){.trace small{font-size:10px}.trace{gap:3px}.trace b{font-size:19px}}
+
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 48 48"><g stroke="currentColor" fill="none"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="17" stroke-dasharray=".8 3"/><path d="M24 0v11m0 26v11M0 24h8m32 0h8M8 24Q24 7 40 24Q24 41 8 24Z"/><path d="M24 14Q15 24 24 34Q33 24 24 14Z" fill="currentColor"/></g></svg>候场<span>战斗规则试验</span></div><span class="mono">10　/　V0.4</span></header>
+<div class="heading"><h1>伤害、部位与异常结算</h1><button type="button" class="reset" id="reset">↺　重置本页</button></div>
+<nav aria-label="试验切换"><button data-page="0" aria-pressed="false"><i>01</i>伤害</button><button data-page="1" aria-pressed="false"><i>02</i>部位</button><button data-page="2" aria-pressed="false"><i>03</i>断肢</button><button data-page="3" aria-pressed="false"><i>04</i>轮末</button><button data-page="4" aria-pressed="false"><i>05</i>动数</button><button data-page="5" aria-pressed="true"><i>06</i>跳字</button></nav>
+<article id="page"></article>
+<footer><span>《候场》 · 规范 10 十四项已确认</span><span>数值与结果仅供验算　/　离线运行，不写存档</span></footer>
+<noscript>请用支持 JavaScript 的浏览器打开此文件以运行试验。</noscript>
+</main>
+<script>
+
+'use strict';
+const defaults=()=>[
+ {def:10,ward:5,magic:3,rate:50,first:false,follow:'普通',miss:false},
+ {who:'A',wolves:{A:wolf(),B:wolf()},reveal:false},
+ {cond:'命中后',hit:'命中',protect:'无',face:'未通过',hp:80,dmg:18,ward:0},
+ {hp:30,time:6,action:'四动',fresh:false,fire:true,turns:1},
+ {who:'A',units:{A:unit(),B:unit()}},
+ {points:17,times:3,field:43,blockSecond:false,mode:'sequence'}
+];
+function wolf(){return {body:700,left:120,right:120,paw:15,logs:[],i:0,total:0}}
+let states=defaults(),page=5;
+const $=s=>document.querySelector(s), bar=(d,w=80,small=false)=>`<div class="bar ${small?'tiny':''}">${d.map(([n,c])=>`<span style="--color:var(--${c});width:${100*n/w}%"></span>`).join('')}</div>`,
+ note=(s,alert=false)=>`<div class="summary ${alert?'red':''}">${s}</div>`,
+ log=lines=>`<div class="log">${lines.map((a,i)=>`<p><i>${('0'+(i+1)).slice(-2)}</i><span>${a}</span></p>`).join('')}</div>`,
+ topLine=(n,s)=>`<div class="resultHead"><h2>${n}</h2><span class="hint">${s}</span></div>`,
+ title=(n,h,p)=>`<span class="eyebrow">${n}</span><h2>${h}</h2><p class="sub">${p}</p>`,
+ select=(key,label,opts,value=states[page][key])=>`<div class="fieldGroup"><div class="hint">${label}</div><div class="options" role="group" aria-label="${label}">${opts.map(o=>{let [k,v]=Array.isArray(o)?o:[o,o];return `<button data-set="${key}" data-val="${k}" aria-pressed="${value===k}">${v}</button>`}).join('')}</div></div>`,
+ box=(k,n)=>`<label><input type="checkbox" data-flag="${k}" ${states[page][k]?'checked':''}>${n}</label>`,
+ range=(k,n,a,b,unit='',step=1)=>`<div class="field"><label for="${k}">${n}<output id="read-${k}" for="${k}">${states[page][k]}${unit}</output></label><input type="range" id="${k}" data-field="${k}" data-unit="${unit}" min="${a}" max="${b}" step="${step}" value="${states[page][k]}"></div>`,
+ button=(label,action,cl='',disabled=false)=>`<button data-op="${action}" class="${cl}" ${disabled?'disabled':''}>${label}</button>`,
+ board=(l,r,cl='')=>`<div class="panel ${cl}"><section class="tools">${l}</section><section id="out" class="screen" aria-live="polite">${r}</section></div>`;
+function damage(s,n){
+ let hp=80,shield=s.ward,records=[],base=51/n;
+ for(let i=0;i<n&&hp>0;i++){
+  const landed=!(i===0&&s.miss),crit=i===0&&s.first,post=landed?Math.max(0,base*(crit?2:1)-s.def):0;
+  const use=Math.min(shield,post),actual=Math.min(hp,post-use);
+  records.push({hit:landed,crit,post,use,actual});hp-=actual;shield-=use
+ }
+ const D=80-hp,eligible=D>0&&hp>0&&s.rate>0,crit=s.follow==='暴击';
+ const P=eligible&&s.follow!=='落空'?Math.min(hp,Math.max(0,Math.floor((D*s.rate*(crit?2:1)-s.magic*100)/100))):0;
+ return {D,P,hp:hp-P,used:s.ward-shield,shield,records,eligible,crit}
+}
+function dmgOut(s){
+ const a=damage(s,3),b=damage(s,1);
+ function chart(q,n){
+  let f=q.D===0?'未实扣生命，无追击':q.D>=80?'主伤已致死，停止追击':!s.rate?'试验关闭了追击':s.follow==='落空'?'追击独立落空':`追击　${q.D} × ${s.rate}%${q.crit?' × 2':''} − ${s.magic} → ${q.P}`;
+  return `<div class="chart scene" id="dmg${n}"><div class="pair"><h3>${n===3?'三段连击':'单段重击'}<small>${51/n} × ${n}</small></h3><div class="big">${q.hp}<small> / 80</small></div></div>
+  ${bar([[q.hp,'blue'],[q.P,'gold'],[q.D,'red']])}
+  <div class="stat"><span>盾吸收　<b>${q.used}</b></span><span>主伤　<b class="hot">${q.D}</b></span><span>追击　<b class="warm">${q.P}</b></span></div>
+  <div class="math">分段实扣　${q.records.map(p=>p.hit?p.actual:'落空').join(' + ')}${n>q.records.length?'　已终止':''}　／　${f}</div></div>`
+ }
+ const delta=a.hp-b.hp;
+ return topLine('我方受击后剩余生命','初始生命 80')+`<div class="legend">${[['blue','余血'],['gold','追击实扣'],['red','主伤实扣']].map(([c,l])=>`<span style="--color:var(--${c})">${l}</span>`).join('')}</div>`+
+ chart(a,3)+chart(b,1)+note(delta?`<b>${delta>0?'单段':'三段'}多打掉 ${Math.abs(delta)} 点生命。</b> `+(s.miss?'单段落空就失去整次主伤。三段的后两击仍有机会。':s.first?'首段先翻倍，再逐段扣防。三段中的后两击仍用普通倍率。':'每段单独扣一次物防，盾只用剩余额度。追击以主伤实际扣掉的生命为基数。'):'<b>两种出手扣掉的生命相同。</b> 查看盾吸收和分段实扣，分辨全挡、相同伤害与生命归零。')+
+ `<p class="hint end">演算顺序　先判落空与暴击，再减防、扣盾和生命。追击单独减魔防，结果向下取整，最低为 0，上限为剩余生命。</p>`
+}
+function dmgPage(s){
+ return board(title('10.2　／　逐段减防','同样的 51 点攻击量','以我方人物为受击者，比较三次 17 与一次 51。两组从相同的生命和护盾开始。')+
+ `<div class="fields">${range('def','固定物防',0,55)}${range('magic','固定魔防',0,30)}${range('ward','初始护盾',0,55)}${range('rate','追击比例',0,100,'%',5)}</div>
+ <div class="checks">${box('first','首段暴击')}${box('miss','首段落空')}</div>`+select('follow','指定追击结果',['普通','暴击','落空'])+
+ `<div class="options quick">${button('试用 21 点盾','shield21')}${button('撤掉护盾','shield0')}${button('播放红字','play')}</div><p class="hint end">首段落空时跳过该段暴击。其余主段按普通命中。所有输入仅供演算。</p>`,dmgOut(s))
+}
+const names={paw:'右前爪',left:'左首',right:'右首',body:'本体'};
+function ended(w){return w.body===0||(!w.left&&!w.right)}
+
+function wolfStep(w,t,n,at=''){
+ if(ended(w))return;
+ if(!w[t]){w.logs.push({at,loss:null,t,reason:names[t]+'已破坏，本段跳过。'});return}
+ const part=Math.min(n,w[t]),loss=Math.min(n,w.body);
+ if(t!=='body')w[t]-=part;
+ w.body-=loss;w.total+=loss;
+ let reason=ended(w)?(w.body===0?'本体归零，个体死亡。':'双首均已破坏，个体死亡。'):!w[t]?(t==='paw'?'断爪，两次扑抓取消。':names[t]+'撕咬取消。'):names[t]+'受击。';
+ w.logs.push({at,t,loss,reason})
+}
+function wolfAct(s,op){
+ let w=s.wolves[s.who],start=w.logs.length;
+ if(ended(w))return [];
+ if(op==='step'||op==='triple'){
+  const end=op==='step'?Math.min(3,w.i+1):3;
+  while(w.i<end&&!ended(w)){w.i++;wolfStep(w,'paw',10,'第'+w.i+'段')}
+ }else if(['left','right','body'].includes(op)&&w[op]&&(!w.i||w.i===3)){
+  wolfStep(w,op,w[op],names[op])
+ }
+ return w.logs.slice(start).filter(e=>e.loss!==null)
+}
+
+function wolfArt(w){
+const head=(loc,transform)=>`<g transform="${transform}" opacity="${!w[loc]||ended(w) ? .26 : 1}">
+<path d="M-6 100 Q-10 72 -21 53 L-15 61 L-33 35 L-29 45 L-51 24 L-50 38 L-77 58 L-92 76 L-103 83 L-126 91 L-120 103 L-108 107 L-93 105 L-68 101 L-85 111 L-106 116 L-98 122 L-72 122 L-54 113 L-58 130 L-35 112 L-36 124 L-19 112 L-23 130 L-10 122" stroke="#b4c6bc" stroke-width="1.4" fill="url(#coat)"/>
+<path fill="#102021" d="M-50 34L-35 50L-39 64L-43 55L-53 64Z M-64 69L-93 76L-77 77L-83 83L-66 77L-55 83Z M-126 91L-106 88L-112 95L-119 100Z M-54 113L-42 92L-51 97L-40 77L-72 94L-59 92L-78 109Z"/>
+<path d="M-20 112L-26 76L-35 66L-25 85L-32 93L-29 87L-40 107L-36 106L-46 115M-8 107L-18 70L-28 59M-80 64L-67 60L-52 48M-107 100L-89 91L-74 93L-57 86M-105 95L-87 84M-75 116L-60 106L-62 113M-119 103L-99 99L-86 96" stroke="#172526" stroke-width="1.1" fill="none"/>
+<path fill="#e4d5b2" d="M-111 105l5 8 3-9M-99 104l5 4 2-5M-84 110l-2-5 -4 7M-76 77l8-4 -4 5z"/><circle cx="-74" cy="77" r="2" fill="#ffcd79"/>
+<path d="M-95 76L-83 65L-71 62M-56 46L-60 57L-74 64M-78 88L-68 86L-55 79M-78 111L-63 102M-48 70L-42 62L-36 65M-30 57L-27 43L-17 61M-19 82L-15 105M-111 93L-93 84" stroke="#dfdfcd" stroke-width=".95" fill="none"/>
+</g>`;
+const tag=(x,y,tx,ty,k,side)=>`<g fill="${w[k]&&!ended(w)?'#e2c18c':'#e38b79'}"><path d="M${x} ${y}L${tx+(side?12:-12)} ${ty+8}H${tx+(side?-20:20)}" stroke="currentColor" opacity=".6" fill="none" stroke-width="1"/><circle cx="${x}" cy="${y}" r="3" fill="currentColor"/><text text-anchor="middle" x="${tx}" y="${ty}" font-size="15">${names[k]}</text></g>`;
+return `<svg class="diagram" viewBox="0 0 460 205" role="img" aria-label="双首白狼部位示意，灰暗部位已失能"><defs><linearGradient id="coat" x1=".1" y1=".3" x2=".9" y2=".8"><stop stop-color="#d8d9c6"/><stop offset=".55" stop-color="#7b9089"/><stop offset="1" stop-color="#253539"/></linearGradient></defs>
+<g fill="none" stroke="#86979055"><circle cx="230" cy="101" r="95" stroke-dasharray="1 5"/><circle cx="230" cy="101" r="82"/><path d="M228 5v17m-7-9h18M91 101H73m294 0h18"/></g>
+<g opacity="${ended(w) ? .25 : 1}"><path d="M155 141L191 44L211 73L224 34L238 72L244 48L310 137L262 146L248 171L236 153L223 181L208 146L171 163Z" fill="#6f817b" stroke="#9caea2"/>
+<path d="M180 123Q157 151 155 172L135 185L143 189L176 185L202 131" fill="url(#coat)" stroke="#a8b9ad"/>
+<path d="M274 110L306 132L314 162L349 180L345 190L311 188L278 160Z" fill="url(#coat)" stroke="#c2cbbd" opacity="${w.paw?1:.24}"/>
+<path d="M344 180L351 191M336 181L343 192M328 181L335 192M135 185L131 192M143 184L139 191M151 183L147 191" stroke="#b4bda9" stroke-width="2"/>
+<path d="M209 82L223 134L231 111L235 141L251 91M207 117L218 149L216 140L225 164L235 143L240 149L249 119L243 132" fill="#283c3d" stroke="#334947"/></g>
+${head('left','translate(230 -3) rotate(-5 0 100)')}${head('right','translate(228 2) scale(-1 1) rotate(6 0 100)')}
+${tag(171,55,67,28,'left',false)}${tag(285,54,395,28,'right',true)}${tag(227,143,60,159,'body',false)}${tag(321,176,399,158,'paw',true)}</svg>`
+}
+function wolfOut(s){
+ const w=s.wolves[s.who],dead=ended(w),disabled=dead||w.paw===0;
+ const result=dead?'已死亡':disabled?'本轮余动已取消':'本轮已排两次扑抓';
+ const hint=dead?(ended(s.wolves.A)&&ended(s.wolves.B)?'两只都已死亡，战斗结束。':'另一只仍活着，战斗继续。'):!w.paw?(w.left&&w.right?'双首仍然完好，下轮可以各撕咬一次。':'仅余一首，下轮可撕咬一次。'):'这只狼本轮抽到了两次扑抓。两次都依赖同一只右前爪。';
+ const points=s.reveal?`<div class="pts">${[['body',700],['paw',90],['left',120],['right',120]].map(([k,m])=>`<div><div class="pair"><span>${names[k]}</span><span class="mono ${w[k]?'cool':'hot'}">${w[k]} / ${m}</span></div>${bar([[w[k],k==='paw'?'gold':'blue']],m,true)}</div>`).join('')}</div>`:'';
+ const act=(name,k)=>`<span class="${!dead&&w[k]?'':'lost'}">${name}</span>`;
+ return topLine('双首白狼 '+s.who,result)+`<div class="plate scene" id="wolf">${wolfArt(w)}</div>`+points+
+ `<div class="tokens setline"><small>本轮已排</small>${act('扑抓 Ⅰ','paw')}${act('扑抓 Ⅱ','paw')}</div>
+ <div class="tokens setline"><small>动作来源</small>${act('左首撕咬','left')}${act('右首撕咬','right')}${act('右爪扑抓','paw')}</div>`+
+ (w.logs.length?log(w.logs.map(e=>`${e.at}　${e.loss!==null?'<b class="hittext">'+e.loss+'</b>　':''}${e.reason}`)):'')+
+ note(hint,dead)
+}
+function wolfPage(s){
+ const w=s.wolves[s.who],dead=ended(w),done=dead||w.i>=3,mid=w.i===1||w.i===2;
+ return board(title('10.3 · 10.7　／　部位与红字','爪断了，狼还会咬吗','双首白狼每只四选二。先击中右前爪，再试着开启 HP 显示。')+
+ select('who','查看个体',[['A','白狼 A'],['B','白狼 B']])+
+ `<div class="checks reveal">${box('reveal','模拟 HP 显示技能')}<span class="hint">旧神级成就级技能</span></div>
+ <h3>右前爪　<span class="mono warm">${w.i} / 3</span> 段</h3>
+ <div class="lineBtns end">${button(w.i===3?'三段已结束':'打下一段','step','primary',done)}${button(w.i?'打完余段':'一次打完','triple','',done)}</div>
+ <div class="rule"></div><h3>单独试验要害破坏</h3><p class="sub">${mid&&!dead?'请先完成已打出的三段攻击。':'以下按钮模拟一次足以击破该处的攻击。'}</p>
+ <div class="lineBtns">${button('破坏左首','left','',dead||mid||!w.left)}${button('破坏右首','right','',dead||mid||!w.right)}${button('击破本体','body','',dead||mid)}</div>
+ <p class="hint end">本页采用白狼试配。切换个体保留各自记录，开关只改变显示。红字按本体实际扣血计算，同步扣除的部位耐久不重复显示。</p>`,wolfOut(s),'wo')
+}
+function redNumbers(el,events){
+ if(!el)return;
+ const pending=events.filter(e=>Number.isFinite(e.loss)&&e.loss>=0);
+ const n=el.querySelectorAll('.fly').length;
+ pending.forEach((e,i)=>{
+  const b=document.createElement('strong');b.className='fly';b.setAttribute('aria-hidden','true');
+  const [x,y]=({left:[36,39],right:[64,38],body:[50,58],paw:[71,73],arm:[65,39],self:[52,47]})[e.t]||[50,50];
+  b.style.left=(e.x??(x+(i-(pending.length-1)/2)*13+n%2*5))+'%';b.style.top=y+'%';b.style.animationDelay=(i*.38)+'s';b.textContent=e.loss;
+  el.appendChild(b);b.addEventListener('animationend',()=>b.remove(),{once:true});setTimeout(()=>b.remove(),2800+i*400)
+ })
+}
+
+function cut(s){
+ if(s.cond==='事件直接'){
+   const roll=s.protect!=='保全';
+   return {hit:false,absorb:0,paper:false,d:0,hp:s.hp,roll,off:roll&&s.face==='未通过',skip:roll?'':'保全生效'}
+ }
+ const hit=s.hit==='命中',absorb=hit?Math.min(s.ward,s.dmg):0,inj=hit?s.dmg-absorb:0;
+ const paper=inj>=s.hp&&s.protect==='纸人',d=paper?0:Math.min(s.hp,inj),hp=s.hp-d;
+ const skip=!hit?s.hit:paper?'纸人承受此段':hp===0?'生命归零':s.cond==='造成伤害后'&&!d?'没有实扣生命':s.protect==='保全'?'保全生效':'';
+ const roll=!skip,off=roll&&s.face==='未通过';
+ return {hit,absorb,paper,d,hp,roll,off,skip}
+}
+function figure(broken,dead){
+ return `<svg viewBox="0 0 200 254" class="diagram" role="img" aria-label="人物六部位示意，本次指向画面右臂">
+ <g fill="none" stroke="#526768" stroke-width=".7"><circle cx="96" cy="120" r="84" stroke-dasharray="1 3"/><circle cx="96" cy="120" r="70"/><path d="M96 1V250M5 121H188" stroke-dasharray="3 4"/></g>
+ <g stroke="#a0b9ad" fill="#57706b" stroke-width="1.1" opacity="${dead ? .35 : 1}">
+ <path d="M82 14Q96 -1 110 14L111 27L107 37L101 43H91L84 36L81 27Z"/>
+ <path d="M88 44L77 50L66 53L73 83L79 96L76 118L79 129L96 146L113 129L116 118L113 96L119 83L126 53L115 50L104 44L96 49Z"/>
+ <path d="M63 54Q52 57 53 76L48 98L43 114L42 140L37 148L37 161L43 165L47 159L48 149L51 150L52 142L54 131L63 104L63 99L70 77Z"/>
+ <path d="M78 134Q72 158 81 179L77 202L81 230L74 238L73 244L88 244L90 232L92 208L92 185L94 150Z"/>
+ <path d="M114 134Q120 158 111 179L115 202L111 230L118 238L119 244L104 244L102 232L100 208L100 185L98 150Z"/>
+ <path d="M129 54Q140 57 139 76L144 98L149 114L150 140L155 148L155 161L149 165L145 159L144 149L141 150L140 142L138 131L129 104L129 99L122 77Z" stroke="${broken?'#ed917e':'#e2bb7e'}" fill="${broken?'#763e34':'#957348'}" stroke-dasharray="${broken?'3 2':'none'}"/>
+ <path d="M89 25H85M103 25H107M94 34L100 34M77 61L96 69L116 61M96 69V120M78 80L93 84M114 80L99 84M79 115L96 127L113 115M81 181H91M101 181H111M49 100L61 103M131 103L143 100" stroke="#314845" fill="none"/>
+ </g><g stroke="${broken?'#ed917e':'#e2bb7e'}" fill="none"><circle cx="134" cy="82" r="12"/><path d="M143 74L163 47H195"/>${broken?'<path d="M128 76L140 88M140 76L128 88" stroke-width="2"/>':'<circle cx="134" cy="82" r="3"/>'}</g>
+ <text x="175" y="41" fill="${broken?'#f0977e':'#e4c78d'}" text-anchor="middle" font-size="15">右臂</text></svg>`
+}
+function cutOut(s){
+ const q=cut(s),dead=q.hp===0,reason=dead?'角色死亡':q.off?'右臂残疾':'右臂完整',
+ step=q.roll?(q.off?'J01 未通过':'J01 通过'):'不抛币';
+ const what=dead?'本段已经致死，无存活者可继续判断肢。':q.off?'右手和双手装备暂时停用，左手仍可用。生命不会再扣一次。':q.paper?'护盾已经扣除。纸人替受余下伤害和该段附加，下一段照常结算。':q.roll?'抛币只保住右臂，已经扣掉的生命不会返还。':'本次没有成立的断肢判定，指定的硬币结果不会被使用。';
+ const a=[s.cond==='事件直接'?'问答失败，生命和护盾保持原值。':q.hit?`扣防后 ${s.dmg}，护盾吸收 ${q.absorb}，余盾 ${s.ward-q.absorb}。`:`${s.hit}，未扣护盾。`,q.paper?'一份转运纸人替受本次致命单点。':`生命实扣 ${q.d}，${s.hp} → ${q.hp}。`,q.roll?`${s.cond}，触发一次 J01。${step}。`:`${q.skip}，跳过 J01。`];
+ return topLine('我方右臂',s.cond==='事件直接'?'事件直接判定':s.cond+'触发')+`<div class="arm plate scene">${figure(q.off,dead)}<div class="explain"><div class="hint">剩余生命</div><div class="big ${dead?'hot':''}">${q.hp}<small> / 80</small></div>
+ <h3 class="${dead||q.off?'hot':'cool'}">${reason}</h3><div class="hint">${step}　${q.roll?'· 50%':''}</div></div></div>`+log(a)+note(what,q.off||dead)
+}
+
+function cutPage(s){
+ const direct=s.cond==='事件直接';
+ return board(title('10.3　／　指定断肢','这一下会断臂吗','默认命中即可触发。可切换三种条件，分别查看同一次 J01 的两种结果。')+
+ select('cond','断肢条件',['命中后','造成伤害后',['事件直接','事件直接判定']])+
+ (direct?note('谛听问答失败。示例指定右臂，跳过攻击判定，不消耗护盾或纸人。'):'')+
+ `<div class="fields">${range('hp','当前生命',1,80)}${direct?'':range('dmg','扣防后伤害',0,80)}${range('ward','护盾',0,80)}</div>`+
+ (direct?'':select('hit','指定本段结果',['命中','闪避','整招免疫']))+
+ select('protect','当前保护',['无',['保全','保全生效'],['纸人','转运纸人']])+select('face','若触发 J01，采用以下结果',['通过','未通过'])+
+ `<div class="options quick">${button('盾全挡','block')}${button('测试替死','paper')}${button('重放结果','replay')}</div>`,cutOut(s))
+}
+
+function rounds(s){
+ let hp=s.hp,t=s.time,burn=0,blows=0,heat=0,rows=[],result='',finish=false,canAdvance=false;
+ for(let i=1;i<=s.turns;i++){
+  let fresh=s.fresh&&i===1;
+  let act=i===1?s.action:'四动';
+  if(act==='带队撤离'){
+   let healed=Math.min(10,80-hp);hp+=healed;
+   rows.push([i,'带队撤离','—','—',hp,t]);
+   result=`本例允许 H004，示例治疗 ${healed} 点后直接撤离。未到轮末，流血未发作，时长保持 ${t}。`;
+   finish=true;break
+  }
+  if(s.fire&&i<=2)burn=3;
+  let tick=t>0&&!fresh,loss=tick?Math.min(3,hp):0;
+  hp-=loss;blows+=loss;
+  let adv=0,flame=0;
+  if(hp===0){
+    result=`第 ${i} 轮先失血，主角确认死亡。${act==='普通撤退'?'普通撤退未能生效。':'不再继续本轮。'}后续场地伤害与时长推进取消。`;
+    finish=true
+  }else{
+    if(burn>0){burn--;heat++;flame=1}
+    adv=fresh?0:Math.min(t,act==='休息'?2:act==='专注'?3:1);t-=adv;
+    if(act==='普通撤退'){result=`本轮流血${tick?'已发作一次':'未发作'}。主角存活，完成普通撤退，余下的身体伤势带回地图。`;finish=true}
+    else if(i===1)result=fresh?'本轮新得流血，留到下一轮末才首次发作。即使本轮休息也不提前抵扣。':`本轮失血 ${loss} 点，剩余时长减 ${adv}。${act==='四动'?'四次行动只走一个轮末。':'休息只加快消退，失血次数不增加。'}`;
+    else result=`已推进 ${i} 个完整轮末。${t?'流血还剩 '+t+' 轮。':'流血已解除。'}${s.fire&&i>=4?'两次焚烧合计只烧四次，没有叠出六次。':''}`;
+  }
+  rows.push([i,act,loss?'−'+loss:'—',flame?'+1':'—',hp,t]);
+  if(finish||(!t&&!burn&&(!s.fire||i>=2)))break
+ }
+ canAdvance=!finish&&!!(t||burn||(s.fire&&rows.length<2));
+ return {hp,t,heat,rows,blows,result,finish,canAdvance}
+}
+function turnsOut(s){
+ const q=rounds(s);
+ return topLine('轮末记录','主角初始生命 '+s.hp)+`<div class="compactRow">
+ <div><small>剩余生命</small><div class="big ${q.hp?'':'hot'}">${q.hp}</div></div><div><small>流血余轮</small><div class="big">${q.t}</div></div><div><small>焚烧次数</small><div class="big warm">${q.heat}</div></div></div>
+ <table class="turnTable"><thead><tr><th>轮</th><th>行动</th><th>失血</th><th>焚烧</th><th>生命</th><th>余轮</th></tr></thead>
+ <tbody>${q.rows.map(row=>`<tr>${row.map((v,i)=>`<td class="${i===2?'hot':i===3?'warm':''}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`+
+ note(q.result,!q.hp)+`<div class="lineBtns end">${button(q.canAdvance?'再过一轮':'本例已结束','more','primary',!q.canAdvance)}${button('重看首轮','restart','',s.turns===1)}</div>
+ <p class="hint end">后续每轮采用普通四动。试验固定先处理我方流血，再处理队友已放置的敌方焚烧。场地只统计触发次数，假定敌人始终存活。</p>`
+}
+function turnsPage(s){
+ return board(title('10.4　／　异常与离战','能不能赶在失血前离开','主角流血，每次发作失去 3 点生命。假定敌方没有其他伤害。本页修改条件即重算首轮。')+
+ `<div class="fields">${range('hp','起始生命',1,80)}${range('time','流血剩余轮数',1,9)}</div>`+
+ select('action','首轮行动',['四动','休息','专注','普通撤退','带队撤离'])+
+ `<p class="hint">四动减 1，休息减 2，专注休息减 3。普通撤退由主角用一动申请。H004 在此获准使用，示例回复量为 10 点。</p>
+ <div class="rule"></div><div class="checks"><label><input type="checkbox" data-flag="fresh" ${s.fresh?'checked':''}>流血在首轮中途才出现</label>${box('fire','队友第 1、2 轮各用一次焚烧')}</div>
+ <div class="options quick">${button('3 血撤退','flee')}${button('3 血带队撤离','escape')}${button('看四轮焚烧','burn')}</div>`,turnsOut(s))
+}
+
+function unit(){return {pattern:'甲甲甲',turn:1,spent:0,left:true,cancelled:0,queue:['甲','甲','甲'],record:[]}}
+function setup(u,pattern){
+ if(u.spent||u.cancelled||!u.left||!['甲甲甲','甲乙甲','乙乙乙'].includes(pattern))return;
+ u.pattern=pattern;u.queue=Array.from(pattern)
+}
+function playUnit(s,op){
+ const u=s.units[s.who];
+ if(op==='break'&&u.left){
+  u.left=false;u.atBreak=u.spent;
+  const n=u.queue.filter(k=>k==='甲').length;
+  u.queue=u.queue.filter(k=>k!=='甲');u.cancelled+=n;
+  u.record.push(`左臂失能，${n?'取消已排的 '+n+' 次甲，不补招。':'没有待执行的甲。'}`)
+ }
+ if(op==='do'||op==='run'){
+  const n=op==='do'?Math.min(1,u.queue.length):u.queue.length;
+  for(let i=0;i<n;i++){
+   const k=u.queue.shift();
+   u.spent++;
+   u.record.push(`用掉第 ${u.spent} 动，${k==='甲'?'左臂':'右臂'}发动技能${k}。`)
+  }
+ }
+ if(op==='next'&&!u.queue.length){
+  u.turn++;u.spent=0;u.cancelled=0;u.record=[];if(!u.left)u.pattern='乙乙乙';
+  u.queue=Array.from(u.pattern)
+ }
+}
+function enemyOut(s){
+ const u=s.units[s.who];
+ let idx=0;
+ const tiles=Array.from(u.pattern).map((k,i)=>{
+   let lost=!u.left&&k==='甲'&&i>=u.atBreak,used=false;
+   if(!lost){used=idx<u.spent;idx++}
+   const cls=lost?'gone':used?'done':'todo';
+   return `<div class="slot ${cls}"><i>0${i+1}</i><b>${k}</b><span>${lost?'已取消':used?'已出手':'待执行'}</span></div>`
+ }).join('');
+ const info=u.queue.length?'下一动由'+(u.queue[0]==='甲'?'左臂发动甲。':'右臂发动乙。'):u.cancelled?'本轮没有剩余动作。失能取消的动数不会转给另一条手臂。':'本轮三动已用完。技能仍可用，须等下一轮取得动数。';
+ return topLine('精英 '+s.who+'　·　第 '+u.turn+' 轮','个体总量 3 动')+
+ `<div class="slots">${tiles}</div>
+ <div class="compactRow">${[['已用',u.spent],['已取消',u.cancelled],['剩余',u.queue.length]].map(([k,n],i)=>`<div><small>${k}</small><div class="big ${i===1&&n?'hot':''}">${n}</div></div>`).join('')}</div>`+
+ note(info)+log(u.record)+
+ `<div class="pair unitFoot"><span class="hint">另一名精英 ${s.who==='A'?'B':'A'}</span><span class="cool">本轮余 ${s.units[s.who==='A'?'B':'A'].queue.length} 动</span></div>`
+}
+function enemyPage(s){
+ const u=s.units[s.who],fixed=u.spent||u.cancelled||!u.left,done=!u.queue.length;
+ return board(title('10.7　／　个体动数','一招能连用几次','两名试验精英各有三动。技能甲、乙均可无限使用，每次发动各占一动。')+
+ select('who','试验个体',[['A','精英 A'],['B','精英 B']])+
+ (fixed?`<div class="fieldGroup"><div class="hint">本轮排好的动作</div><div class="warm">${Array.from(u.pattern).join('　·　')}</div></div>`:select('pattern','本轮排招',['甲甲甲','甲乙甲','乙乙乙'],u.pattern))+
+ `<p class="hint">甲依赖左臂，乙依赖右臂。先试连续使出三次甲。重置后改选「甲乙甲」，首动后破坏左臂。</p>
+ <div class="rule"></div><div class="lineBtns">${button('执行一动','do','primary',done)}${button('执行余动','run','',done)}</div>
+ <div class="lineBtns end">${button(u.left?'破坏左臂':'左臂已失能','break','',!u.left)}${button('下一轮','next','',!done)}</div>
+ <p class="hint end">各自推进回合只供对照。下轮沿用所选排招，左臂失能时改排三次乙。实际出手顺序按全场统一安排。</p>`,enemyOut(s),'actions')
+}
+
+
+function eventsFor(s,mode){
+ const events=[];
+ if(mode!=='fieldOnly')for(let i=1;i<=s.times;i++)events.push({t:'body',loss:s.blockSecond&&i===2?0:s.points,phase:'第 '+i+' 击'});
+ if(mode!=='hitsOnly')events.push({t:'body',loss:s.field,phase:'场地'});
+ return events
+}
+function floatOut(s){
+ const list=eventsFor(s,s.mode);
+ return topLine('双首白狼','受击演示')+
+ `<div class="plate scene" id="demo">${wolfArt(wolf())}</div>
+ <div class="traceTitle"><span>红字顺序</span><span id="playing">${list.length?'待播放':'没有伤害结算'}</span></div>
+ <div class="trace">${list.map((e,i)=>`<div data-hit="${i}"><small>${e.phase}</small><b>${e.loss}</b></div>`).join('')||'<span class="hint">此次不跳红字。</span>'}</div>`+
+ note('命中后每次结算都跳红字。未破防或护盾全挡跳「0」，落空不跳字。回合结束不追加总伤害。')
+}
+function floatPage(s){
+ return board(title('10.7　／　伤害显示','每次伤害，单独跳字','输入已经扣除防御和护盾的有效伤害。场地伤害在本例的轮末发生一次。')+
+ `<div class="fields">${range('points','每击有效伤害',0,60)}${range('times','攻击次数',1,5)}${range('field','场地有效伤害',0,99)}</div>
+ <div class="checks">${box('blockSecond','第二击全挡').replace('<input ',s.times<2?'<input disabled ':'<input ')}</div>
+ <div class="options">${button('只播攻击','hitsOnly')}${button('只播场地','fieldOnly')}</div>
+ <div class="end">${button('播放同一回合','sequence','primary full')}</div>`,floatOut(s),'floatPage')
+}
+function playFloats(s){
+ const events=eventsFor(s,s.mode),scene=$('#demo'),label=$('#playing');
+ if(!events.length)return;
+ let offset=0;
+ events.forEach((e,i)=>{
+  if(i>0)offset+=e.phase==='场地'?1520:450;
+  const j=i;
+  function launch(){
+   if(!scene.isConnected)return;
+   redNumbers(scene,[{...e,x:e.phase==='场地'?50:50+(j%3-1)*15}]);
+   const chip=scene.parentNode.querySelector('[data-hit="'+i+'"]');
+   chip.classList.add('shown');label.textContent=e.phase==='场地'?'场地伤害':e.phase;
+  }
+  if(offset===0)launch();else setTimeout(launch,offset)
+ });
+ setTimeout(()=>{if(scene.isConnected)label.textContent='播放完毕'},offset+1500)
+}
+
+
+const views=[dmgPage,wolfPage,cutPage,turnsPage,enemyPage,floatPage],draws=[dmgOut,wolfOut,cutOut,turnsOut,enemyOut,floatOut];
+
+function mobileResult(s){
+ let label='',val='';
+ if(page===5){label='红字顺序';val=eventsFor(s,s.mode).map(x=>x.loss).join('　')||'没有伤害结算'}
+ if(page===0){label='我方余血';val='三段 '+damage(s,3).hp+'　／　单段 '+damage(s,1).hp}
+ if(page===1){const w=s.wolves[s.who];label='白狼 '+s.who;val=ended(w)?'已死亡':s.reveal?'本体 '+w.body+'　右前爪 '+w.paw:!w.paw?'右前爪失能　扑抓取消':'右前爪可用　两次扑抓'}
+ if(page===2){const q=cut(s);label=q.roll?'J01 '+s.face:'不抛币';val='生命 '+q.hp+'　'+(q.hp===0?'角色死亡':q.off?'右臂残疾':'右臂完整')}
+ if(page===3){const q=rounds(s);label=q.hp===0?'主角死亡':q.finish?'已撤离':'第 '+q.rows.length+' 轮';val='生命 '+q.hp+'　流血余 '+q.t+' 轮　焚烧 '+q.heat+' 次'}
+ if(page===4){const u=s.units[s.who];label='精英 '+s.who;val=`已用 ${u.spent}　取消 ${u.cancelled}　剩余 ${u.queue.length}`}
+ return '<b>'+label+'</b><span>'+val+'</span>'
+}
+
+function paint(full=true){
+ const s=states[page];
+ if(full){
+  const active=document.activeElement,el=active?.closest('#page button');
+  const track=el?.dataset?.set?`[data-set="${el.dataset.set}"][data-val="${el.dataset.val}"]`:el?.dataset?.op?`[data-op="${el.dataset.op}"]`:null;
+  $('#page').innerHTML='<div class="live" aria-hidden="true"></div>'+views[page](s);
+  if(track&&$(track)&&!$(track).disabled)$(track).focus({preventScroll:true})
+ }else $('#out').innerHTML=draws[page](s);
+ $('.live').innerHTML=mobileResult(s)
+}
+document.addEventListener('input',e=>{
+ const d=e.target.dataset,s=states[page];
+ if(!d.field&&!d.flag)return;
+ if(d.field){s[d.field]=+e.target.value;$('#read-'+d.field).textContent=e.target.value+d.unit}
+ if(d.flag)s[d.flag]=e.target.checked;
+ if(page===3)s.turns=1;
+ if(page===5){
+  if(s.times<2)s.blockSecond=false;
+  const toggle=$('[data-flag="blockSecond"]');toggle.disabled=s.times<2;toggle.checked=s.blockSecond;
+  s.mode="sequence";
+ }
+ paint(false)
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ let s=states[page],d=b.dataset,events=[];
+ if(b.id==='reset')states[page]=defaults()[page];
+ else if(d.page!==undefined){
+  page=+d.page;document.querySelectorAll('[data-page]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ }else if(d.set){
+  if(page===4&&d.set==='pattern')setup(s.units[s.who],d.val);else s[d.set]=d.val;if(page===3)s.turns=1
+ }else if(d.op){
+  if(page===0&&d.op!=='play')s.ward=d.op==='shield21'?21:0;
+  if(page===1)events=wolfAct(s,d.op);
+  if(page===4)playUnit(s,d.op);
+  if(page===5)s.mode=d.op;
+  if(page===2){
+    if(d.op==='block')Object.assign(s,{hp:80,dmg:18,ward:18,hit:'命中',protect:'无',cond:'命中后'});
+    else if(d.op==='paper')Object.assign(s,{hp:10,dmg:16,ward:4,hit:'命中',protect:'纸人',cond:'命中后'})
+  }
+  if(page===3){
+    if(d.op==='more')s.turns++;
+    if(d.op==='restart')s.turns=1;
+    if(d.op==='flee'||d.op==='escape')Object.assign(s,{hp:3,action:d.op==='flee'?'普通撤退':'带队撤离',turns:1,fresh:false});
+    if(d.op==='burn')Object.assign(s,defaults()[3],{turns:4})
+  }
+ }
+ paint()
+ if(page===5&&d.op)playFloats(s);
+ if(page===1&&events.length)redNumbers($('#wolf'),events);
+ if(page===2&&d.op==='replay'){const r=cut(s);if(r.hit&&!r.paper)redNumbers($('.arm'),[{t:'arm',loss:r.d}])}
+ if(page===0&&d.op==='play')for(const n of [1,3]){
+  const r=damage(s,n),losses=r.records.filter(x=>x.hit).map(x=>x.actual);
+  if(r.eligible&&s.follow!=='落空')losses.push(r.P);
+  redNumbers($('#dmg'+n),losses.map(loss=>({loss,t:'self'})))
+ }
+});
+paint();
+
+
+</script>
+</body></html>

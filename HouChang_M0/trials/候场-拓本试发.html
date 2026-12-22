@@ -1,0 +1,286 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>候场　/　原件与拓本</title>
+<style>
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}body{--light:#f1e8cf;--ink:#11282b;--g:#ffd18a;--t:#8edcca;--line:#466165;--sub:#bbcfcb;--serif:'Songti SC','Noto Serif CJK SC',SimSun,serif;--mono:ui-monospace,monospace;min-height:100vh;font:15px/1.6 system-ui,"Noto Sans CJK SC",sans-serif;color:var(--light);background:radial-gradient(ellipse at 45% 20%,#19383b,#071317 82%) fixed}
+main{margin:auto;width:min(1110px,100%);padding:26px 26px 40px}
+header,.row,.right,.actions,footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding-bottom:16px;border-bottom:1px solid #75918b}
+h1{font:700 clamp(24px,4vw,36px)/1.3 var(--serif);letter-spacing:.1em}
+h2{font:700 20px/1.5 var(--serif);letter-spacing:.04em}
+.up{color:var(--g);font:600 13px/1.7 var(--mono);letter-spacing:.14em;margin-bottom:4px}
+small,footer{color:var(--sub);font-size:13px}
+button,select{appearance:none;font:inherit;color:inherit;border:1px solid var(--line);background:#0d2024dd;padding:8px 14px;min-height:42px;cursor:pointer;touch-action:manipulation;border-radius:3px}
+button:disabled{opacity:.46;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--g);outline-offset:3px}button:hover:enabled{border-color:var(--g)}button:active:enabled{transform:translateY(1px)}
+#tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:17px 0 8px}
+#tabs button{padding:9px;font-size:16px;letter-spacing:.05em}
+#tabs button[aria-pressed=true]{color:var(--ink);background:var(--light);font-weight:700}
+#tabs span{font:14px var(--mono);margin-right:12px}
+#rule{color:#c5d7ce;font-size:14px;margin:0 0 20px}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(282px,1fr);gap:20px}
+.hold{min-width:0}.hold>.row{align-items:end}
+#turn{font-size:16px;font-weight:600;color:var(--g)}
+#meter{display:flex;gap:5px;margin:11px 0 6px}
+#meter span{flex:1;height:7px;border:1px solid var(--line)}
+#meter .held{background:#81c8b3;border-color:#81c8b3}
+#meter .marked{background:#e9a77e;border-color:#fac6a5}
+#meter .open{background:#13282c;border-color:#6b9292}
+#capacity{color:#dfede8;font-size:14px}.mono{font-family:var(--mono)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;min-height:266px;gap:10px;margin:15px 0}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-flow:column;justify-content:space-between;min-height:128px;padding:13px;text-align:left;box-shadow:0 4px 8px #02080944;background:linear-gradient(125deg,#fffaeb,#e5dbc0);border:0;border-radius:2px;color:#232b29}
+.card:before{content:"";position:absolute;inset:5px;border:1px solid #70644d55;z-index:-1}
+.card i{position:absolute;font:700 110px/1 var(--serif);transform:rotate(-13deg);right:-12px;top:10px;color:var(--pigment);opacity:.11;z-index:-1}
+.card b{font:700 23px/1.5 var(--serif);letter-spacing:.08em}
+.card .id{font:13px/1 var(--mono);letter-spacing:.1em;color:var(--pigment)}
+.card em{font:600 12px/1.1 var(--serif);padding:3px 4px;color:var(--pigment);border:1px solid var(--pigment);transform:rotate(5deg)}
+.card .low{font-size:13px;display:flex;gap:4px;align-items:center;border-top:1px dashed #8c836baa;padding-top:5px}
+.card .low strong{color:var(--pigment);letter-spacing:.06em;font-size:12px}
+.card[aria-pressed=true]{background:#f9ce8b;outline:2px solid #f5d89b;outline-offset:1px}
+.card[aria-pressed=true] em,.card.from em{background:#963f29;color:#fff5df;border-color:#963f29}
+.card .row{gap:0}
+#cards .empty{grid-column:1/-1;align-self:center;display:grid;place-content:center;text-align:center;padding:18px;height:266px;color:var(--sub);border:1px dashed var(--line)}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.actions.next{grid-template-columns:1fr 1fr}
+.actions button{padding:8px 4px;font-size:15px}
+#use,#basic{background:#255548;color:#e2f6eb;border-color:#6fb6a2}
+#replace{background:var(--g);color:#1a2927;border-color:var(--g);font-weight:600}
+#selecthint{min-height:27px;color:var(--sub);font-size:14px;margin-bottom:8px}
+aside{min-width:0}
+.pack{background:linear-gradient(135deg,#244546,#132d30);border:1px solid #537879;box-shadow:inset 0 0 0 4px #183538;padding:20px}
+#stock{font:700 18px var(--mono);color:var(--g)}
+#slip{display:flex;justify-content:space-between;align-items:center;margin:17px 0 13px;background:#ece1c2;color:#192927;padding:12px 15px;box-shadow:0 3px #9f9985,0 6px #676357;transform:rotate(-1deg)}
+#slip b{font:700 21px var(--serif)}#slip span{color:#86372a;font-size:14px}
+#slip.spent{filter:grayscale(1);opacity:.55;box-shadow:none}
+#reserve{width:100%;margin-top:11px;color:var(--g);border-color:#b4a376}
+#reserve[aria-pressed=true]{background:#f1d29b;color:var(--ink)}
+#reason{font-size:14px;line-height:1.6;min-height:45px;margin-top:8px;color:var(--sub)}
+.output{margin-top:16px;border-left:3px solid var(--t);padding:12px 14px;background:#152d2f}
+.output b{font-size:13px;color:var(--t);font-weight:500}#last{margin-top:4px}
+#again{width:100%;margin-top:12px;font-size:14px}
+details{border-top:1px solid var(--line);margin-top:15px;padding:10px 0 0}
+summary{cursor:pointer;font-weight:500;min-height:34px;line-height:34px}
+details p{margin:8px 0 12px;color:#c6dad5;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:10px;margin:10px 0}
+label{color:var(--sub);font-size:14px}select{appearance:auto;display:block;width:100%;margin-top:4px;color:var(--light);padding:7px 8px}
+.grid+div button{flex:1}
+ol{padding:0;list-style:none;max-height:280px;overflow:auto;font-size:14px}
+li{padding:6px 0;border-bottom:1px dashed var(--line)}
+li b{font:13px var(--mono);color:var(--t);margin-right:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}td,th{padding:7px 4px;border-bottom:1px solid var(--line);font-weight:400}td:first-child,th:first-child{text-align:left}
+tr.recommend{color:var(--g)}
+footer{padding-top:14px;border-top:1px solid var(--line);margin-top:14px}
+@media(max-width:850px){.layout{gap:13px;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr)}main{padding:18px 15px}.card{min-height:117px;padding:10px}.card b{font-size:20px}.pack{padding:15px}#cards{min-height:244px}}
+@media(max-width:724px){
+main{max-width:580px;padding:12px 12px 24px}
+.layout{display:flex;flex-direction:column;gap:5px}.up{font-size:11px}header{padding-bottom:10px}.right{gap:6px}.right button{font-size:13px;padding:5px 8px;min-height:37px}
+#tabs{margin:11px 0 6px}#tabs button{font-size:14px;padding:8px 0;letter-spacing:0}#tabs span{font-size:12px;margin-right:6px}
+#rule{font-size:13px;line-height:1.5;margin:0 0 12px}
+h2{font-size:17px}#turn{font-size:14px}#meter{margin:8px 0 4px;gap:4px}#capacity,small{font-size:12px}
+#cards{margin:10px 0 8px;min-height:186px;gap:6px}.card{min-height:90px;padding:8px 9px}.card:before{inset:3px}.card .id{font-size:11px}.card em{font-size:11px;padding:2px}.card i{font-size:69px;top:12px}.card b{font-size:18px;letter-spacing:0}.card .low{font-size:11px;padding-top:3px}.card .low strong{font-size:10px}#cards .empty{height:186px;font-size:14px}
+#selecthint{min-height:20px;font-size:13px;margin:6px 0}.actions{gap:6px;margin-bottom:6px}.actions button{font-size:14px;padding:6px 0}
+.pack{padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:center}.pack>.row,.pack>small,#reason{grid-column:1/-1}
+#slip{margin:7px 0 9px;padding:8px;box-shadow:0 2px #9f9985,0 4px #676357}#slip b{font-size:18px}#slip span{font-size:12px}#stock{font-size:15px}
+#reserve{margin:0;padding:5px 0;font-size:14px}#reason{margin:4px 0 0;min-height:0;font-size:13px}
+.output{margin-top:10px;padding:8px 12px;font-size:14px}#last{margin:0}#again{margin:8px 0 0}
+.grid{gap:6px;grid-template-columns:1fr 1fr}.grid label:last-child{grid-column:1/-1}.grid+div button{padding:6px;font-size:14px}
+table{font-size:12px}th,td{padding:6px 1px}
+footer{font-size:11px}
+}
+@media(max-width:355px){.brand h1{font-size:21px}.card b{font-size:16px}.card{padding:7px}.up{letter-spacing:.06em}.pack{padding:10px;column-gap:6px}.card .id{font-size:10px}.card .low{gap:2px}.card .low strong{letter-spacing:0}#reserve{font-size:13px}#tabs span{display:none}.actions button{font-size:13px}#slip b{font-size:16px}}
+</style>
+<main>
+<header><div class="brand"><div class="up">候场　/　09　规则试验</div><h1>原件与拓本</h1></div><div class="right"><button id="undo">上一步</button><button id="reset">原样重试</button></div></header>
+<div id="tabs"><button id="one"><span>A</span>每动补一张</button><button id="full"><span>B</span>每动补到满</button></div>
+<p id="rule"></p>
+<div class="layout">
+<section class="hold">
+<div class="row"><h2 id="title">初始手牌</h2><span id="turn"></span></div>
+<div id="meter"></div>
+<div class="row"><span id="capacity"></span><small id="slots"></small></div>
+<div id="cards"></div>
+<p id="selecthint"></p>
+<div class="actions"><button id="use">打出 · 1 动</button><button id="drop">弃掉所选</button><button id="all">免费弃光</button></div>
+<div class="actions next"><button id="basic">普攻 · 1 动</button><button id="replace">整手换牌 · 1 动</button></div>
+</section>
+<aside>
+<div class="pack"><div class="row"><h2>小牌包</h2><span id="stock"></span></div>
+<small>本人本场第 2 动起，预约后优先发一张</small>
+<div id="slip"></div>
+<button id="reserve"></button>
+<p id="reason"></p>
+</div>
+<div class="output" aria-live="polite"><b id="when"></b><p id="last"></p></div>
+<button id="again">下一战　·　沿用剩余库存</button>
+</aside>
+</div>
+<details id="trials"><summary>三种走法与试验设置</summary>
+<p>① 按「免费弃光」再「普攻」。切换 A、B 比较同一局面。也可以原样重试，直接整手换牌。A 中弃光后只来一张，B 中弃光普攻与换牌拿到同一手，前者还多一次攻击。</p>
+<p>② 固定起手时，先预约焚烧，弃掉一张，再打出另一张。下一动空出 2 点，优先得到焚烧。只打出一张、空位不足时，预约取消，库存不减。</p>
+<p>③ 把同名上限改为 1，随机发牌。这组样例的四种主动技都会出现。换成 2 再试。随机起手与整手换牌都发到放不下，只要选定的技能还能装下，就可能重复。</p>
+<div class="grid">
+<label>同名上限 i<select id="max"><option value="1">1 张</option><option value="2" selected>2 张</option><option value="3">3 张</option></select></label>
+<label>本人每轮行动<select id="per"><option value="1">1 动</option><option value="2">2 动</option><option value="3">3 动</option><option value="4">4 动</option></select></label>
+<label>小牌包指定技能<select id="target"></select></label>
+</div>
+<div class="right"><button id="preset">固定示例起手</button><button id="random">随机发一局</button></div>
+<p>小牌包只替代下一动的第一张。整手换牌也可预约。到手后弃掉不退库存。应用设置会重开整次试验，库存恢复为两张。固定示例需要 i ≥ 2。切换 A、B 会回到当前战斗起点，采用相同发牌顺序。「下一战」保留库存，不保留手牌或预约。上一步只供试验对照。</p>
+</details>
+<details><summary>原件清单与起手概率</summary>
+<p>样例灵感总额 6。技能掌握已占 6，其中神秘学亲和占 1，只作前置，不进入发牌池。手里的拓本仍可另外占满 6。已掌握的原件不随打出或弃牌消失。每个技能的同名上限只看当前手中有几张，含小牌包发出的拓本。</p>
+<table><thead><tr><th>已学原件</th><th>占用</th><th>i = 1</th><th>i = 2</th><th>i = 3</th></tr></thead><tbody id="odds"></tbody></table>
+<p>按技能种类等概率，每取一张就重新检查同名上限和剩余灵感。表中逐一列举随机起手的可能路径，显示至少出现一张该技能的概率。固定示例是刻意挑选的缺牌局面，不用于统计。</p>
+</details>
+<details><summary>最近 25 条操作记录</summary><ol id="log"></ol></details>
+<footer><span>独立试验　/　仅演示手牌流转</span><span>不结算灵性消耗、伤害与敌方行动</span></footer>
+</main>
+<script>
+'use strict';
+const skills=[
+ {name:'引符化火',stamp:'火',key:'H018',cost:1,col:'#8f3f2f',cat:'洞华'},
+ {name:'影仆',stamp:'影',key:'H080',cost:1,col:'#47405e',cat:'轻黑魔法'},
+ {name:'火球术',stamp:'炎',key:'H075',cost:1,col:'#a96127',cat:'街区生存'},
+ {name:'焚烧',stamp:'焚',key:'H076',cost:2,col:'#893329',cat:'街区生存'}
+];
+const cap=6;
+const count=(h,k)=>h.filter(c=>c.k===k).length;
+const weight=h=>h.reduce((s,c)=>s+skills[c.k].cost,0);
+const legal=(g,k)=>weight(g.h)+skills[k].cost<=cap&&count(g.h,k)<g.max;
+const pool=g=>skills.map((s,k)=>k).filter(k=>legal(g,k));
+const rng=g=>{g.seed=(g.seed*16807)%2147483647;return (g.seed-1)/2147483646};
+function report(g,msg){g.log.unshift({at:g.at,msg});if(g.log.length>25)g.log.pop()}
+function add(g,k,src){g.h.push({k,id:++g.counter,src,at:g.at})}
+function draw(g,full){
+ let words=[],used=false;
+ if(g.book){
+   if(g.supply>0&&g.at>=2&&legal(g,g.target)){
+     add(g,g.target,'袋');g.supply--;used=true;
+     words.push('小牌包发出「'+skills[g.target].name+'」，余 '+g.supply+' 张。');
+   }else{
+     let why=count(g.h,g.target)>=g.max?'同名已满':'空位不足';
+     words.push(why+'，小牌包未扣。');
+   }
+   g.book=false;
+ }
+ let n=0;
+ while(full||(!used&&!n)){
+   let p=pool(g);if(!p.length)break;
+   add(g,p[Math.floor(rng(g)*p.length)],'普');n++;
+ }
+ if(n)words.push('普通池发出 '+n+' 张。');
+ else if(!used)words.push('没有放得下的拓本。');
+ return words.join('');
+}
+function begin(opts={}){
+ let g={seed:opts.seed||13109,mode:opts.mode||'one',max:opts.max||2,target:opts.target??3,per:opts.per||1,
+        supply:opts.supply??2,fixed:opts.fixed??true,at:1,h:[],log:[],book:false,counter:0};
+ if(g.fixed&&g.max>=2){
+    for(let k of [0,1,2,0,1,2])add(g,k,'普');
+    report(g,'示例起手，六张都占 1 点。试着在第二动拿到「焚烧」。');
+ }else report(g,'随机起手。'+draw(g,true));
+ return g;
+}
+function play(old,cmd,ids=[]){
+ let g=JSON.parse(JSON.stringify(old)),picked=g.h.filter(c=>ids.includes(c.id)),msg='',before=weight(g.h);
+ if(cmd==='reserve'){
+  if(g.supply<=0)return old;
+  g.book=!g.book;
+  report(g,g.book?'已预约下动优先发「'+skills[g.target].name+'」。发到手才扣库存。':'已撤销预约，库存不变。');
+  return g;
+ }
+ if(cmd==='all')picked=g.h.slice();
+ if(cmd==='all'||cmd==='drop'||cmd==='use'){
+   if(!picked.length||(cmd==='use'&&picked.length!==1))return old;
+   g.h=g.h.filter(c=>!picked.includes(c));
+   if(cmd!=='use'){
+     report(g,'免费弃掉 '+picked.length+' 张，腾出 '+(before-weight(g.h))+' 点。本动不再发牌。');return g;
+   }
+   msg='打出「'+skills[picked[0].k].name+'」。';
+ }else if(cmd==='replace'){g.h=[];msg='花一动换牌，整手重发。'}
+ else if(cmd==='basic')msg='已普攻。';
+ else return old;
+ g.at++;
+ report(g,msg+draw(g,cmd==='replace'||g.mode==='full'));return g;
+}
+function odds(max){
+ const all=Array(5).fill(0);
+ function branch(h,p){
+  let a=pool({h,max});
+  if(!a.length){
+   for(let i=0;i<4;i++)if(count(h,i))all[i]+=p;
+   if(new Set(h.map(v=>v.k)).size===4)all[4]+=p;
+  }else for(const k of a)branch([...h,{k}],p/a.length);
+ }
+ branch([],1);return all;
+}
+
+const $=id=>document.getElementById(id),write=(id,v)=>$(id).textContent=v;
+let g,opts,selected=[],historyStack=[];
+function restart(changes={}){
+ opts={...opts,...changes};g=begin(opts);selected=[];historyStack=[];
+ $('max').value=g.max;$('per').value=g.per;$('target').value=g.target;$('preset').disabled=g.max===1;
+ render();
+}
+function action(id){
+ const n=play(g,id,selected);if(n===g)return;
+ historyStack.push(g);if(historyStack.length>90)historyStack.shift();
+ g=n;if(id!=='reserve')selected=[];render();
+}
+function render(){
+ for(let mode of ['one','full'])$(mode).setAttribute('aria-pressed',g.mode===mode);
+ write('rule',g.mode==='one'?'起手发满，之后每动开始最多补 1 张。免费弃牌当下不补，整手换牌重新发满。':'对照试验。每动开始自动发到放不下，比较弃光普攻与整手换牌。');
+ write('title','第 '+(1+Math.floor((g.at-1)/g.per))+' 回合 · 第 '+(1+(g.at-1)%g.per)+' 动');
+ write('turn','本人本场第 '+g.at+' 动');
+ let used=weight(g.h),chosen=g.h.filter(c=>selected.includes(c.id)),free=cap-used;
+ $('meter').innerHTML=Array.from({length:6},(_,i)=>'<span class="'+(i>=used?'open':i<weight(chosen)?'marked':'held')+'"></span>').join('');
+ write('capacity','握牌灵感 '+used+' / 6　空余 '+free);
+ write('slots','同名上限 '+g.max+' 张');
+ $('cards').innerHTML=g.h.map(c=>{
+   let d=skills[c.k],sel=selected.includes(c.id);
+   let tag=sel?'已选':c.src==='袋'?'小包':c.at===g.at&&g.at>1?'新发':'拓本';
+   return '<button data-key="'+c.id+'" class="card '+(c.src==='袋'?'from':'')+'" style="--pigment:'+d.col+'" aria-pressed="'+sel+'">'+
+    '<div class="row"><span class="id">'+d.key+'</span><em>'+tag+'</em></div><i aria-hidden="true">'+d.stamp+'</i>'+
+    '<b>'+d.name+'</b><div class="low">灵感 '+d.cost+' <strong>'+'◆'.repeat(d.cost)+'</strong></div></button>';
+ }).join('')||'<div class="empty">手牌已空<br>仍可普攻或整手换牌</div>';
+ document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.key;
+   selected=selected.includes(i)?selected.filter(j=>j!==i):[...selected,i]; render();
+ });
+ write('selecthint',chosen.length?'已选 '+chosen.length+' 张，弃掉可腾出 '+weight(chosen)+' 点。'+(chosen.length>1?'打出时只选一张。':''):'点选拓本，单张可打出，多张可免费弃掉。');
+ write('drop',chosen.length?'免费弃 '+chosen.length+' 张':'弃掉所选');
+ $('use').disabled=chosen.length!==1;$('drop').disabled=!chosen.length;$('all').disabled=!g.h.length;
+ $('undo').disabled=!historyStack.length;
+ write('stock','余 '+g.supply+' / 2');
+ let target=skills[g.target];
+ $('slip').className=g.supply?'':'spent';
+ $('slip').innerHTML='<b>'+target.name+'</b><span>'+target.cost+' 点</span>';
+ $('reserve').disabled=!g.supply;$('reserve').setAttribute('aria-pressed',g.book);
+ write('reserve',!g.supply?'已经用尽':g.book?'撤销预约':'预约下一动');
+ let expected=free+(selected.length===1?weight(chosen):0);
+ let num=count(g.h,g.target)-(selected.length===1&&chosen[0].k===g.target?1:0);
+ let status=!g.supply?'普通发牌仍有机会抽到这个技能。':num>=g.max?'同名已满。先用掉或弃掉一张同名拓本。':
+  expected<target.cost?'还需腾出 '+(target.cost-expected)+' 点。'+(g.book?'放不下会改发普通牌，库存不减。':'可先预约，再弃牌或打出。'):
+  g.book?'下动优先发出，成功才扣 1 张。':'预约后占用下动的普通补牌机会。';
+ if(selected.length===1&&g.supply)status='打出所选后，'+status;
+ write('reason',status);
+ write('when','第 '+g.at+' 动　/　最近一次结算');write('last',g.log[0].msg);
+ $('log').innerHTML=g.log.map(l=>'<li><b>'+l.at+' 动</b>'+l.msg+'</li>').join('');
+}
+for(let id of ['drop','all','use','basic','replace','reserve'])$(id).onclick=()=>action(id);
+$('undo').onclick=()=>{if(historyStack.length){g=historyStack.pop();selected=[];render()}};
+$('reset').onclick=()=>restart();
+for(let mode of ['one','full'])$(mode).onclick=()=>{if(g.mode!==mode)restart({mode})};
+const seed=()=>Math.floor(Math.random()*2147483645)+1;
+$('again').onclick=()=>restart({seed:seed(),fixed:false,supply:g.supply});
+$('target').innerHTML=skills.map((v,i)=>'<option value="'+i+'">'+v.name+' · '+v.cost+' 点</option>').join('');
+$('max').onchange=()=>$('preset').disabled=$('max').value==='1';
+function change(fixed){
+ restart({max:+$('max').value,per:+$('per').value,target:+$('target').value,fixed,supply:2,seed:fixed?13109:seed()});
+ $('trials').open=false;window.scrollTo(0,0)
+}
+$('preset').onclick=()=>change(true);$('random').onclick=()=>change(false);
+const prob=[1,2,3].map(odds);
+$('odds').innerHTML=[...skills,{name:'四种都到手',cost:'—'}].map((s,i)=>'<tr class="'+(i===4?'recommend':'')+'"><td>'+s.name+'</td><td>'+s.cost+'</td>'+prob.map(a=>'<td>'+(a[i]*100).toFixed(1)+'%</td>').join('')+'</tr>').join('');
+restart({mode:'one',per:1,seed:13109,target:3,max:2,supply:2,fixed:true});
+
+</script></html>

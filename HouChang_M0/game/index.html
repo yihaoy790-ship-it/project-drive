@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>候场　·　末班车之前</title>
+<link rel="stylesheet" href="game.css">
+<body>
+<div id="home">
+ <div class="rail"><i></i>夜间运营　／　站内试行 <span>候场　　M0</span></div>
+ <div class="intro">
+  <div class="slug"><b></b>　午夜地铁　　地下二层</div>
+  <h1>候场</h1>
+  <p class="words">日光灯还亮着。<br>值班室里的钟已经停了。</p>
+  <div class="choices">
+   <button class="gold" id="start">进入值班室<span>→</span></button>
+   <button id="resume" disabled>载入节点<span>—</span></button>
+   <button id="pick">导入地图<span>JSON</span></button>
+  </div>
+  <p id="info" role="status"></p>
+ </div>
+ <footer><a href="../index.html" data-package>←　开发工作台</a><button data-do="help">操作说明</button></footer>
+</div>
+<div id="inplay" hidden>
+ <header><a class="brand" href="#" data-do="leave">候场</a><span class="sep">／</span><b id="place"></b><time id="clock"></time>
+  <button id="audio" data-do="sound">启声</button><button data-do="help">说明</button><button data-do="leave">大厅</button></header>
+ <main>
+  <div class="view">
+   <section id="stage">
+    <canvas id="grid" aria-label="可行动场景，金色三角表示面向"></canvas>
+    <div id="scene" hidden><img id="foe" alt="战斗试配立绘" src="../assets/foes/03.png" hidden><div id="digits"></div><div class="filmtext"><em id="sub"></em><h2 id="title"></h2></div></div>
+    <div id="fade"></div>
+   </section>
+   <div class="line"><i></i><span id="msg" aria-live="polite"></span></div>
+  </div>
+  <aside>
+   <div class="sceneInfo"><small id="subject">行动人</small><h3 id="name">许闻舟</h3><p id="summary"></p></div>
+   <div id="pad">
+    <div class="stationary"><b>体力</b><span class="track"><span id="bar"></span></span><output id="stam"></output></div>
+    <div class="ctrl">
+     <div id="arrows"></div>
+     <div class="keys">
+      <button data-cmd="probe">探查 <kbd>F</kbd></button><button data-cmd="use">交互 <kbd>E</kbd></button>
+      <button data-cmd="back">倒退 <kbd>X</kbd></button><button id="run" aria-pressed="false" data-do="run">奔跑 <kbd>⇧</kbd></button>
+     </div>
+    </div>
+    <p class="note">方向键或 WASD 移动。按住 C 转向，Shift 奔跑。触屏点方向盘中心切换转向。</p>
+   </div>
+   <div id="actions"></div>
+  </aside>
+ </main>
+ <details id="debug"><summary>制作校验</summary>
+ <div class="details"><pre id="log"></pre>
+  <div><label><input id="lines" type="checkbox"> 显示整数格</label>
+   <button data-do="download">导出状态快照</button>
+   <p>只导出调试数据，无法作为游戏存档载入。校验层包含未公开的角色与场景信息。</p></div></div>
+ </details>
+ <footer><span>试制地图　／　M0</span><span id="custom"></span></footer>
+</div>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+<dialog id="popup" aria-labelledby="dtitle"><h3 id="dtitle"></h3><div id="copy"></div><div id="decide"></div></dialog>
+<noscript>请使用启用 JavaScript 的浏览器打开本页。</noscript>
+<script src="../assets/catalog.js"></script>
+<script src="engine.js"></script>
+<script src="sample.js"></script>
+<script src="save.js"></script>
+<script src="paint.js"></script>
+<script src="../tools/skill_model.js"></script>
+<script src="duel.js"></script>
+<script src="play.js"></script>
+</body></html>

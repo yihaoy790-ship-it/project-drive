@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>候场 · 探查与交互试验</title>
+<style>
+:root{--p:#f5f1e7;--ink:#272a26;--muted:#676454;--line:#bdb7a5;--teal:#155447;--red:#952e20;--mono:ui-monospace,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#dbd7cf;color:var(--ink);font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(980px,100%);margin:clamp(0px,2vw,32px) auto;padding:clamp(15px,3.1vw,36px);background:var(--p);box-shadow:0 7px 32px #24251d28}
+header,.top,.bar,.opts,.buttons,.aux,footer,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:2px solid var(--ink);font:600 13px/1.6 var(--mono);padding-bottom:10px;letter-spacing:.1em}
+header b{color:var(--red);letter-spacing:.04em}
+.top{padding:20px 0 17px}
+h1{font-family:"Noto Serif CJK SC","Songti SC",serif;margin:0;font-size:clamp(25px,3.7vw,35px);letter-spacing:.06em;line-height:1.28}
+button{appearance:none;font:inherit;border:1px solid var(--line);color:inherit;background:#fffcf450;cursor:pointer;min-height:44px;padding:8px 15px;border-radius:2px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+@media (hover:hover){button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}}
+button[aria-pressed=true]{background:var(--ink);color:var(--p);border-color:var(--ink)}
+nav{display:flex;gap:0;white-space:nowrap}
+nav button{font-size:14px;min-width:90px;padding:6px 14px;min-height:38px}
+nav button+button{margin-left:-1px}
+#stage{background:#1c2827;color:#deded1;border:1px solid var(--ink)}
+.bar{font:13px/1.7 var(--mono);padding:9px 16px;background:#1d2625;letter-spacing:.06em}
+.bar span:last-child{color:#bec9bb}
+#view{display:block;width:100%;background:#232827;overflow:hidden}
+#report{min-height:86px;padding:15px 18px;display:grid;align-items:start;grid-template-columns:4em 1fr;gap:15px;background:#161c1b;border-top:1px solid #56615c}
+#event{font-weight:650;font-size:14px;letter-spacing:.06em;line-height:1.9;color:#c6b488}
+#say{font-family:"Noto Serif CJK SC","Songti SC",serif;line-height:1.75;letter-spacing:.04em;font-size:17px;white-space:pre-line}
+#input{margin-top:16px}
+.buttons{display:grid;grid-template-columns:1fr 1fr 1.24fr 1.24fr 1.1fr 1.14fr;gap:8px}
+.buttons button{font-weight:560;padding:9px 4px}
+.buttons kbd{font:12px var(--mono);opacity:.78;margin-left:.5em}
+#probe{background:var(--teal);border-color:var(--teal);color:white}
+#act{background:#31352f;border-color:#31352f;color:white}
+#eye[aria-pressed=true]{background:#354865;border-color:#354865;color:#f4f4ff}
+#list{display:flex;gap:7px;flex-wrap:wrap}
+#list button{padding:7px 15px;flex:auto}
+#list .escape{border-style:dashed;color:var(--muted);flex-grow:0}
+#list .accept{background:var(--red);color:white;border-color:var(--red)}
+#ended button{width:100%;background:var(--ink);color:var(--p)}
+#guide,.aux,footer{color:var(--muted);font-size:13px}
+#guide{margin:13px 0 16px}
+.aux{border-top:1px solid var(--line);padding:13px 0;flex-wrap:wrap;gap:9px 12px}
+.aux label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:34px}
+.aux input{accent-color:var(--teal);width:16px;height:16px;margin:0}
+.aux button{font-size:13px;min-height:34px;padding:5px 10px}
+details{border-block:1px solid var(--ink);margin:0}
+summary{cursor:pointer;font-size:14px;padding:11px 0;font-weight:600;letter-spacing:.025em}
+ol{margin:0 0 17px 0;padding-left:1.5em}
+li{padding:.35em .1em;font-size:14px;line-height:1.72}
+li::marker{color:var(--teal);font:600 14px var(--mono)}
+footer{align-items:flex-start;padding:15px 0 0;line-height:1.65}
+#toss{position:fixed;inset:0;z-index:10;background:#0e151378;display:grid;place-content:center;justify-items:center;color:white}
+#toss span{display:grid;place-items:center;background:radial-gradient(circle at 38% 23%,#e7d39f,#ac8a4d 62%,#70532b);border:5px double #6d552d;border-radius:50%;width:84px;height:84px;font:700 36px "Noto Serif CJK SC",serif;color:#614624;box-shadow:0 0 0 2px #c0a467,0 5px 15px #0005;animation:flip .72s ease-in-out}
+@keyframes flip{0%{transform:translateY(25px) rotateX(0)}50%{transform:translateY(-65px) rotateX(540deg)}100%{transform:rotateX(1080deg)}}
+@media(prefers-reduced-motion:reduce){#toss span{animation:none}}
+@media(max-width:760px){
+main{margin:0;min-height:100svh}
+header{font-size:11px}
+.top{gap:13px;flex-direction:column;align-items:stretch;padding:15px 0 12px}
+nav button{flex:1}
+.bar{font-size:12px;padding:8px 10px}
+#report{min-height:80px;gap:6px;padding:12px;grid-template-columns:3.8em 1fr}
+#say{font-size:15px}
+#event{font-size:13px}
+.buttons{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.buttons kbd{display:none}
+#input{margin-top:11px}
+.aux{gap:6px 12px}
+#guide{margin:10px 0 12px}
+#guide,.aux,footer{font-size:12px}
+#list button{font-size:14px;padding:7px 10px}
+}
+@media(max-width:375px){#report{display:block}#event{display:block;margin-bottom:3px}#say{font-size:14px}.bar{font-size:11px}.aux{justify-content:flex-start}}
+#fixtures{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px;border-block:1px solid var(--line);padding:12px 0}
+#fixtures label{display:flex;gap:6px;align-items:center;font:13px/1.4 system-ui,sans-serif;color:var(--muted)}
+select{height:38px;font:14px/1.5 system-ui,sans-serif;padding:3px 6px;color:var(--ink);background:#faf7ed;border:1px solid var(--line);border-radius:2px}
+#join{accent-color:var(--teal);width:17px;height:17px}
+#joinwrap{min-height:32px}
+#walker{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#walker button{font-size:22px;min-height:46px;padding:1px 3px}
+#walker #backstep{font-size:15px;background:#dcdaca}
+#turn[aria-pressed=true]{background:#763822;border-color:#763822}
+.experiment #stage{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(220px,1fr)}
+.experiment .bar{grid-column:1/-1;border-bottom:1px solid #4c5b55}
+.experiment #report{display:block;padding:22px;border-top:0;border-left:1px solid #4c5b55}
+.experiment #event{display:block;margin-bottom:12px}
+.experiment #view{align-self:center}
+.experiment #input:not(.choosing){display:grid;grid-template-columns:1fr 1.5fr;gap:18px}
+.experiment #basic{grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:6px}
+.experiment #basic button{grid-column:span 2}
+.experiment #basic #turn,.experiment #basic #eye{grid-column:span 3}
+.experiment #left,.experiment #right,.experiment #matewrap{display:none}
+#list{min-height:44px}
+#list .previous{flex:0 1 auto}
+.experiment .aux{justify-content:space-between}
+@media(max-width:760px){
+ .experiment #stage{display:block}
+ .experiment #report{border-top:1px solid #56615c;border-left:none;min-height:75px;padding:10px 13px}
+ .experiment #event{margin-bottom:0;display:inline;margin-right:.7em}
+ .experiment #say{font-size:15px;line-height:1.6}
+ .experiment #view{max-height:40vh}
+ nav button{min-width:0;padding:6px 8px}
+ #fixtures{margin:0 0 10px;gap:8px;padding:8px 0}
+ #fixtures label{display:grid;gap:4px;flex:auto;font-size:12px}
+ #fixtures #joinwrap{display:flex;gap:5px}
+ #fixtures select{padding-inline:4px;width:100%;font-size:14px}
+ .experiment #input:not(.choosing){grid-template-columns:1.45fr 1fr;gap:9px}
+ .experiment #basic{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5px}
+ .experiment #basic #eye,.experiment #basic #turn,.experiment #basic #select{grid-column:span 1;font-size:14px}
+ .experiment #basic #turn{grid-column:1/-1}
+ #walker button{min-height:44px}
+ .experiment #basic button{font-size:15px;min-height:44px;padding:4px 1px}
+ .experiment #basic #probe{grid-column:1}
+ .experiment #basic #act{grid-column:2}
+ .experiment #basic #select{grid-row:2;grid-column:2}
+ #walker #backstep{font-size:14px}
+ .top h1{font-size:25px}
+}
+@media(max-width:360px){.experiment #basic #turn,.experiment #basic #eye,.experiment #basic #select,#walker #backstep{font-size:13px}.experiment .bar{letter-spacing:0;padding-inline:7px;font-size:11px}#fixtures{gap:5px}#fixtures select{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>候场　／　空间试验</span><b>规范 06　·　V0.3</b></header>
+<div class="top"><h1>探查与交互试验</h1>
+<nav aria-label="切换场景"><button id="lab" aria-pressed="true">八向场地</button><button id="hall" aria-pressed="false">站厅</button><button id="tunnel" aria-pressed="false">地下通道</button></nav></div>
+<div id="fixtures" role="group" aria-label="八向场地试验布置">
+ <label>场地<select id="preset"><option value="plaza">大广场</option><option value="desk">检票台 · 2×2</option><option value="path">斜路</option><option value="gate">侧门</option></select></label>
+ <label id="sidewrap">侧位<select id="side"><option value="a">东侧</option><option value="b">南侧</option></select></label>
+ <label id="obwrap">布置<select id="ob"><option value="open">空地</option><option value="pillar">立柱</option><option value="glass">玻璃</option><option value="friend">同伴</option><option value="cut">残格</option></select></label>
+ <label id="joinwrap" hidden><input type="checkbox" id="join">共用面板</label>
+</div>
+<section id="stage" aria-label="试验场景">
+<div class="bar"><span id="where"></span><span id="sight"></span></div>
+<svg id="view" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" role="img" aria-label="玩家面对前方，左右键切换站位"></svg>
+<div id="report" role="status" aria-live="polite"><span id="event"></span><span id="say"></span></div>
+</section>
+<div id="input">
+<div id="walker" aria-label="逐步移动与转向">
+ <button data-m="-1,-1" aria-label="西北">↖</button><button data-m="0,-1" aria-label="北">↑</button><button data-m="1,-1" aria-label="东北">↗</button>
+ <button data-m="-1,0" aria-label="西">←</button><button id="backstep">倒退</button><button data-m="1,0" aria-label="东">→</button>
+ <button data-m="-1,1" aria-label="西南">↙</button><button data-m="0,1" aria-label="南">↓</button><button data-m="1,1" aria-label="东南">↘</button>
+</div>
+<div id="basic" class="buttons">
+<button id="left">← 左移<kbd>A</kbd></button><button id="right">右移 →<kbd>D</kbd></button>
+<button id="turn" aria-pressed="false">只转身</button><button id="eye" aria-pressed="false">灵视<kbd>V</kbd></button>
+<button id="probe">探查<kbd>E</kbd></button><button id="act">交互<kbd>F</kbd></button><button id="select">选面<kbd>R</kbd></button>
+</div>
+<div id="list" hidden></div>
+<div id="ended" hidden><button id="restart">重新开始试验</button></div>
+</div>
+<p id="guide">左右移动只切换试验站位，始终面朝画面上方。探查可直接触碰眼前物件。选面可主动查看其他能碰到的地方。</p>
+<div class="aux">
+<label id="matewrap"><input type="checkbox" id="mate">同伴站在门前</label>
+<label><input type="checkbox" id="audioOpt" checked>接触声音</label>
+<button id="reset">重置试验</button></div>
+<details id="verify"><summary>验收步骤　·　含发现条件</summary>
+<ol>
+<li><b>广场。</b> 起点面朝东南。先探查铜片，再用「交互」按下。保持朝向倒退，再探查，铜片已经够不到了。重置后交替在东侧或南侧放柱子、玻璃、同伴、残格，检查灵视能否越过遮挡。</li>
+<li><b>目标改变。</b> 重置后在广场按「交互」，先不按铜片，把空地改为立柱。原来的选择应失效。移开柱子再探查，铜片仍是原来的状态。</li>
+<li><b>检票台。</b> 2×2 玩家朝东北。先选面，再给左侧加柱，只有左边一片够不到。勾选「共用面板」后，多个位置只出现一项。探查一次、按一次，核对只改变一次。</li>
+<li><b>斜路。</b> 面朝东北的残格。探查扑空，交互也不会替你捡起钥匙。用「选面」主动拿取脚边的钥匙。原地转向东南即可沿路斜走。</li>
+<li><b>侧门。</b> 先斜向探查门，经「选面」拿钥匙，再选门锁开锁。对门按「交互」开门。尝试向东南斜走，再向东一步、向南一步正穿门槛。</li>
+
+<li><b>墙面记忆。</b> 重置后，在站厅 01 探查。右移两次，在 03 再探查。两处属于同一面墙。</li>
+<li><b>独立暗格。</b> 站厅 02 先选面再取消。开启灵视后探查墙面，再选面。暗格可以独立探查并取物。</li>
+<li><b>门和脚下。</b> 在 04 探查门，再用「选面」选择脚边的钥匙，再通过「交互」取走。试着让同伴站到门前，比较可触目标。移开同伴再开锁、开门。</li>
+<li><b>隔着玻璃。</b> 在 05 选面。能看见的药瓶未必拿得到。</li>
+<li><b>普通搜查。</b> 在 06 交互，选搜查。每次重置试验前只判定一次。若有物品，分次取走。</li>
+<li><b>连续搜查。</b> 切换至地下通道。比较相邻位置，试着在 03 连续执行三次「交互 → 搜查」。取消未执行的选择不打断，移动或另做探查会中断。第三次成功后试验结束，不模拟追逐。</li>
+</ol></details>
+<footer>场地与障碍选项只供试验，切换布置会收起未执行的选择。切换站厅和地下通道保留墙面、暗格和柜内记录，中断连续搜查。切换八向试验的场地会恢复该场地的初始状态。此处不结算战斗、追逐、倒计时或存档。</footer>
+</main>
+<div id="toss" role="status" aria-label="抛掷硬币" hidden><span>候</span></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let station,x,vision,info,streak,active,done,busy,context;
+const zero=()=>({wall:0,known:false,slit:0,paper:true,key:false,locked:true,door:false,cab:null});
+function say(tag,line){$('event').textContent=tag;$('say').textContent=line}
+function sound(kind='tap'){
+ if(!$('audioOpt').checked)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  context=context||new AC();if(context.state==='suspended')context.resume().catch(()=>{});
+  const ctx=context,start=ctx.currentTime;
+  const tones={tap:[146],echo:[148,160,92,94],metal:[450,211],glass:[1130],soft:[72],coin:[1090,1630]}[kind];
+  const lag=kind==='echo'?[0,.17,.64,.88]:[0,.115];
+  tones.forEach((f,i)=>{
+   const at=start+lag[i],o=ctx.createOscillator(),g=ctx.createGain();
+   o.type=kind==='soft'?'triangle':'sine';o.frequency.setValueAtTime(f,at);
+   o.frequency.exponentialRampToValueAtTime(f*(kind==='glass' ? .91 : .68),at+.14);
+   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.12,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+.22);
+   o.connect(g).connect(ctx.destination);o.start(at);o.stop(at+.23)
+  })
+ }catch{}
+}
+function draw(){
+ const lab=station==='lab';
+ document.querySelector('main').classList.toggle('experiment',lab);
+ for(const id of ['lab','hall','tunnel'])$(id).setAttribute('aria-pressed',String(station===id));
+ $('fixtures').hidden=$('turn').hidden=!lab;
+ $('walker').hidden=!lab||active||done;
+ $('guide').textContent=lab?'箭头每次走一步。开启「只转身」后用箭头转向。脚下物件请用「选面」。键盘按小键盘方位移动，5 倒退，T 切换转身。':'左右键切换试验站位，每次重新面向墙。探查直接触碰眼前物件，「选面」可主动选择其他位置。';
+ if(lab){drawLab();return}
+ $('view').setAttribute('aria-label','玩家面对前方，左右键切换试验站位');
+ $('mate').disabled=station==='tunnel'||done;
+ const isH=station==='hall',cx=x*150+75,sc=$('view');
+ const width=window.innerWidth<=520?450:window.innerWidth<=760?650:900;
+ sc.setAttribute('viewBox',[Math.max(0,Math.min(900-width,cx-width/2)),0,width,310].join(' '));
+ const parts=[],s=v=>parts.push(v);
+ const box=(a,b,w,h,fill,extra='')=>s('<rect x="'+a+'" y="'+b+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+extra+'/>');
+ const line=(d,color,w=1,fill='none',op=1)=>s('<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" fill="'+fill+'" opacity="'+op+'"/>');
+ const oval=(a,b,c,d,f)=>s('<ellipse cx="'+a+'" cy="'+b+'" rx="'+c+'" ry="'+d+'" fill="'+f+'"/>');
+ s('<defs><linearGradient id="f" x1="0" x2="0" y2="1"><stop stop-color="#363f3b"/><stop offset="1" stop-color="#68726b"/></linearGradient><linearGradient id="con" x1="0" x2=".12" y2="1"><stop stop-color="#555d54"/><stop offset=".43" stop-color="#a1a594"/><stop offset="1" stop-color="#6d7568"/></linearGradient><linearGradient id="vignette" x1="0" x2="0" y2="1"><stop stop-color="#050f14" stop-opacity=".72"/><stop offset=".42" stop-color="#0e1c1b" stop-opacity="0"/><stop offset=".9" stop-color="#08120f" stop-opacity=".12"/><stop offset="1" stop-color="#071510" stop-opacity=".58"/></linearGradient><linearGradient id="t" x1="0" x2=".15" y2="1"><stop stop-color="#231e21"/><stop offset=".48" stop-color="#633e40"/><stop offset="1" stop-color="#352129"/></linearGradient><pattern id="grit" width="131" height="131" patternUnits="userSpaceOnUse"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter><rect width="131" height="131" opacity=".27" filter="url(#noise)"/></pattern></defs>');
+ box(0,0,900,310,'url(#f)');box(0,0,900,213,isH?'url(#con)':'url(#t)');
+ for(let j=0;j<14;j++){let t=j*75;line('M'+t+' 213l'+(t-450)*.14+' 97','#262f2c',1.3)}
+ for(const y of [226,250,287])line('M0 '+y+'H900','#2a3531',1.5);
+ if(!isH&&!vision){
+  box(0,0,900,213,'url(#con)');box(0,196,900,17,'#32433e');
+  for(let j=0;j<7;j++)line('M'+(j*150)+' 0v196','#34453c',1);
+ }else if(isH){
+  box(0,49,900,8,'#345854');box(0,60,900,2,'#385654');box(0,196,900,17,'#32433e');
+  for(let j=0;j<20;j++){box((j*97)%892,63,1+(j%4),26+(j*11)%87,'#252c2614')}
+  for(let j=0;j<=3;j++){line('M'+(150*j)+' 0v196','#3d554e',1);line('M'+(150*j+2)+' 0v196','#bac0b13d',1.5)}
+  for(let j=0;j<6;j++){const u=29+j*74;line('M'+u+' 194l20 -3 8 -8 9 1','#36423e',1,'none',.5)}
+  line('M48 0l24 34 -8 19 18 3 7 18 16 6 8 16 -11 15 15 5 -9 33 M113 96l19 7 7 -10','#3d443d',1.4,'none',.75);
+  line('M376 196l-8 -36 -11 -8 8 -26 23 -17 3 -22 M365 126l-28 -5 -3 -15','#4b5348',1.6);
+  if(info.known){box(186,106,76,38,'#302b2a44','stroke="'+(vision?'#abcbbe':'#596455')+'" stroke-width="2"');line('M187 108l73 33m-74 0 73 -32',vision?'#83a69a':'#617462',1)}
+  box(458,21,134,192,'#182623');box(463,25,124,188,'#344943');
+  if(!info.door){
+   box(470,31,110,179,'#50635a','stroke="#1e2828" stroke-width="3"');box(484,49,82,43,'#232a28','stroke="#7b897b" stroke-width="3"');
+   for(let i=0;i<4;i++)box(485,53+i*9,80,2,'#48554d');
+   box(481,167,88,32,'#414f48','stroke="#788275"');box(548,121,24,5,'#b4ae91');
+   box(561,130,10,13,info.locked?'#a78350':'#374038','rx="2"');oval(566,135,1.8,2.5,'#151b18');
+  }else{box(469,28,112,185,'#131d1c');line('M472 29L493 42V201L472 211Z','#232e29',2,'#414e48')}
+  box(605,44,141,131,'#394543');box(614,54,123,111,'#172927');box(616,122,120,6,'#6e7567');
+  box(671,90,10,13,'#b5c8b6');box(664,100,24,22,'#a88a5d','rx="3"');box(665,105,22,10,'#e3ddc5');
+  box(613,53,124,111,'#87bfca33','stroke="#acb7aa" stroke-width="2"');
+  line('M620 128l43 -70m-25 95 53 -93m4 100 39 -67','#afc7bf',6,'none',.26);
+  box(770,22,111,191,'#2a3333');box(772,23,105,186,'#666f65','stroke="#26302d" stroke-width="3"');
+  for(let i=0;i<3;i++){let y=34+i*55;box(780,y,90,50,'#778075','stroke="#35413a" stroke-width="2"');box(811,y+9,28,9,'#bdbaa4','stroke="#404c43"');box(805,y+26,40,6,'#303934')}
+  for(let u of [110,376,622,775]){box(u,3,89,15,'#101717');box(u+4,9,81,6,'#e6e2c4')}
+  if(!info.key){s('<circle cx="560" cy="241" r="5" fill="none" stroke="#d7b979" stroke-width="2.5"/>');line('M565 242l13 5m-3 -2l-2 5m-3 -7l-1 4','#d7b979',3)}
+ }else{
+  for(let i=-3;i<42;i++){
+   const u=i*24+Math.sin(i*13)*10;
+   line('M'+u+' -20q-48 43 0 92t-2 150','#18191ccc',12,'none',.73);
+   line('M'+(u+5)+' -20q-48 43 0 92t-2 150','#a06b62',4,'none',.6);
+   line('M'+(u+11)+' -20q-48 43 0 92t-2 150','#c08a7f',1.4,'none',.47)
+  }
+  for(let i=0;i<19;i++){let a=70+Math.sin(i*3.56)*37;line('M0 '+a+'C166 '+(a+100)+' 242 '+(a-79)+' 465 '+(a+22)+'S750 '+(a-68)+' 920 '+a,i%3?'#250f14':'#ba8176',1.8,'none',.47)}
+  box(0,196,900,17,'#291e20c7')
+ }
+ if(isH&&$('mate').checked){
+  oval(526,224,26,7,'#17201baf');
+  line('M510 162L508 220L521 221L527 179L533 221L544 221L540 162Z','#191e20',2,'#2c3134');
+  line('M496 165L501 127Q524 108 548 131L555 169L544 173L541 154L545 185L506 184L509 152L505 172Z','#1c2322',2,'#776054');
+  oval(525,108,15,20,'#b5a496');line('M508 109Q505 81 526 85Q548 84 541 113L532 101L519 104L516 99Z','#242923',2,'#31312d')
+ }
+ box(0,0,900,310,'url(#vignette)');box(0,0,900,310,'url(#grit)');
+ if(vision)box(0,0,900,310,'#526e9d33');
+ s('<g transform="translate('+cx+' 0)">');
+ oval(0,292,29,7,'#0c100e92');
+ line('M-14 261L-14 293L-4 293L0 267L5 293L14 293L14 261Z','#141b1c',2,'#343938');
+ line('M-23 269L-22 240Q-16 229 0 227Q16 229 22 240L23 269L17 271L13 251L17 275L-16 275L-13 246L-17 271Z','#141a1c',2,'#3c4c51');
+ line('M-21 245L-19 238L-8 233M20 244L15 237L7 233','#859396',2);
+ line('M-16 224Q-19 200 -6 201L-10 196L2 200Q16 194 18 209L22 207L18 218L21 224L15 220L15 229L9 226L7 234L-6 231L-13 234L-13 226L-19 230Z','#121819',1.8,'#242629');
+ line('M-13 215Q-16 206 0 203M3 203Q17 201 15 214M-3 207Q-11 212 -9 223','#50575c',1.7);
+ s('</g>');sc.innerHTML=parts.join('');
+ put('where',(isH?'站厅':'地下通道')+'　／　站位 0'+(x+1));
+ put('sight',vision?'灵视已开启':'普通视角');
+ $('hall').setAttribute('aria-pressed',String(isH));$('tunnel').setAttribute('aria-pressed',String(!isH));$('eye').setAttribute('aria-pressed',String(vision));
+}
+function put(id,t){$(id).textContent=t}
+function base(){
+ $('walker').hidden=station!=='lab'||done;
+ $('input').classList.remove('choosing');
+ active=false;$('list').replaceChildren();$('list').hidden=true;$('basic').hidden=done;$('ended').hidden=!done;
+}
+function finish(label,line,noise){
+ base();say(label,line);if(noise)sound(noise);draw()
+}
+function cancel(){finish('收手','你收回了手。')}
+function menu(label,prompt,opts,back=null){
+ $('walker').hidden=true;
+ $('input').classList.add('choosing');
+ active=true;say(label,prompt);$('basic').hidden=true;$('list').hidden=false;
+ const root=$('list');root.replaceChildren();
+ const links=back?[['返回',back,'previous']]:[];
+ for(const [name,f,cl] of [...opts,...links,['取消',cancel,'escape']]){
+  const b=document.createElement('button');
+  b.textContent=name;b.className=cl||'';b.onclick=()=>{if(!busy&&!done&&b.isConnected)f()};root.appendChild(b);
+ }
+}
+function choose(t){
+ menu('选面',titles[t],[['探查',()=>probe(t)],['交互',()=>act(t,true)]],pick)
+}
+const titles={concrete:'水泥墙',wall:'水泥墙',slit:'暗格',door:'铁门',lock:'门锁',key:'脚边的钥匙',window:'玻璃',cab:'铁皮柜',meat:'肉壁',ground:'脚下的地面',friend:'同伴'};
+function options(){
+ let a=[];
+ if(station==='tunnel')a=vision?['meat']:['concrete'];
+ else if(x<3){a=['wall'];if(x===1&&info.known)a.push('slit')}
+ else if(x===3){a=$('mate').checked?['friend']:['door','lock'];if(!info.key)a.push('key')}
+ else if(x===4)a=['window'];
+ else a=['cab'];
+ a.push('ground');return a
+}
+function pick(){menu('选面','你想碰哪里？',options().map(t=>[titles[t],()=>choose(t)]))}
+function valid(t){if(options().includes(t))return true;finish('收手','原先的位置已经够不到了。');return false}
+function probe(t){
+ if(!valid(t))return;
+ streak=0;
+ if(t==='wall'){
+  info.wall++;
+  const echo=info.wall===2;
+  let msg=echo?'你把手收了回来。咚。咚。':'声音很闷。实心的。';
+  if(x===1&&vision&&!info.known){info.known=true;msg+=' 指甲沿着接缝划了一圈。有一小块能往里推。'}
+  finish('探查',msg,echo?'echo':'tap');return
+ }
+ if(t==='slit')info.slit++;
+ const r={
+   slit:[info.paper?'手指碰到纸的折角。':'里面只剩下墙灰。','soft'],
+   concrete:['声音很闷。实心的。','tap'],
+   ground:['鞋底蹭过一层薄灰。','tap'],
+   door:[info.door?'门敞着，门扇抵在墙上。':info.locked?'把手只动了半寸。门锁着。':'锁舌已经缩回去了。','metal'],
+   lock:[info.locked?'是把旧锁。锁孔朝着你。':'锁已经开了。','metal'],
+   key:['一把黄铜钥匙，齿缝里嵌着灰。','metal'],
+   friend:['同伴挡在门前，肩膀挨着你的袖子。','soft'],
+   window:['隔着玻璃能看见一只药瓶。指头只碰到了凉玻璃。','glass'],
+   cab:['铁皮柜有三只抽屉。','metal'],
+   meat:['掌心贴上去，能感到细微的颤动。','soft']
+ }[t];
+ finish('探查',...r)
+}
+function acted(t,f){if(!valid(t))return;streak=0;f()}
+function attack(t){
+ menu('确认','要攻击'+titles[t]+'吗？',[['发起攻击',()=>acted(t,()=>finish('接战','已选定'+titles[t]+'。此处交给门锁战斗，试验不结算战果。','metal')),'accept']])
+}
+function usekey(t){
+ acted(t,()=>{
+  if(!info.key)return finish('门锁','身上没有配得上的钥匙。','metal');
+  info.locked=false;finish('开锁','锁舌缩了回去。门还关着。','metal')
+ })
+}
+function searchMeat(){
+ if(!valid('meat'))return;
+ streak++;
+ if(x===2&&streak===3){
+  done=true;finish('追逐','手指陷了进去，摸到一截残颅。库什纳追了上来。','echo');return
+ }
+ finish('搜查','恶心的肉，我不知道刚才为什么想要伸手进去。','soft')
+}
+function searchCab(){
+ acted('cab',()=>{
+  if(info.cab!==null){showCab();return}
+  busy=true;info.cab=Math.random()<.5?2:0;
+  $('toss').hidden=false;$('list').hidden=true;sound('coin');
+  setTimeout(()=>{busy=false;$('toss').hidden=true;showCab()},830)
+ })
+}
+function showCab(){
+ if(!info.cab){finish('柜内','空无一物。');return}
+ menu('柜内','抽屉里有 '+info.cab+' 卷绷带。',[['取一卷',()=>acted('cab',()=>{
+   if(info.cab>0)info.cab--;finish('拿取','收起一卷绷带。抽屉里还剩 '+info.cab+' 卷。','soft')
+ })]])
+}
+function act(t,chosen=false){
+ if(!valid(t))return;
+ const a=[];
+ const add=(label,fn)=>a.push([label,()=>acted(t,fn)]);
+ if(t==='wall'||t==='concrete')return finish('交互','这里没有可以直接操作的东西。');
+ if(t==='key')add('拿取钥匙',()=>{info.key=true;finish('拿取','你收起了钥匙。','metal')});
+ if(t==='slit')add('打开暗格',()=>{
+  if(!info.paper)return finish('暗格','里面已经空了。','soft');
+  menu('暗格','里面有一张对折的纸。',[['取出纸条',()=>acted(t,()=>{info.paper=false;finish('纸条','「交接班时请不要敲墙。」','soft')})]])
+ });
+ if(t==='door'){
+  add(info.door?'关门':'开门',()=>{
+   if(info.locked)return finish('铁门','门锁着。','metal');
+   info.door=!info.door;finish('铁门',info.door?'门开了。你还站在原地。':'门重新合上了。','metal')
+  });
+  if(info.locked)a.push(['用钥匙开锁',()=>usekey(t)]);
+  a.push(['攻击门',()=>attack(t)])
+ }
+ if(t==='lock'){
+  if(info.locked)a.push(['用钥匙开锁',()=>usekey(t)]);
+  a.push(['攻击锁',()=>attack(t)])
+ }
+ if(t==='friend')add('交谈',()=>finish('同伴','「再等一会儿。我好像听见有人在敲门。」'));
+ if(t==='window')add('轻敲',()=>finish('玻璃','药瓶纹丝不动。','glass'));
+ if(t==='cab')a.push([info.cab===null?'搜查':'查看柜内',searchCab]);
+ if(t==='meat')a.push(['搜查',searchMeat]);
+ if(!a.length){finish('交互','这里没有可以直接操作的东西。');return}
+ menu('交互',titles[t],a,chosen?()=>choose(t):null)
+}
+
+const wind={'0,-1':'北','0,1':'南','1,0':'东','-1,0':'西','1,1':'东南','-1,-1':'西北','1,-1':'东北','-1,1':'西南'};
+const eq=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1];
+const add=([a,b],[dx,dy])=>[a+dx,b+dy];
+const contains=(list,p)=>list.some(q=>eq(q,p));
+const coord=p=>'（'+p.join('，')+'）';
+const pads=[[4,2],[5,2],[5,3]];
+const names={plaza:'大广场',gate:'侧门',desk:'检票台',path:'斜路'};
+const fixtures={plaza:[[7,6],[6,7]],gate:[[7,6],[6,7]],desk:[[3,2],[5,4]],path:[[7,6],[6,5]]};
+const labNames={floor:'前方地面',here:'脚下的地面',key:'脚边的钥匙',panel:'金属面板',a:'白瓷片',b:'铜片',c:'铁片',pad:'铜片',door:'铁门',lock:'门锁',friend:'同伴',glass:'玻璃',pillar:'石柱'};
+let L;
+function layout(){
+ const mode=$('preset').value,desk=mode==='desk',lane=mode==='path';
+ L={mode,rect:desk?[0,0]:[2,3],w:desk?2:1,pos:desk?[3,3]:[6,6],d:(desk||lane)?[1,-1]:[1,1],
+    turn:false,key:false,lock:true,open:false,buttons:new Set(),side:0,block:'open',joined:false};
+ $('sidewrap').hidden=$('obwrap').hidden=lane;
+ $('joinwrap').hidden=!desk;$('join').checked=false;$('side').value='a';$('ob').value='open';
+ $('side').options[0].textContent=desk?'左侧':'东侧';$('side').options[1].textContent=desk?'右侧':'南侧';
+ vision=false;
+ finish('站定',{plaza:'喷泉的水声时断时续。地砖上积了一层薄灰。',gate:'铁门在风里轻轻磕着门框。',desk:'检票台前，几块旧踏板嵌在地上。',path:'路面朝东南斜伸进雾里。沟底传来水声。'}[mode])
+}
+function occupy(p=L.pos){
+ const a=[];
+ for(let u=0;u<L.w;u++)for(let v=0;v<L.w;v++)a.push(add(p,[u,v]));
+ return a
+}
+function spot(p){
+ const [i,j]=p,[a,b]=L.rect;
+ if(i<a||i>a+8||j<b||j>b+6)return 'out';
+ if(L.mode==='path'){
+  const k=Math.abs(i-j);return k>2?'out':k===2?'cut':'open'
+ }
+ if(L.mode==='plaza'){
+   // 泉池占地在制图时已换成完整格与残格。缩放和贴图不改变触及。
+   if(i===10&&(j===4||j===5))return 'out';
+   if((i===9&&j>=3&&j<=6)||(i===10&&[3,6,7].includes(j)))return 'cut'
+ }
+ if(eq(p,fixtures[L.mode][L.side]))return L.block;
+ return 'open'
+}
+const complete=p=>!['out','cut'].includes(spot(p));
+const clear=p=>spot(p)==='open';
+function gateAt(a,b){
+ return L.mode==='gate'&&a[0]===7&&b[0]===7&&Math.min(a[1],b[1])===6&&Math.max(a[1],b[1])===7
+}
+function edgesOf(p,d){
+ if(!d[0]||!d[1])return [[p,add(p,d)]];
+ const [m,n]=sides(p,d),q=add(p,d);
+ return [[p,m],[p,n],[m,q],[n,q]]
+}
+function sides(p,d){return [add(p,[d[0],0]),add(p,[0,d[1]])]}
+function labStep(d,reverse=false){
+ if(active||station!=='lab')return;
+ if(!reverse)L.d=d;
+ if(L.turn&&!reverse){finish('转身','面朝'+wind[d]+'，脚下没有移动。');return}
+ const target=add(L.pos,d),both=d[0]&&d[1];
+ const footprint=occupy(target);
+ if(footprint.some(q=>!clear(q))||both&&sides(L.pos,d).some(p=>occupy(p).some(q=>!clear(q)))){
+  finish('止步','从这里走不过去。');return
+ }
+ if(occupy().some(p=>edgesOf(p,d).some(([r,q])=>gateAt(r,q)))&&(!L.open||both)){
+   finish('止步',L.open?'你碰到了门框。':'门还关着。','metal');return
+ }
+ L.pos=target;
+ finish(reverse?'倒退':'移动',reverse?'你退了一步，仍面朝'+wind[L.d]+'。':'你往'+wind[L.d]+'走了一步。')
+}
+function itemAt(p){
+ if(L.mode==='plaza'&&eq(p,[7,7]))return 'pad';
+ if(L.mode==='desk'){
+  const i=pads.findIndex(q=>eq(q,p));if(i>=0)return L.joined?'panel':['a','b','c'][i]
+ }
+ if(['path','gate'].includes(L.mode)&&!L.key&&eq(p,[6,6]))return 'key';
+ return null
+}
+// 分别检验前方每条接触路径。侧位不直接列入候选，也不要求整个身体能走到目标格。
+function selection(){
+ const self=occupy(),[dx,dy]=L.d,front=[],under=[];
+ for(const p of self){
+  const q=add(p,L.d);
+  if(contains(self,q))continue;
+  const side=dx&&dy?sides(p,L.d):[];
+  const edges=edgesOf(p,L.d);
+  const direct=edges.find(([a,b])=>eq(a,p)&&gateAt(a,b));
+  const end=edges.find(([a,b])=>eq(b,q)&&gateAt(a,b));
+  const loc=(q[1]-L.pos[1]-(L.w-1)/2)*dx-(q[0]-L.pos[0]-(L.w-1)/2)*dy;
+  const push=(id,rank=1,point=q)=>front.push({id,point,rank,loc});
+  if(direct){push('door',0,p);push('lock',.1,p);continue}
+  if(side.some(c=>!clear(c))||!complete(q))continue;
+  if(end){push('door',0);push('lock',.1);continue}
+  const thing=spot(q);
+  if(thing!=='open'){push(thing,0);continue}
+  const id=itemAt(q);
+  if(id)push(id);
+  push('floor',2)
+ }
+ front.sort((a,b)=>a.rank-b.rank||Math.abs(a.loc)-Math.abs(b.loc)||a.loc-b.loc);
+ for(const p of self){const id=itemAt(p);if(id)under.push({id,point:p,foot:true})}
+ under.push({id:'here',point:L.pos,foot:true});
+ const seen=new Set(),all=[];
+ for(const t of [...front,...under]){
+   if(!seen.has(t.id)){seen.add(t.id);all.push({...t,mark:t.id+'@'+t.point.join(',')})}
+ }
+ return {all,first:all.find(t=>!t.foot)}
+}
+function labName(t){
+ if(t.id==='key'&&!t.foot)return '黄铜钥匙';
+ return labNames[t.id]
+}
+function lockTarget(t,fn){
+ if(!t){finish('扑空','手伸过去，什么也没碰到。');return}
+ if(!selection().all.some(q=>q.mark===t.mark)){finish('收手','原来的位置已经够不到了。');return}
+ fn()
+}
+function labList(){
+ menu('选面','你想碰哪里？',selection().all.map(t=>[labName(t),()=>labChoose(t)]))
+}
+function labChoose(t){
+ lockTarget(t,()=>menu('选面',labName(t),[['探查',()=>labProbe(t)],['交互',()=>labAct(t,true)]],labList))
+}
+function labProbe(t){
+ lockTarget(t,()=>{
+  const hard={floor:'指尖碰到了冰凉的水泥。',here:'鞋底蹭过一层薄灰。',pillar:'石柱的表面粗糙，嵌着一些砂砾。',glass:'指尖印在了凉玻璃上。',friend:'同伴的衣袖擦过你的手背。',door:L.open?'门扇敞着。':L.lock?'门上的锁还扣着。':'锁已打开，门仍关着。',lock:L.lock?'一把黄铜挂锁。':'锁舌已经缩回去了。',key:'一把带着锈斑的黄铜钥匙。'};
+  const pressed=L.buttons.has(t.id);
+  const msg=hard[t.id]||(pressed?labName(t)+'已经陷进地面，边缘露出一道窄缝。':'手指轻轻一碰，'+labName(t)+'晃了晃。下面似乎有根弹簧。');
+  finish('探查',msg,['floor','here','pillar'].includes(t.id)?'tap':t.id==='friend'?'soft':t.id==='glass'?'glass':'metal')
+ })
+}
+function labAct(t,fromList=false){
+ lockTarget(t,()=>{
+  const options=[],id=t.id;
+  const offer=(label,fn)=>options.push([label,()=>lockTarget(t,fn)]);
+  if(id==='door'||id==='lock'){
+   if(id==='door')offer(L.open?'关门':'开门',()=>{
+    if(L.lock){finish('铁门','门锁着。','metal');return}
+    L.open=!L.open;finish('铁门',L.open?'门开了。你还站在原地。':'门重新合上。','metal')
+   });
+   if(L.lock)offer('用钥匙开锁',()=>{
+     if(!L.key){finish('门锁','身上没有配得上的钥匙。');return}
+     L.lock=false;finish('开锁','锁舌缩了回去。门还关着。','metal')
+   });
+   offer(id==='door'?'攻击门':'攻击锁',()=>menu('确认','要攻击'+labName(t)+'吗？',[['发起攻击',()=>lockTarget(t,()=>finish('接战','已选定'+labName(t)+'。试验止于发起攻击。','metal')),'accept']],()=>labAct(t,fromList)))
+  }
+  if(id==='key')offer('拿取钥匙',()=>{L.key=true;finish('拿取','你收起了黄铜钥匙。','metal')});
+  if(id==='friend')offer('交谈',()=>finish('同伴','「你也听见那声响了？」'));
+  if(id==='glass')offer('轻敲',()=>finish('玻璃','清脆的声音传出去很远。','glass'));
+  if(['panel','pad','a','b','c'].includes(id)){
+    offer('按下'+labName(t),()=>{
+      const was=L.buttons.has(id);
+      if(was)L.buttons.delete(id);else L.buttons.add(id);
+      finish('交互',was?'咔。'+labName(t)+'弹回了原位。':'咔。'+labName(t)+'陷进地面。','metal')
+    })
+  }
+  if(!options.length){finish('交互','这里没有可以直接操作的东西。');return}
+  menu('交互',labName(t),options,fromList?()=>labChoose(t):null)
+ })
+}
+function updateFixture(){
+ const ob=$('ob').value,side=$('side').value==='a'?0:1;
+ if(ob!=='open'&&contains(occupy(),fixtures[L.mode][side])){
+  $('ob').value=L.block;$('side').value=L.side?'b':'a';
+  finish('布置','这里已被占用，请先离开这个位置。');return
+ }
+ L.side=side;L.block=ob;
+ if(L.joined!==$('join').checked){L.joined=$('join').checked;L.buttons.clear()}
+ if(active)finish('收手','场地已改变，原来的选择已取消。');
+ else finish('布置','场地已更新。')
+}
+
+function drawLab(){
+ const view=$('view'),[left,top]=L.rect,sz=52,X=x=>24+(x-left)*sz,Y=y=>23+(y-top)*sz;
+ view.setAttribute('viewBox','0 0 503 397');
+ view.setAttribute('aria-label',names[L.mode]+'，玩家在'+coord(L.pos)+'，朝'+wind[L.d]);
+ const parts=[],s=v=>parts.push(v);
+ const rect=(x,y,w,h,f,stroke='none',round=0,r=1)=>s('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'" rx="'+round+'" stroke="'+stroke+'" stroke-width="'+r+'"/>');
+ const path=(d,f,c='none',width=1)=>s('<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+width+'"/>');
+ const circle=(x,y,r,f,c='none',k=1)=>s('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+k+'"/>');
+ const label=(x,y,z,c='#bcc6b6',size=14)=>s('<text x="'+x+'" y="'+y+'" fill="'+c+'" font-family="monospace" text-anchor="middle" dominant-baseline="central" font-size="'+size+'">'+z+'</text>');
+ s('<defs><radialGradient id="ll"><stop stop-color="#e7f3cb" stop-opacity=".2"/><stop offset="1" stop-color="#102120" stop-opacity=".34"/></radialGradient><linearGradient id="wet" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#344742"/><stop offset=".48" stop-color="#52625d"/><stop offset="1" stop-color="#41514e"/></linearGradient><pattern id="noise" width="111" height="111" patternUnits="userSpaceOnUse"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter><rect width="111" height="111" opacity=".28" filter="url(#grain)"/></pattern><clipPath id="pave"><rect x="24" y="23" width="468" height="364"/></clipPath></defs>');
+ rect(0,0,503,397,'#192625');rect(24,23,468,364,'#111b1c');
+ for(let i=0;i<9;i++)label(X(i+left)+26,12,i+left);
+ for(let j=0;j<7;j++)label(12,Y(j+top)+26,j+top);
+ s('<g clip-path="url(#pave)">');
+ for(let i=left;i<left+9;i++)for(let j=top;j<top+7;j++){
+   const tile=spot([i,j]),x=X(i),y=Y(j),seed=(i*137+j*83)%13;
+   if(tile==='out')continue;
+   if(tile==='cut'&&(L.mode==='path'||eq([i,j],fixtures[L.mode][L.side]))){
+     const points=L.mode==='path'&&i<j?'M0 0H52V52Z':'M0 0V52H52Z';
+     s('<g transform="translate('+x+' '+y+')">');path(points,'#616958','#aaa28b',1.4);s('</g>');continue
+   }
+   rect(x+.65,y+.65,50.7,50.7,'url(#wet)','#68776b',.7,.6);
+   if(seed%2)rect(x+2,y+2,48,48,'#152c2714');
+   if(seed%4===0)path('M'+(x+8+seed)+' '+(y+2)+'l3 8 -4 3 8 4 2 8','none','#25302e',1);
+   for(let k=0;k<4;k++)circle(x+4+(seed*5+17*k)%43,y+4+(19*seed+23*k)%43,.9,'#1d2c2980');
+ }
+ if(L.mode==='plaza'){
+   const a=X(11)+9,b=Y(5)+18;
+   for(const [r,f,k] of [[106,'#121e1e66','#243331'],[96,'#777e70','#383f38'],[84,'#56645b','#919784'],[79,'#233d3e','#141f1f'],[63,'#274849','#719088'],[45,'#314949','#5a756b'],[27,'#8b907f','#bec3ad']])circle(a,b,r,f,k,1.8);
+   for(let k=0;k<8;k++)path('M'+(a-67+(k*17)%30)+' '+(b-36+k*11)+'h'+(9+k*2),'none','#90a39c90',1.4)
+ }
+ if(L.mode==='path'){
+   for(let k=0;k<12;k++)path('M'+(35+k*43)+' 20l22 22','none','#7485801a',2);
+ }
+ if(L.mode==='desk'){
+  rect(X(4)+1,Y(2)+1,102,50,'#34403a','#7f836c',3,1.5);
+  rect(X(5)+1,Y(3)+1,50,50,'#34403a','#7f836c',3,1.5);
+  if(L.joined)path('M'+(X(4)+4)+' '+(Y(2)+4)+'h96v96h-44v-52h-52Z',L.buttons.has('panel')?'#564935':'#987c53','#dac393',1.8);
+ }
+ for(const p of (L.mode==='desk'?pads:L.mode==='plaza'?[[7,7]]:[])){
+   const id=itemAt(p),x=X(p[0])+26,y=Y(p[1])+26,down=L.buttons.has(id);
+   const tone={pad:'#b18b57',panel:'#97805a',a:'#cccbae',b:'#bd8858',c:'#768c92'}[id];
+   circle(x,y+2,17,'#1e2525','#283432',2);
+   circle(x,y,16,down?'#3c4038':tone,'#383c32',2);
+   circle(x,y,11,down?'#444239':tone,down?'#272823':'#eeeece88');
+   path('M'+(x-5)+' '+y+'h10','none','#574c39',1.5)
+ }
+ if(L.mode==='gate'){
+  const x=X(7),y=Y(7);
+  s('<g transform="translate('+x+' '+y+') rotate('+(L.open?78:0)+')">');
+  rect(0,-5,52,11,'#2e3b35','#101a19',1,2);
+  for(let i=0;i<5;i++)rect(3+i*9,-4,6,5,'#79877a');
+  rect(32,-9,11,11,L.lock?'#bd9158':'#8d9b8e','#302c21',2,1.3);
+  s('</g>');for(let i of [0,52])rect(x+i-5,y-8,10,16,'#68695b','#263026',1,2)
+ }
+ if(L.block!=='open'){
+   const [u,v]=fixtures[L.mode][L.side],x=X(u)+26,y=Y(v)+26;
+   if(L.block==='pillar'){
+    rect(x-21,y-18,43,43,'#161d1bae');rect(x-20,y-20,40,40,'#898f80','#222724',1,2);
+    rect(x-15,y-15,30,30,'#6e7569','#acb29d');rect(x-12,y-12,24,24,'#454f48','#353f3b');
+   }else if(L.block==='glass'){
+    rect(x-22,y-21,44,42,'#accbd96b','#aed4da',1,1.5);
+    path('M'+(x-18)+' '+(y+9)+'l17 -26m-9 32 19 -29m3 9 5 -8','none','#cbe8e9bb',2.6)
+   }else if(L.block==='friend'){
+    circle(x,y+5,20,'#23302e99');rect(x-16,y-9,32,25,'#996851','#361c19',7,2);
+    circle(x,y-5,11,'#342821','#191813',1.5);path('M'+(x-6)+' '+(y-8)+'l7 -4 3 1','none','#94765e',1.5)
+   }
+ }
+ rect(24,23,468,364,'url(#ll)');rect(24,23,468,364,'url(#noise)');
+ if(vision)rect(24,23,468,364,'#586eb549');
+ const x=X(L.pos[0]),y=Y(L.pos[1]),m=L.w*sz,h=m/2;
+ if(L.w===2)rect(x+2,y+2,m-4,m-4,'#1c534b5e','#afcbbb',3,1.7);
+ const a=Math.atan2(L.d[1],L.d[0])*180/Math.PI;
+ s('<g transform="translate('+(x+h)+' '+(y+h)+') rotate('+a+') scale('+(L.w===1?1:1.52)+')">');
+ circle(0,0,19,'#122020d9','#dae6da',1.3);rect(-10,-14,21,28,'#447268','#060f12',6,1.8);
+ circle(-2,0,9,'#202629','#728583',1);path('M11 -7L23 0 11 7Z','#f9e2a4','#342b21',1);s('</g>');
+ if((L.mode==='path'||L.mode==='gate')&&!L.key){
+   const a=X(6)+9,b=Y(6)+40;
+   circle(a,b,4,'none','#f6cc77',2);path('M'+(a+3)+' '+(b+3)+'l9 4m-2 -1 2 -4m-6 2 1 -3','none','#f6cc77',2)
+ }
+ s('</g>');
+ view.innerHTML=parts.join('');
+ put('where',names[L.mode]+'　'+L.w+'×'+L.w+' '+coord(L.pos)+' 朝'+wind[L.d]);
+ put('sight',vision?'灵视':'普通视角');
+ $('turn').setAttribute('aria-pressed',String(L.turn));
+ $('eye').setAttribute('aria-pressed',String(vision))
+}
+
+
+function reset(){
+ if(busy)return;
+ const place=station==='lab'?'lab':'hall';
+ info=zero();station=place;x=0;streak=0;done=false;vision=false;$('mate').checked=false;
+ if(place==='lab'){layout();return}
+ finish('站定','站厅里很静。远处传来列车驶过的声音。')
+}
+
+function swap(dest){
+ if(busy||done||dest===station)return;
+ station=dest;x=0;streak=0;vision=dest==='tunnel';
+ if(dest==='lab'){layout();return}
+ finish('站定',vision?'灵视下，一段狭长的通道延伸到暗处。':'站厅里很静。')
+}
+function go(d){
+ const next=x+d;
+ if(next<0||next>5)return say('止步','已经走到试验区域的边缘。');
+ x=next;streak=0;
+ finish('移动','你挪了一步，停了下来。')
+}
+$('left').onclick=()=>go(-1);$('right').onclick=()=>go(1);
+$('probe').onclick=()=>station==='lab'?labProbe(selection().first):probe(options()[0]);
+$('act').onclick=()=>station==='lab'?labAct(selection().first):act(options()[0]);
+$('select').onclick=()=>station==='lab'?labList():pick();
+$('lab').onclick=()=>swap('lab');
+$('preset').onchange=layout;
+for(const k of ['ob','side','join'])$(k).onchange=updateFixture;
+$('turn').onclick=()=>{
+ L.turn=!L.turn;
+ finish('朝向',L.turn?'原地转身。用方向键选择朝向。':'恢复行走。')
+};
+for(const a of document.querySelectorAll('[data-m]'))a.onclick=()=>labStep(a.dataset.m.split(',').map(Number));
+$('backstep').onclick=()=>labStep(L.d.map(z=>-z),true);
+$('reset').onclick=$('restart').onclick=reset;
+$('mate').onchange=()=>{
+ if(station==='hall'&&!busy&&!done){finish('布置',$('mate').checked?'同伴在门前停了下来。':'同伴已经离开门前。')}
+};
+$('hall').onclick=()=>swap('hall');$('tunnel').onclick=()=>swap('tunnel');
+$('eye').onclick=()=>{
+ vision=!vision;
+ if(station==='tunnel'){streak=0;finish('视角',vision?'肉壁再次显现。':'眼前恢复了普通墙面的模样。')}
+ else finish('视角',vision?'你开启了灵视。':'视野恢复了原样。')
+};
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();return}
+ if(e.metaKey||e.altKey||e.ctrlKey||busy||done)return;
+ if(e.key==='Escape'&&active){e.preventDefault();cancel();return}
+ if(active||e.target.tagName==='SELECT'&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;
+ if(station==='lab'){
+   const k=e.key.toLowerCase(),pad={arrowleft:4,arrowright:6,arrowup:8,arrowdown:2,a:4,d:6,w:8,s:2}[k]||Number(k);
+   if(k==='t'){e.preventDefault();if(!e.repeat)$('turn').click();return}
+   if(pad>=1&&pad<=9){
+    e.preventDefault();if(!e.repeat){
+     if(pad===5)$('backstep').click();else labStep([(pad-1)%3-1,1-Math.floor((pad-1)/3)])
+    }
+    return
+   }
+ }
+ const id={a:'left',d:'right',arrowleft:'left',arrowright:'right',v:'eye',e:'probe',f:'act',r:'select'}[e.key.toLowerCase()];
+ if(id){e.preventDefault();if(!e.repeat)$(id).click()}
+});
+window.addEventListener('resize',draw);
+station='lab';reset();
+</script>
+</body>
+</html>
